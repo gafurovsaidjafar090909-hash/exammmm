@@ -1,0 +1,415 @@
+{
+ "modules": [
+  {
+   "order": 1,
+   "title_tj": "Механика",
+   "title_ru": "Механика"
+  },
+  {
+   "order": 2,
+   "title_tj": "Физикаи молекулавӣ ва термодинамика",
+   "title_ru": "Молекулярная физика и термодинамика"
+  },
+  {
+   "order": 3,
+   "title_tj": "Электродинамика",
+   "title_ru": "Электродинамика"
+  },
+  {
+   "order": 4,
+   "title_tj": "Ларзишҳо, мавҷҳо ва оптика",
+   "title_ru": "Колебания, волны и оптика"
+  },
+  {
+   "order": 5,
+   "title_tj": "Физикаи атом ва ядро",
+   "title_ru": "Атомная и ядерная физика"
+  }
+ ],
+ "days": [
+  {
+   "number": 1,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Ҳаракати механикӣ. Ҳаракати мунтазами ростхатта",
+   "title_ru": "Механическое движение. Равномерное прямолинейное движение",
+   "lab_preset": null
+  },
+  {
+   "number": 2,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Ҳаракати баробартағйирёбанда. Шитоб",
+   "title_ru": "Равноускоренное движение. Ускорение",
+   "lab_preset": null
+  },
+  {
+   "number": 3,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Афтиши озод. Ҳаракати ҷисми бо кунҷ ба уфуқ партофташуда",
+   "title_ru": "Свободное падение. Движение тела, брошенного под углом к горизонту",
+   "lab_preset": null
+  },
+  {
+   "number": 4,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Ҳаракат аз рӯи давра. Шитоби марказрав",
+   "title_ru": "Движение по окружности. Центростремительное ускорение",
+   "lab_preset": null
+  },
+  {
+   "number": 5,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Қонунҳои Нютон",
+   "title_ru": "Законы Ньютона",
+   "lab_preset": null
+  },
+  {
+   "number": 6,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Қувваҳо дар механика: чандирӣ ва соиш",
+   "title_ru": "Силы в механике: упругость и трение",
+   "lab_preset": null
+  },
+  {
+   "number": 7,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Қонуни ҷозибаи умумиҷаҳонӣ. Вазн ва бевазнӣ",
+   "title_ru": "Закон всемирного тяготения. Вес и невесомость",
+   "lab_preset": null
+  },
+  {
+   "number": 8,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Импулс. Қонуни бақои импулс",
+   "title_ru": "Импульс. Закон сохранения импульса",
+   "lab_preset": null
+  },
+  {
+   "number": 9,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Кор, тавоноӣ, энергия. Қонуни бақои энергия",
+   "title_ru": "Работа, мощность, энергия. Закон сохранения энергии",
+   "lab_preset": null
+  },
+  {
+   "number": 10,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Статика: шартҳои мувозинат, моменти қувва",
+   "title_ru": "Статика: условия равновесия, момент силы",
+   "lab_preset": null
+  },
+  {
+   "number": 11,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Гидростатика: фишор, қонуни Паскал, қувваи Архимед",
+   "title_ru": "Гидростатика: давление, закон Паскаля, сила Архимеда",
+   "lab_preset": null
+  },
+  {
+   "number": 12,
+   "module": 1,
+   "type": "review",
+   "title_tj": "Такрори модули 1",
+   "title_ru": "Повторение модуля 1",
+   "lab_preset": null
+  },
+  {
+   "number": 13,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Асосҳои назарияи молекулавӣ-кинетикӣ",
+   "title_ru": "Основы молекулярно-кинетической теории",
+   "lab_preset": null
+  },
+  {
+   "number": 14,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Муодилаи ҳолати гази идеалӣ",
+   "title_ru": "Уравнение состояния идеального газа",
+   "lab_preset": null
+  },
+  {
+   "number": 15,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Изопротсессҳо",
+   "title_ru": "Изопроцессы",
+   "lab_preset": null
+  },
+  {
+   "number": 16,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Энергияи дохилӣ. Миқдори гармӣ",
+   "title_ru": "Внутренняя энергия. Количество теплоты",
+   "lab_preset": null
+  },
+  {
+   "number": 17,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Қонуни якуми термодинамика",
+   "title_ru": "Первый закон термодинамики",
+   "lab_preset": null
+  },
+  {
+   "number": 18,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Муҳаррикҳои гармӣ. Коэффитсиенти кори фоиданок",
+   "title_ru": "Тепловые двигатели. Коэффициент полезного действия",
+   "lab_preset": null
+  },
+  {
+   "number": 19,
+   "module": 2,
+   "type": "review",
+   "title_tj": "Такрори модули 2",
+   "title_ru": "Повторение модуля 2",
+   "lab_preset": null
+  },
+  {
+   "number": 20,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Заряди электрикӣ. Қонуни Кулон",
+   "title_ru": "Электрический заряд. Закон Кулона",
+   "lab_preset": null
+  },
+  {
+   "number": 21,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Майдони электрикӣ: шиддатнокӣ ва потенсиал",
+   "title_ru": "Электрическое поле: напряжённость и потенциал",
+   "lab_preset": null
+  },
+  {
+   "number": 22,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Ғунҷоиши электрикӣ. Конденсаторҳо",
+   "title_ru": "Электроёмкость. Конденсаторы",
+   "lab_preset": null
+  },
+  {
+   "number": 23,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Ҷараёни доимӣ. Қонуни Ом барои қитъаи занҷир",
+   "title_ru": "Постоянный ток. Закон Ома для участка цепи",
+   "lab_preset": null
+  },
+  {
+   "number": 24,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Пайвасти пайдарпай ва параллелии ноқилҳо",
+   "title_ru": "Последовательное и параллельное соединение проводников",
+   "lab_preset": null
+  },
+  {
+   "number": 25,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Кор ва тавоноии ҷараён. Қонуни Ҷоул–Ленс",
+   "title_ru": "Работа и мощность тока. Закон Джоуля–Ленца",
+   "lab_preset": null
+  },
+  {
+   "number": 26,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Қувваи электроҳаракатдиҳанда. Қонуни Ом барои занҷири пурра",
+   "title_ru": "ЭДС. Закон Ома для полной цепи",
+   "lab_preset": null
+  },
+  {
+   "number": 27,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Ҷараёни электрикӣ дар муҳитҳои гуногун",
+   "title_ru": "Электрический ток в различных средах",
+   "lab_preset": null
+  },
+  {
+   "number": 28,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Майдони магнитӣ. Қувваҳои Ампер ва Лоренс",
+   "title_ru": "Магнитное поле. Силы Ампера и Лоренца",
+   "lab_preset": null
+  },
+  {
+   "number": 29,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Индуксияи электромагнитӣ",
+   "title_ru": "Электромагнитная индукция",
+   "lab_preset": null
+  },
+  {
+   "number": 30,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Худиндуксия. Энергияи майдони магнитӣ",
+   "title_ru": "Самоиндукция. Энергия магнитного поля",
+   "lab_preset": null
+  },
+  {
+   "number": 31,
+   "module": 3,
+   "type": "review",
+   "title_tj": "Такрори модули 3",
+   "title_ru": "Повторение модуля 3",
+   "lab_preset": null
+  },
+  {
+   "number": 32,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Ларзишҳои механикӣ: пандул ва пружина",
+   "title_ru": "Механические колебания: маятник и пружина",
+   "lab_preset": null
+  },
+  {
+   "number": 33,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Мавҷҳои механикӣ. Садо",
+   "title_ru": "Механические волны. Звук",
+   "lab_preset": null
+  },
+  {
+   "number": 34,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Ларзишҳои электромагнитӣ. Контури ларзишӣ",
+   "title_ru": "Электромагнитные колебания. Колебательный контур",
+   "lab_preset": null
+  },
+  {
+   "number": 35,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Ҷараёни тағйирёбанда. Трансформатор",
+   "title_ru": "Переменный ток. Трансформатор",
+   "lab_preset": null
+  },
+  {
+   "number": 36,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Мавҷҳои электромагнитӣ",
+   "title_ru": "Электромагнитные волны",
+   "lab_preset": null
+  },
+  {
+   "number": 37,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Инъикос ва шикасти рӯшноӣ",
+   "title_ru": "Отражение и преломление света",
+   "lab_preset": null
+  },
+  {
+   "number": 38,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Линзаҳо. Сохтани тасвир",
+   "title_ru": "Линзы. Построение изображений",
+   "lab_preset": null
+  },
+  {
+   "number": 39,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Интерференсия, дифраксия ва дисперсияи рӯшноӣ",
+   "title_ru": "Интерференция, дифракция и дисперсия света",
+   "lab_preset": null
+  },
+  {
+   "number": 40,
+   "module": 4,
+   "type": "review",
+   "title_tj": "Такрори модули 4",
+   "title_ru": "Повторение модуля 4",
+   "lab_preset": null
+  },
+  {
+   "number": 41,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Асосҳои назарияи махсуси нисбият",
+   "title_ru": "Основы специальной теории относительности",
+   "lab_preset": null
+  },
+  {
+   "number": 42,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Фотоэффект. Фотонҳо",
+   "title_ru": "Фотоэффект. Фотоны",
+   "lab_preset": null
+  },
+  {
+   "number": 43,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Сохти атом. Постулатҳои Бор",
+   "title_ru": "Строение атома. Постулаты Бора",
+   "lab_preset": null
+  },
+  {
+   "number": 44,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Сохти ядро. Энергияи пайвастшавӣ",
+   "title_ru": "Строение ядра. Энергия связи",
+   "lab_preset": null
+  },
+  {
+   "number": 45,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Радиоактивӣ. Қонуни таҷзияи радиоактивӣ",
+   "title_ru": "Радиоактивность. Закон радиоактивного распада",
+   "lab_preset": null
+  },
+  {
+   "number": 46,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Реаксияҳои ядроӣ",
+   "title_ru": "Ядерные реакции",
+   "lab_preset": null
+  },
+  {
+   "number": 47,
+   "module": 5,
+   "type": "review",
+   "title_tj": "Такрори модули 5",
+   "title_ru": "Повторение модуля 5",
+   "lab_preset": null
+  },
+  {
+   "number": 48,
+   "module": 5,
+   "type": "mock",
+   "title_tj": "Тести пурраи намунавии ММТ",
+   "title_ru": "Полный пробный тест НЦТ",
+   "lab_preset": null
+  }
+ ]
+}

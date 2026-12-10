@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="adm" id="admRoot">
+  <header class="oly-head">
+    <span class="oly-script" data-i18n="adK"></span>
+    <h1 data-i18n="adH"></h1>
+    <p class="oly-lead" data-i18n="adLead"></p>
+  </header>
+  <div class="adm-tools">
+    <input type="search" id="admQ" data-i18n-ph="adSearch" autocomplete="off">
+    <span class="adm-count" id="admCount"></span>
+  </div>
+  <div class="adm-tablewrap"><table class="oly-table adm-table"><thead><tr><th data-i18n="adName"></th><th data-i18n="adLogin"></th><th data-i18n="adRole"></th><th data-i18n="adSince"></th></tr></thead><tbody id="admBody"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/admin.js') }}"></script>{% endblock %}

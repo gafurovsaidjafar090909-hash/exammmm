@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="au" id="auRoot" data-mode="{{ mode }}">
+  <div class="au-card">
+    <span class="au-script" data-i18n="auK"></span>
+    <h1 id="auTitle"></h1>
+    <p class="au-lead" id="auLead"></p>
+    <div class="au-tabs" role="tablist">
+      <a role="tab" href="/login" id="tabLogin" data-i18n="auTabLogin"></a>
+      <a role="tab" href="/register" id="tabReg" data-i18n="auTabReg"></a>
+    </div>
+    <form id="auForm" novalidate>
+      <label class="au-f" id="fName"><span data-i18n="auName"></span><input name="name" autocomplete="name" maxlength="60"></label>
+      <label class="au-f"><span data-i18n="auLogin"></span><input name="login" autocomplete="username" maxlength="32" autocapitalize="none" spellcheck="false"><small data-i18n="auLoginHint" id="hLogin"></small></label>
+      <label class="au-f"><span data-i18n="auPass"></span><input name="password" type="password" maxlength="128"><small data-i18n="auPassHint" id="hPass"></small></label>
+      <p class="au-err" id="auErr" role="alert" hidden></p>
+      <button class="au-btn" type="submit" id="auSubmit"></button>
+    </form>
+    <p class="au-note" data-i18n="auNote"></p>
+  </div>
+  <aside class="au-side" aria-hidden="true">
+    <span class="au-script">✦ <span data-i18n="auSideK"></span></span>
+    <ul><li data-i18n="auS1"></li><li data-i18n="auS2"></li><li data-i18n="auS3"></li><li data-i18n="auS4"></li></ul>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/account.js') }}"></script>{% endblock %}

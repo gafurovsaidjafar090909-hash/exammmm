@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="course">
+  <div class="course-head">
+    <div>
+      <span class="pill">🎓 <span data-i18n="heroPill"></span></span>
+      <h1 class="serif" data-i18n="courseTitle"></h1>
+      <p class="muted" data-i18n="courseLead"></p>
+    </div>
+    <div class="ring-box">
+      <div class="ring" id="ring"><span id="ringPct">0%</span></div>
+      <div><b id="ringN"></b><small class="muted" data-i18n="progressLabel"></small></div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="modules" class="modules"><p class="muted" data-i18n="loading"></p></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/course.js') }}"></script>{% endblock %}

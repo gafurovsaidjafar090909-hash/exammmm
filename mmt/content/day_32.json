@@ -1,0 +1,491 @@
+{
+ "number": 32,
+ "slides": [
+  {
+   "title_tj": "Таҷзияи гармии намакҳо: умумӣ",
+   "title_ru": "Термическое разложение солей: общее",
+   "body_tj": "Бисёр намакҳо ҳангоми гарм кардан таҷзия мешаванд. Маҳсулот аз аниони намак ва фаъолнокии металл вобаста аст.\nДар ММТ аз ҳама зиёд мепурсанд: карбонатҳо, гидрокарбонатҳо, нитратҳо, намакҳои аммоний.\nНамакҳои ишқорӣ (Na₂CO₃, K₂SO₄, NaCl) устуворанд — таҷзия намешаванд.",
+   "body_ru": "Многие соли при нагревании разлагаются. Продукты зависят от аниона соли и активности металла.\nНа НЦТ чаще всего спрашивают: карбонаты, гидрокарбонаты, нитраты, соли аммония.\nСоли щелочных металлов (Na₂CO₃, K₂SO₄, NaCl) устойчивы — не разлагаются.",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Карбонатҳо ва гидрокарбонатҳо",
+   "title_ru": "Карбонаты и гидрокарбонаты",
+   "body_tj": "• CaCO₃ → CaO + CO₂; MgCO₃ → MgO + CO₂\n• Na₂CO₃, K₂CO₃ — таҷзия намешаванд.\n• 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂\n• Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂\n• (CuOH)₂CO₃ → 2CuO + CO₂ + H₂O (малахит)",
+   "body_ru": "• CaCO₃ → CaO + CO₂; MgCO₃ → MgO + CO₂\n• Na₂CO₃, K₂CO₃ — не разлагаются.\n• 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂\n• Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂\n• (CuOH)₂CO₃ → 2CuO + CO₂ + H₂O (малахит)",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Нитратҳо: се қоида",
+   "title_ru": "Нитраты: три правила",
+   "body_tj": "• Металлҳо то Mg (K, Na, Ca): MeNO₃ → MeNO₂ + O₂ (2NaNO₃ → 2NaNO₂ + O₂)\n• Аз Mg то Cu: оксид + NO₂ + O₂ (2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂)\n• Пас аз Cu (Ag, Hg, Au): металл + NO₂ + O₂ (2AgNO₃ → 2Ag + 2NO₂ + O₂)\nҚоидаи ёддошт: ҳар чӣ металл фаъолтар, ҳамон қадар таҷзия «нармтар».",
+   "body_ru": "• Металлы до Mg (K, Na, Ca): MeNO₃ → MeNO₂ + O₂ (2NaNO₃ → 2NaNO₂ + O₂)\n• От Mg до Cu: оксид + NO₂ + O₂ (2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂)\n• После Cu (Ag, Hg, Au): металл + NO₂ + O₂ (2AgNO₃ → 2Ag + 2NO₂ + O₂)\nПравило: чем активнее металл, тем «мягче» разложение.",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Намакҳои аммоний",
+   "title_ru": "Соли аммония",
+   "body_tj": "• NH₄Cl → NH₃ + HCl (дар қисми хунуки найча боз пайваст мешаванд — «сублиматсия»)\n• (NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O\n• NH₄NO₃ → N₂O + 2H₂O\n• NH₄NO₂ → N₂ + 2H₂O (гирифтани N₂ дар лаборатория)\n• (NH₄)₂Cr₂O₇ → Cr₂O₃ + N₂ + 4H₂O («вулқони хромӣ»)",
+   "body_ru": "• NH₄Cl → NH₃ + HCl (в холодной части трубки снова соединяются — «возгонка»)\n• (NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O\n• NH₄NO₃ → N₂O + 2H₂O\n• NH₄NO₂ → N₂ + 2H₂O (получение N₂ в лаборатории)\n• (NH₄)₂Cr₂O₇ → Cr₂O₃ + N₂ + 4H₂O («хромовый вулкан»)",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Дигар намакҳо",
+   "title_ru": "Другие соли",
+   "body_tj": "• 2KClO₃ → 2KCl + 3O₂ (MnO₂)\n• 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂\n• Гидроксидҳои ҳалнашаванда: Cu(OH)₂ → CuO + H₂O; 2Fe(OH)₃ → Fe₂O₃ + 3H₂O\nҲисоби масса: таҳшини сахт пас аз гарм кардан сабуктар мешавад, зеро газҳо мебароянд.",
+   "body_ru": "• 2KClO₃ → 2KCl + 3O₂ (MnO₂)\n• 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂\n• Нерастворимые гидроксиды: Cu(OH)₂ → CuO + H₂O; 2Fe(OH)₃ → Fe₂O₃ + 3H₂O\nРасчёт массы: твёрдый остаток после нагревания легче, так как уходят газы.",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Масъалаи «камшавии масса»",
+   "title_ru": "Задача «уменьшение массы»",
+   "body_tj": "Мисол: 16,8 г NaHCO₃ гарм карданд. Массаи бақияи сахт?\n2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; n = 0,2 мол → n(Na₂CO₃) = 0,1 мол → 10,6 г.\nКамшавии масса = 16,8 − 10,6 = 6,2 г (H₂O + CO₂).",
+   "body_ru": "Пример: нагрели 16,8 г NaHCO₃. Масса твёрдого остатка?\n2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; n = 0,2 моль → n(Na₂CO₃) = 0,1 моль → 10,6 г.\nУменьшение массы = 16,8 − 10,6 = 6,2 г (H₂O + CO₂).",
+   "image": null,
+   "model3d_key": null
+  }
+ ],
+ "questions": [
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Ҳангоми гарм кардани NaNO₃ чӣ ҳосил мешавад?",
+   "text_ru": "Что образуется при нагревании NaNO₃?",
+   "options_tj": [
+    "Na₂O + NO₂ + O₂",
+    "NaNO₂ + O₂",
+    "Na + NO₂ + O₂",
+    "таҷзия намешавад"
+   ],
+   "options_ru": [
+    "Na₂O + NO₂ + O₂",
+    "NaNO₂ + O₂",
+    "Na + NO₂ + O₂",
+    "не разлагается"
+   ],
+   "correct": 1,
+   "explanation_tj": "Na — то Mg: нитрит + O₂.",
+   "explanation_ru": "Na — до Mg: нитрит + O₂."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Кадом намак ҳангоми гарм кардан таҷзия НАМЕШАВАД?",
+   "text_ru": "Какая соль НЕ разлагается при нагревании?",
+   "options_tj": [
+    "CaCO₃",
+    "NaHCO₃",
+    "Na₂CO₃",
+    "NH₄Cl"
+   ],
+   "options_ru": [
+    "CaCO₃",
+    "NaHCO₃",
+    "Na₂CO₃",
+    "NH₄Cl"
+   ],
+   "correct": 2,
+   "explanation_tj": "Карбонатҳои металлҳои ишқорӣ устуворанд.",
+   "explanation_ru": "Карбонаты щелочных металлов устойчивы."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Ҳангоми таҷзияи Pb(NO₃)₂ кадом моддаи сахт мемонад?",
+   "text_ru": "Какое твёрдое вещество остаётся при разложении Pb(NO₃)₂?",
+   "options_tj": [
+    "Pb",
+    "PbO",
+    "Pb(NO₂)₂",
+    "PbO₂"
+   ],
+   "options_ru": [
+    "Pb",
+    "PbO",
+    "Pb(NO₂)₂",
+    "PbO₂"
+   ],
+   "correct": 1,
+   "explanation_tj": "Pb байни Mg ва Cu аст → оксид.",
+   "explanation_ru": "Pb между Mg и Cu → оксид."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Кадом намак барои гирифтани N₂ дар лаборатория таҷзия карда мешавад?",
+   "text_ru": "Какую соль разлагают для получения N₂ в лаборатории?",
+   "options_tj": [
+    "NH₄Cl",
+    "NH₄NO₃",
+    "NH₄NO₂",
+    "(NH₄)₂CO₃"
+   ],
+   "options_ru": [
+    "NH₄Cl",
+    "NH₄NO₃",
+    "NH₄NO₂",
+    "(NH₄)₂CO₃"
+   ],
+   "correct": 2,
+   "explanation_tj": "NH₄NO₂ → N₂ + 2H₂O.",
+   "explanation_ru": "NH₄NO₂ → N₂ + 2H₂O."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Ҳангоми таҷзияи NH₄NO₃ кадом газ ҳосил мешавад?",
+   "text_ru": "Какой газ образуется при разложении NH₄NO₃?",
+   "options_tj": [
+    "N₂",
+    "N₂O",
+    "NO₂",
+    "NH₃"
+   ],
+   "options_ru": [
+    "N₂",
+    "N₂O",
+    "NO₂",
+    "NH₃"
+   ],
+   "correct": 1,
+   "explanation_tj": "NH₄NO₃ → N₂O + 2H₂O.",
+   "explanation_ru": "NH₄NO₃ → N₂O + 2H₂O."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Ҳангоми гарм кардани Hg(NO₃)₂ чӣ ҳосил мешавад?",
+   "text_ru": "Что образуется при нагревании Hg(NO₃)₂?",
+   "options_tj": [
+    "HgO + NO₂ + O₂",
+    "Hg + NO₂ + O₂",
+    "Hg(NO₂)₂ + O₂",
+    "таҷзия намешавад"
+   ],
+   "options_ru": [
+    "HgO + NO₂ + O₂",
+    "Hg + NO₂ + O₂",
+    "Hg(NO₂)₂ + O₂",
+    "не разлагается"
+   ],
+   "correct": 1,
+   "explanation_tj": "Hg пас аз Cu → металл.",
+   "explanation_ru": "Hg после Cu → металл."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Кадом гидроксид ҳангоми гарм кардан ба оксид ва об таҷзия мешавад?",
+   "text_ru": "Какой гидроксид при нагревании разлагается на оксид и воду?",
+   "options_tj": [
+    "NaOH",
+    "KOH",
+    "Fe(OH)₃",
+    "Ba(OH)₂"
+   ],
+   "options_ru": [
+    "NaOH",
+    "KOH",
+    "Fe(OH)₃",
+    "Ba(OH)₂"
+   ],
+   "correct": 2,
+   "explanation_tj": "Гидроксидҳои ҳалнашаванда таҷзия мешаванд; ишқорҳо — не.",
+   "explanation_ru": "Нерастворимые гидроксиды разлагаются; щёлочи — нет."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "«Вулқони хромӣ» таҷзияи кадом модда аст?",
+   "text_ru": "«Хромовый вулкан» — это разложение какого вещества?",
+   "options_tj": [
+    "K₂Cr₂O₇",
+    "(NH₄)₂Cr₂O₇",
+    "CrO₃",
+    "Cr(OH)₃"
+   ],
+   "options_ru": [
+    "K₂Cr₂O₇",
+    "(NH₄)₂Cr₂O₇",
+    "CrO₃",
+    "Cr(OH)₃"
+   ],
+   "correct": 1,
+   "explanation_tj": "(NH₄)₂Cr₂O₇ → Cr₂O₃ (сабз) + N₂ + 4H₂O.",
+   "explanation_ru": "(NH₄)₂Cr₂O₇ → Cr₂O₃ (зелёный) + N₂ + 4H₂O."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Ҳангоми таҷзияи малахит (CuOH)₂CO₃ кадом моддаи сахт мемонад?",
+   "text_ru": "Какое твёрдое вещество остаётся при разложении малахита (CuOH)₂CO₃?",
+   "options_tj": [
+    "Cu",
+    "CuO",
+    "CuCO₃",
+    "Cu(OH)₂"
+   ],
+   "options_ru": [
+    "Cu",
+    "CuO",
+    "CuCO₃",
+    "Cu(OH)₂"
+   ],
+   "correct": 1,
+   "explanation_tj": "(CuOH)₂CO₃ → 2CuO + CO₂ + H₂O.",
+   "explanation_ru": "(CuOH)₂CO₃ → 2CuO + CO₂ + H₂O."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Кадом намак ҳангоми гарм кардан пурра ба газҳо мегузарад (бақияи сахт намемонад)?",
+   "text_ru": "Какая соль при нагревании полностью переходит в газы (без твёрдого остатка)?",
+   "options_tj": [
+    "CaCO₃",
+    "KNO₃",
+    "(NH₄)₂CO₃",
+    "Cu(NO₃)₂"
+   ],
+   "options_ru": [
+    "CaCO₃",
+    "KNO₃",
+    "(NH₄)₂CO₃",
+    "Cu(NO₃)₂"
+   ],
+   "correct": 2,
+   "explanation_tj": "(NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O — ҳама газ ё буғ.",
+   "explanation_ru": "(NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O — всё газ или пар."
+  },
+  {
+   "kind": "matching",
+   "place": "class",
+   "text_tj": "Байни нитрат ва маҳсулоти таҷзияи он мувофиқат муқаррар кунед.",
+   "text_ru": "Установите соответствие между нитратом и продуктами его разложения.",
+   "options_tj": {
+    "left": [
+     "KNO₃",
+     "Zn(NO₃)₂",
+     "AgNO₃",
+     "NH₄NO₃"
+    ],
+    "right": [
+     "металл + NO₂ + O₂",
+     "нитрит + O₂",
+     "N₂O + H₂O",
+     "оксид + NO₂ + O₂",
+     "NH₃ + HNO₃"
+    ]
+   },
+   "options_ru": {
+    "left": [
+     "KNO₃",
+     "Zn(NO₃)₂",
+     "AgNO₃",
+     "NH₄NO₃"
+    ],
+    "right": [
+     "металл + NO₂ + O₂",
+     "нитрит + O₂",
+     "N₂O + H₂O",
+     "оксид + NO₂ + O₂",
+     "NH₃ + HNO₃"
+    ]
+   },
+   "correct": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "explanation_tj": "KNO₃ (2); Zn(NO₃)₂ (4); AgNO₃ (1); NH₄NO₃ (3). Ҷавоб: A2 B4 C1 D3.",
+   "explanation_ru": "KNO₃ (2); Zn(NO₃)₂ (4); AgNO₃ (1); NH₄NO₃ (3). Ответ: A2 B4 C1 D3."
+  },
+  {
+   "kind": "open",
+   "place": "class",
+   "text_tj": "25 г CaCO₃-ро пурра таҷзия карданд. Массаи бақияи сахтро ёбед (г).",
+   "text_ru": "25 г CaCO₃ полностью разложили. Найдите массу твёрдого остатка (г).",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 14,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n = 25 / 100 = 0,25 мол = n(CaO); m = 0,25 · 56 = 14 г.",
+   "explanation_ru": "n = 25 / 100 = 0,25 моль = n(CaO); m = 0,25 · 56 = 14 г."
+  },
+  {
+   "kind": "open",
+   "place": "class",
+   "text_tj": "Ҳангоми таҷзияи 37,6 г Cu(NO₃)₂ чанд литр омехтаи газҳо (NO₂ + O₂, ш.м.) хориҷ мешавад?",
+   "text_ru": "Сколько литров смеси газов (NO₂ + O₂, н.у.) выделится при разложении 37,6 г Cu(NO₃)₂?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 11.2,
+    "tolerance": 0.05,
+    "unit": "л"
+   },
+   "explanation_tj": "n = 37,6 / 188 = 0,2 мол; 2Cu(NO₃)₂ → 4NO₂ + O₂ → n(газ) = 0,4 + 0,1 = 0,5 мол.\nV = 0,5 · 22,4 = 11,2 л.",
+   "explanation_ru": "n = 37,6 / 188 = 0,2 моль; 2Cu(NO₃)₂ → 4NO₂ + O₂ → n(газ) = 0,4 + 0,1 = 0,5 моль.\nV = 0,5 · 22,4 = 11,2 л."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Ҳангоми гарм кардани Ca(HCO₃)₂ чӣ ҳосил мешавад?",
+   "text_ru": "Что образуется при нагревании Ca(HCO₃)₂?",
+   "options_tj": [
+    "CaO + 2CO₂ + H₂",
+    "CaCO₃ + CO₂ + H₂O",
+    "Ca(OH)₂ + 2CO₂",
+    "таҷзия намешавад"
+   ],
+   "options_ru": [
+    "CaO + 2CO₂ + H₂",
+    "CaCO₃ + CO₂ + H₂O",
+    "Ca(OH)₂ + 2CO₂",
+    "не разлагается"
+   ],
+   "correct": 1,
+   "explanation_tj": "Ин раванд ҳангоми ҷӯшондани оби сахт мегузарад.",
+   "explanation_ru": "Этот процесс идёт при кипячении жёсткой воды."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Ҳангоми таҷзияи NH₄Cl чӣ ҳосил мешавад?",
+   "text_ru": "Что образуется при разложении NH₄Cl?",
+   "options_tj": [
+    "N₂ + HCl + H₂",
+    "NH₃ + HCl",
+    "NH₄ + Cl",
+    "N₂O + HCl"
+   ],
+   "options_ru": [
+    "N₂ + HCl + H₂",
+    "NH₃ + HCl",
+    "NH₄ + Cl",
+    "N₂O + HCl"
+   ],
+   "correct": 1,
+   "explanation_tj": "NH₄Cl ⇄ NH₃ + HCl.",
+   "explanation_ru": "NH₄Cl ⇄ NH₃ + HCl."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Ҳангоми таҷзияи KMnO₄ кадом газ хориҷ мешавад?",
+   "text_ru": "Какой газ выделяется при разложении KMnO₄?",
+   "options_tj": [
+    "Cl₂",
+    "O₂",
+    "MnO₂",
+    "K₂O"
+   ],
+   "options_ru": [
+    "Cl₂",
+    "O₂",
+    "MnO₂",
+    "K₂O"
+   ],
+   "correct": 1,
+   "explanation_tj": "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂.",
+   "explanation_ru": "2KMnO₄ → K₂MnO₄ + MnO₂ + O₂."
+  },
+  {
+   "kind": "matching",
+   "place": "home",
+   "text_tj": "Байни намак ва бақияи сахт пас аз гарм кардан мувофиқат муқаррар кунед.",
+   "text_ru": "Установите соответствие между солью и твёрдым остатком после нагревания.",
+   "options_tj": {
+    "left": [
+     "MgCO₃",
+     "NaHCO₃",
+     "KClO₃ (MnO₂)",
+     "Fe(OH)₃"
+    ],
+    "right": [
+     "Fe₂O₃",
+     "KCl",
+     "Na₂CO₃",
+     "MgO",
+     "Mg"
+    ]
+   },
+   "options_ru": {
+    "left": [
+     "MgCO₃",
+     "NaHCO₃",
+     "KClO₃ (MnO₂)",
+     "Fe(OH)₃"
+    ],
+    "right": [
+     "Fe₂O₃",
+     "KCl",
+     "Na₂CO₃",
+     "MgO",
+     "Mg"
+    ]
+   },
+   "correct": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "explanation_tj": "MgCO₃ → MgO (4); NaHCO₃ → Na₂CO₃ (3); KClO₃ → KCl (2); Fe(OH)₃ → Fe₂O₃ (1). Ҷавоб: A4 B3 C2 D1.",
+   "explanation_ru": "MgCO₃ → MgO (4); NaHCO₃ → Na₂CO₃ (3); KClO₃ → KCl (2); Fe(OH)₃ → Fe₂O₃ (1). Ответ: A4 B3 C2 D1."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "16,8 г NaHCO₃-ро пурра таҷзия карданд. Массаи бақияи сахтро ёбед (г).",
+   "text_ru": "16,8 г NaHCO₃ полностью разложили. Найдите массу твёрдого остатка (г).",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 10.6,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n = 0,2 мол → n(Na₂CO₃) = 0,1 мол; m = 0,1 · 106 = 10,6 г.",
+   "explanation_ru": "n = 0,2 моль → n(Na₂CO₃) = 0,1 моль; m = 0,1 · 106 = 10,6 г."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "Ҳангоми таҷзияи 34 г AgNO₃ чанд грамм нуқра ҳосил мешавад?",
+   "text_ru": "Сколько граммов серебра образуется при разложении 34 г AgNO₃?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 21.6,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n(AgNO₃) = 34 / 170 = 0,2 мол = n(Ag); m = 0,2 · 108 = 21,6 г.",
+   "explanation_ru": "n(AgNO₃) = 34 / 170 = 0,2 моль = n(Ag); m = 0,2 · 108 = 21,6 г."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "20 г CaCO₃-ро гарм карданд; массаи бақия 15,6 г шуд. Чанд грамм CaCO₃ таҷзия шуд?",
+   "text_ru": "20 г CaCO₃ нагрели; масса остатка стала 15,6 г. Сколько граммов CaCO₃ разложилось?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 10,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "Камшавии масса = m(CO₂) = 4,4 г → n(CO₂) = 0,1 мол = n(CaCO₃).\nm(CaCO₃) = 0,1 · 100 = 10 г.",
+   "explanation_ru": "Уменьшение массы = m(CO₂) = 4,4 г → n(CO₂) = 0,1 моль = n(CaCO₃).\nm(CaCO₃) = 0,1 · 100 = 10 г."
+  }
+ ]
+}

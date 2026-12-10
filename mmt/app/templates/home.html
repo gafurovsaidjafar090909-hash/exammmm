@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="{{ asset('css/home2.css') }}">
+{% endblock %}
+{% block content %}
+<div class="h2">
+<!-- ═════ Эълон ═════ -->
+<div class="h2-note"><span class="h2-spark" aria-hidden="true">✦</span><span data-i18n="noteT"></span><a class="h2-wavy" href="/ai" data-i18n="noteA"></a></div>
+
+<!-- ═════ HERO ═════ -->
+<section class="h2-hero" aria-labelledby="hxTitle">
+  <div class="h2-copy">
+    <h1 class="h2-title" id="hxTitle"><span data-subj="chem" data-i18n="htChem"></span><span data-subj="phys" data-i18n="htPhys"></span></h1>
+    <p class="h2-lead"><span data-subj="chem" data-i18n="hLead"></span><span data-subj="phys" data-i18n="pLead"></span></p>
+    <a class="h2-btn green lg" id="h2Start" href="/day/1"><span data-subj="chem" data-i18n="hBtnStart"></span><span data-subj="phys" data-i18n="pBtnStart"></span></a>
+    <a class="h2-wavy h2-block" id="h2Course" href="/course"><span data-subj="chem" data-i18n="hcChem"></span><span data-subj="phys" data-i18n="hcPhys"></span></a>
+    <p class="h2-quick-l" data-i18n="hQuick"></p>
+    <div class="h2-quick" id="h2Quick"></div>
+    <p class="h2-small"><span data-i18n="hBoard"></span> <a class="h2-wavy" id="h2Lab0" href="/lab" data-i18n="hBoardA"></a></p>
+  </div>
+  <!-- Масъалаи намунавӣ: ҷавобро интихоб кунед → шарҳ -->
+  <div class="h2-prob-wrap">
+    <div class="h2-blob" aria-hidden="true"></div>
+    <div class="h2-prob" id="h2Prob"></div>
+  </div>
+</section>
+
+<!-- ═════ Рақамҳо ═════ -->
+<section class="h2-nums" aria-label="Рақамҳо">
+  <div><b data-wm="parts">48</b><small data-i18n="wmHs1"></small></div>
+  <div><b data-wm="qs">960+</b><small data-i18n="wmHs2"></small></div>
+  <div><b>5</b><small data-i18n="wmHs3"></small></div>
+  <div><b>24/7</b><small data-i18n="wmHs4"></small></div>
+</section>
+
+<!-- ═════ Платформа (статикӣ: модели 3D бояд ҳангоми боркунӣ дар DOM бошад) ═════ -->
+<section class="h2-sec">
+  <span class="h2-script" data-i18n="plK"></span>
+  <h2 class="h2-h"><span data-subj="chem" data-i18n="plHchem"></span><span data-subj="phys" data-i18n="plHphys"></span></h2>
+  <div class="h2-bento">
+    <a class="h2-card h2-pc big" id="plLessons" href="/course">
+      <div class="h2-media cream"><div class="h2-slide"><small>1.1</small><b id="plDay1"></b><i></i><i></i><i class="s"></i></div></div>
+      <span class="h2-script sm c-gold" data-i18n="pl1k"></span><h3 data-i18n="pl1t"></h3><p data-i18n="pl1p"></p>
+    </a>
+    <div class="h2-card h2-pc big">
+      <div class="h2-media blue">
+        <!-- Саҳнаи 3D (Three.js): коди 3D дар hero3d.js / phys3d.js, тағйир дода нашудааст -->
+        <div class="hx-stage" id="stage">
+          <div class="hx-canvas" id="hero3d" data-subj="chem" role="img" data-i18n-label="hSceneLabel"></div>
+          <div class="hx-canvas" id="phys3d" data-subj="phys" role="img" data-i18n-label="pSceneLabel"></div>
+          <div class="hx-fallback" data-subj="chem" aria-hidden="true"><span></span><span></span><span></span><b></b></div>
+          <div class="hx-banner" id="motive" aria-live="polite" hidden><span class="hx-banner-k">⚛ <span data-i18n="hHits"></span>: <b id="hits">0</b></span><span class="hx-banner-t" id="motiveText"></span></div>
+          <span class="h2-sr"><span id="fps">60</span><span id="fpsP">60</span></span>
+        </div>
+        <span class="h2-media-tag" data-i18n="pl2tag"></span>
+      </div>
+      <span class="h2-script sm c-blue" data-i18n="pl2k"></span><h3><a id="plLab" href="/lab"><span data-i18n="pl2t"></span> ↗</a></h3><p><span data-subj="chem" data-i18n="pl2pChem"></span><span data-subj="phys" data-i18n="pl2pPhys"></span></p>
+    </div>
+    <a class="h2-card h2-pc" id="plTests" href="/day/1">
+      <div class="h2-media plain"><div class="h2-mini">
+        <div class="h2-mini-o"><b>A</b><span id="plOptA"></span></div>
+        <div class="h2-mini-o ok"><b>B</b><span id="plOptB"></span><em>✓</em></div>
+        <div class="h2-mini-o"><b>C</b><span id="plOptC"></span></div>
+        <span class="h2-mini-btn">+1 <span data-i18n="pl3btn"></span></span>
+      </div></div>
+      <span class="h2-script sm c-red" data-i18n="pl3k"></span><h3 data-i18n="pl3t"></h3><p data-i18n="pl3p"></p>
+    </a>
+    <a class="h2-card h2-pc" id="plProg" href="#wmHome">
+      <div class="h2-media sage"><div class="h2-bars" aria-hidden="true"><i style="height:28%"></i><i style="height:40%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:92%"></i></div></div>
+      <span class="h2-script sm c-green" data-i18n="pl4k"></span><h3 data-i18n="pl4t"></h3><p data-i18n="pl4p"></p>
+    </a>
+    <a class="h2-card h2-pc" href="/ai">
+      <div class="h2-media yellow"><div class="h2-chat"><span class="q" id="pl5q"></span><span class="a"><span data-subj="chem">∠HCH = 109,5° · sp³</span><span data-subj="phys">a = F/m = g ≈ 9,8 м/с²</span></span></div></div>
+      <span class="h2-script sm c-blue" data-i18n="pl5k"></span><h3 data-i18n="pl5t"></h3><p data-i18n="pl5p"></p>
+    </a>
+  </div>
+</section>
+
+<!-- ═════ Фанҳо, модулҳо, пешрафт — home-wm.js ═════ -->
+<div id="wmHome"></div>
+
+<!-- ═════ Даъват ═════ -->
+<section class="h2-cta">
+  <span class="h2-spark s1" aria-hidden="true">✦</span><span class="h2-spark s2" aria-hidden="true">✦</span><span class="h2-spark s3" aria-hidden="true">✦</span><span class="h2-spark s4" aria-hidden="true">✦</span>
+  <div class="h2-cta-logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#2b3d8f"/> <path d="M28.6 10.5h6.8a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 0 1-1.2 1.2h-.4v8.6l7.6 13.2c.9 1.6-.2 3.6-2 3.6H23.4c-1.8 0-2.9-2-2-3.6L29 23.1v-8.6h-.4a1.2 1.2 0 0 1-1.2-1.2v-1.6a1.2 1.2 0 0 1 1.2-1.2z" fill="#f4a338"/> <ellipse cx="29.6" cy="32.4" rx="2.3" ry="2.3" fill="#2b3d8f"/> <ellipse cx="34.6" cy="35.4" rx="1.5" ry="1.5" fill="#2b3d8f"/> <path d="M12.5 42.2c6.6-1.9 13.2-1.6 19 .6v9.6c-5.8-2.1-12.4-2.4-19-.6z" fill="#ffffff"/> <path d="M32.5 42.8c5.8-2.2 12.4-2.5 19-.6v9.6c-6.6-1.8-13.2-1.5-19 .6z" fill="#d3dbe8"/></svg>
+    <span>IlmuAmal<b>.tj</b></span>
+  </div>
+  <h2><span data-subj="chem" data-i18n="ctaHchem"></span><span data-subj="phys" data-i18n="ctaHphys"></span> <em data-i18n="ctaEm"></em> <span class="h2-heart" aria-hidden="true">♥</span></h2>
+  <div class="h2-cta-row">
+    <a class="h2-btn green lg" id="h2Cta" href="/day/1"><span data-i18n="ctaGo"></span></a>
+    <a class="h2-wavy" id="h2Cta2" href="/lab" data-i18n="ctaLab"></a>
+  </div>
+</section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+<script src="{{ asset('js/home.js') }}"></script>
+<script src="{{ asset('js/home-wm.js') }}"></script>
+<script src="{{ asset('js/hero3d.js') }}" defer></script>
+<script src="{{ asset('js/phys3d.js') }}" defer></script>
+{% endblock %}

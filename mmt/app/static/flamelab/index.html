@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Санҷиши шӯъла ва pH · IlmuAmal.tj</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="apple-touch-icon" href="/static/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#0f1216;--glass:rgba(22,26,30,.84);--line:rgba(255,255,255,.09);--ink:#e9eef2;--mut:#9aa7b2;--acc:#3ddc84;--acc-ink:#04140b;--warn:#ff8a7a;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+.panel{position:fixed;z-index:3;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 34px rgba(0,0,0,.38)}
+button,a{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#back{top:12px;left:12px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px}
+#back:hover{border-color:rgba(61,220,132,.5)}
+#topbar{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px}
+.tab{min-height:44px;padding:0 18px 0 10px;border-radius:11px;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);font-size:13px}
+.tab:hover{background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--acc-ink)}
+.tab[aria-selected="true"] b{background:rgba(0,0,0,.16)}
+#stepCard{top:76px;left:12px;width:min(370px,calc(100vw - 24px));padding:16px 18px}
+.kicker{color:var(--acc);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+#stepCard h2{margin:6px 0;font-size:20px;line-height:1.25}
+#stepCard p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .45s}
+.side{top:76px;right:12px;width:310px;padding:16px;max-height:calc(100vh - 92px);overflow:auto}
+.side h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+#obs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#obs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.04);font-size:14.5px;line-height:1.3}
+#obs li i{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor}
+#obs li.empty{color:var(--mut);background:none;padding:4px 0}
+#quiz{margin-top:14px;padding:14px;border-radius:12px;background:rgba(61,220,132,.07);border:1px solid rgba(61,220,132,.25)}
+#quiz .q{margin:0 0 10px;font-weight:800}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .12s,transform .06s;user-select:none;-webkit-user-select:none;touch-action:none}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn:active,.btn.on{transform:scale(.97)}
+.btn.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.acc:hover{background:#5ae79b}
+.btn.ok{background:#1f8f55;border-color:#3ddc84}
+.btn.bad{background:#8f2a24;border-color:#ff8a7a}
+.btn.ghost{width:100%;margin-top:14px;color:var(--mut)}
+.btn[disabled]{opacity:.55;cursor:default}
+#quizRes{margin:10px 0 0;font-size:14.5px;line-height:1.45}
+.phbig{display:flex;align-items:center;gap:14px}
+.phbig .lbl{font-weight:800;color:var(--mut);font-size:18px}
+#phVal{font-size:48px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+#phDot{margin-left:auto;width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.25);box-shadow:0 0 26px rgba(255,255,255,.12) inset;transition:background .25s}
+.scale{position:relative;margin:16px 0 4px}
+.grad{height:16px;border-radius:8px;background:linear-gradient(90deg,#e8212b,#f04a24,#f57a1f,#f9a51b,#fbd216,#c9dd2a,#6cc04a,#2fa66b,#1f9a9c,#2378c4,#3a55b5,#5a3fa8,#6e2f9a,#5a2380)}
+#phMark{position:absolute;top:-6px;width:4px;height:28px;margin-left:-2px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.5);left:0;transition:left .2s}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-top:2px}
+.ends span:first-child{color:#ff7b6b}.ends span:nth-child(2){color:#7ddc7a}.ends span:last-child{color:#a98bff}
+dl{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 10px;font-size:14.5px}
+dt{color:var(--mut)}dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ctl #pour{grid-column:1/-1;min-height:54px}
+#tip{position:fixed;z-index:6;pointer-events:none;padding:8px 12px;border-radius:10px;background:rgba(14,17,21,.94);border:1px solid var(--line);font-weight:700;font-size:14.5px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:300px}
+#tip.show{opacity:1;transform:none}
+#tip small{display:block;color:var(--mut);font-weight:600;margin-top:2px}
+#toast{position:fixed;z-index:7;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:rgba(14,17,21,.95);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45);font-weight:700;font-size:15.5px;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px currentColor}
+#gFrame{position:fixed;inset:0;z-index:2;pointer-events:none;border:12px solid rgba(70,140,255,.5);border-radius:34px;box-shadow:inset 0 0 70px rgba(60,130,255,.35);opacity:0;transition:opacity .7s}
+#gFrame.on{opacity:1}
+#gFrame span{position:absolute;bottom:18px;left:22px;padding:6px 12px;border-radius:10px;background:rgba(40,90,190,.75);font-weight:800;font-size:13px}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:17px;transition:opacity .6s}
+#loading.hide{opacity:0;pointer-events:none}
+#loading .in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:24px}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:var(--acc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  #back span{display:none}
+  #back{padding:0 14px}
+  #topbar{left:auto;right:8px;top:8px;transform:none}
+  #back{top:8px;left:8px}
+  .tab{padding:0 12px 0 8px;font-size:13.5px}
+  #stepCard{top:64px;left:8px;right:8px;width:auto;padding:12px 14px}
+  #stepCard h2{font-size:17px}
+  #stepCard p{font-size:13.5px}
+  .side{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:38vh;padding:12px}
+  #phVal{font-size:36px}
+  #phDot{width:42px;height:42px}
+  #toast{bottom:calc(38vh + 18px)}
+}
+@media (max-width:460px){ .tab span{display:none} .tab{padding:0 10px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="/static/vendor/three-r147/three.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>(window.THREE&&THREE.OrbitControls)||!window.THREE||document.write('<script src="/static/vendor/three-r147/OrbitControls.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>(window.THREE&&THREE.RoomEnvironment)||!window.THREE||document.write('<script src="/static/vendor/three-r147/RoomEnvironment.js"><\/script>')</script>
+</head>
+<body>
+<div id="stage" aria-label="Саҳнаи 3D-и лаборатория"></div>
+
+<a id="back" class="panel" href="/lab" title="Лабораторияи асосӣ">← <span>Лабораторияи асосӣ</span></a>
+
+<nav id="topbar" class="panel" role="tablist" aria-label="Таҷрибаҳо">
+  <button class="tab" role="tab" id="tab1" aria-selected="true" type="button"><b>1</b><span>Санҷиши шӯъла</span></button>
+  <button class="tab" role="tab" id="tab2" aria-selected="false" type="button"><b>2</b><span>Кислота ва ишқор</span></button>
+</nav>
+
+<section id="stepCard" class="panel" aria-live="polite">
+  <div class="kicker" id="stepK"></div>
+  <h2 id="stepT"></h2>
+  <p id="stepD"></p>
+  <div class="bar"><i id="stepBar"></i></div>
+</section>
+
+<aside id="side1" class="panel side" aria-label="Мушоҳидаҳо">
+  <h3>🔬 Мушоҳидаҳо</h3>
+  <ul id="obs"><li class="empty">Ҳоло холӣ — намакҳоро дар шӯъла санҷед.</li></ul>
+  <div id="quiz" hidden>
+    <p class="q">Намунаи X кадом ионро дорад?</p>
+    <div class="qbtns" id="qbtns"></div>
+    <p id="quizRes" aria-live="polite"></p>
+  </div>
+  <button class="btn ghost" id="reset1" type="button">↺ Аз нав оғоз кардан</button>
+</aside>
+
+<aside id="side2" class="panel side" aria-label="Нишондиҳандаҳо" hidden>
+  <h3>🧪 Титронӣ: HCl + NaOH</h3>
+  <div class="phbig"><span class="lbl">pH</span><b id="phVal">1,00</b><i id="phDot"></i></div>
+  <div class="scale" aria-hidden="true">
+    <div class="grad"></div><i id="phMark"></i>
+    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+    <div class="ends"><span>КИСЛОТА</span><span>НЕЙТРАЛӢ</span><span>ИШҚОР</span></div>
+  </div>
+  <dl>
+    <dt>NaOH-и рехташуда</dt><dd id="vVal">0,00 мл</dd>
+    <dt>Ҳаҷми умумӣ</dt><dd id="vTot">25,00 мл</dd>
+    <dt>Муодилаи ионӣ</dt><dd>H⁺ + OH⁻ → H₂O</dd>
+  </dl>
+  <div class="ctl">
+    <button class="btn acc" id="pour" type="button">💧 Пахш карда истед — рехтан</button>
+    <button class="btn" id="drop1" type="button">+1 қатра</button>
+    <button class="btn" id="reset2" type="button">↺ Аз нав</button>
+  </div>
+</aside>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"><i></i><span></span></div>
+<div id="gFrame" aria-hidden="true"><span>🥽 Айнак</span></div>
+<div id="loading"><div class="in"><div class="spin"></div><div id="loadTxt">Лаборатория бор мешавад…</div></div></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   АСОС: рендерер, саҳна, камера, равшанӣ, ҳуҷра, мизи лаборатория, ёрирасонҳо
+   ===================================================================== */
+const $ = (s) => document.querySelector(s);
+const fmt = (n, d = 2) => n.toFixed(d).replace('.', ',');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const hexCss = (h) => '#' + h.toString(16).padStart(6, '0');
+const srgb3 = (h) => new THREE.Vector3(((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255);
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TY = 0.9;          // баландии рӯи миз (м)
+const WALLZ = -0.62;     // девори қафо
+const Y_UP = V3(0, 1, 0);
+
+function labFail(msg) {
+  $('#loadTxt').textContent = msg;
+  const s = document.querySelector('#loading .spin'); if (s) s.remove();
+  $('#loading').classList.remove('hide');
+}
+if (!window.THREE || !THREE.OrbitControls || !THREE.RoomEnvironment) {
+  labFail('Китобхонаи 3D (Three.js) бор нашуд. Интернетро санҷед ва саҳифаро аз нав кушоед (F5).');
+  throw new Error('Three.js бор нашуд');
+}
+THREE.ColorManagement.legacyMode = false;
+
+const stageEl = $('#stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  labFail('Браузер WebGL-ро дастгирӣ намекунад — лабораторияи 3D кор карда наметавонад.');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.tabIndex = 0;
+stageEl.appendChild(renderer.domElement);
+const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1216);
+scene.fog = new THREE.Fog(0x0f1216, 6, 14);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.02, 40);
+camera.position.set(0, 1.55, 1.3);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+Object.assign(controls, {
+  enableDamping: true, dampingFactor: 0.08, rotateSpeed: 0.6, zoomSpeed: 0.9, panSpeed: 0.6,
+  minDistance: 0.35, maxDistance: 3.2, minPolarAngle: 0.18, maxPolarAngle: Math.PI * 0.49, screenSpacePanning: true,
+});
+controls.target.set(0, 1.0, -0.05);
+
+/* ---------- равшанӣ ---------- */
+const hemi = new THREE.HemisphereLight(0x9fb9e6, 0x0b0d10, 0.42);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff1e0, 1.55);
+key.position.set(1.4, 3.3, 2.3);
+key.target.position.set(0.9, TY, -0.1);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.015;
+scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0x8fb0ff, 0.28);
+fill.position.set(-2.5, 2.0, 1.5);
+scene.add(fill);
+
+/* ---------- ёрирасонҳои мавод ва геометрия ---------- */
+function std(color, rough = 0.6, metal = 0, extra = {}) {
+  return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMapIntensity: 0.75, ...extra });
+}
+function glassMat(extra = {}) {
+  return new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 1, thickness: 0.004, ior: 1.5,
+    specularIntensity: 1, envMapIntensity: 1.25, side: THREE.DoubleSide, ...extra,
+  });
+}
+function add(mesh, parent = scene, cast = true) { mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh; }
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, cast = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return add(m, parent, cast); }
+function box(w, h, d, mat, x, y, z, parent, cast) { return mesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent, cast); }
+function cyl(rt, rb, h, mat, x, y, z, parent, cast, seg = 32) { return mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat, x, y, z, parent, cast); }
+function lathe(pts, mat, seg = 64, parent = scene, cast = true) { return mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat, 0, 0, 0, parent, cast); }
+
+/* ---------- текстураҳо дар canvas ---------- */
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = MAX_ANISO;
+  return t;
+}
+function rrect(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+const FONT = 'Manrope, "Segoe UI", Arial, sans-serif';
+function fitFont(g, text, maxW, size, weight = 800) {
+  let s = size;
+  do { g.font = `${weight} ${s}px ${FONT}`; s -= 2; } while (g.measureText(text).width > maxW && s > 10);
+}
+const noiseTex = canvasTex(256, 256, (g, w, h) => {
+  const im = g.createImageData(w, h);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 100 + Math.random() * 110; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+}, false);
+noiseTex.wrapS = noiseTex.wrapT = THREE.RepeatWrapping;
+const glowTex = canvasTex(128, 128, (g, w) => {
+  const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.22, 'rgba(255,255,255,.55)');
+  gr.addColorStop(0.55, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, w);
+});
+
+/** Корти хурди рӯи миз («хаймача»): формулаи калон ва ном. */
+function cardTex(big, small, small2) {
+  return canvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#f2efe7'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#e4dfd2'; g.fillRect(0, h - 18, w, 18);
+    g.strokeStyle = '#cfc8b8'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#151a1f';
+    fitFont(g, big, w - 48, small2 ? 84 : 112, 800); g.fillText(big, w / 2, small2 ? h * 0.33 : h * 0.4);
+    g.fillStyle = '#4a535c';
+    fitFont(g, small, w - 40, 40, 700); g.fillText(small, w / 2, small2 ? h * 0.64 : h * 0.77);
+    if (small2) { fitFont(g, small2, w - 40, 34, 600); g.fillStyle = '#6a737c'; g.fillText(small2, w / 2, h * 0.84); }
+  });
+}
+function tentCard(tex, w, h, x, z, rotY = 0, parent = scene) {
+  const grp = new THREE.Group(); const a = 0.32;
+  const front = mesh(new THREE.PlaneGeometry(w, h), std(0xffffff, 0.75, 0, { map: tex }), 0, (h * Math.cos(a)) / 2, (h * Math.sin(a)) / 2, grp);
+  front.rotation.x = -a;
+  const backM = mesh(new THREE.PlaneGeometry(w, h), std(0xe9e4d8, 0.8), 0, (h * Math.cos(a)) / 2, -(h * Math.sin(a)) / 2, grp);
+  backM.rotation.set(a, Math.PI, 0);
+  grp.position.set(x, TY, z); grp.rotation.y = rotY;
+  parent.add(grp);
+  return grp;
+}
+
+/* ---------- ҳуҷра ---------- */
+// Кошинҳои хокистарии тира: 4×4 кошин бо дарз (текстураи canvas); ҳамон расм ҳамчун bump
+function tileCanvas(g, w, h, bump) {
+  const n = 4, s = w / n, gr = 7;
+  g.fillStyle = bump ? '#202020' : '#14171a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const v = Math.round((Math.random() - 0.5) * 10);
+    if (bump) { g.fillStyle = '#c8c8c8'; }
+    else { const b = 44 + v; g.fillStyle = `rgb(${b},${b + 4},${b + 9})`; }
+    rrect(g, i * s + gr / 2, j * s + gr / 2, s - gr, s - gr, 6); g.fill();
+    if (!bump) { // лаки шишагин: блики нарм
+      const lg = g.createLinearGradient(i * s, j * s, i * s + s, j * s + s);
+      lg.addColorStop(0, 'rgba(255,255,255,.045)'); lg.addColorStop(0.5, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,.06)');
+      g.fillStyle = lg; rrect(g, i * s + gr / 2, j * s + gr / 2, s - gr, s - gr, 6); g.fill();
+    }
+  }
+}
+const tileMap = canvasTex(1024, 1024, (g, w, h) => tileCanvas(g, w, h, false));
+const tileBump = canvasTex(1024, 1024, (g, w, h) => tileCanvas(g, w, h, true), false);
+for (const t of [tileMap, tileBump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12 / 0.6, 3.6 / 0.6); }
+const wall = mesh(new THREE.PlaneGeometry(12, 3.6), std(0xffffff, 0.42, 0, { map: tileMap, bumpMap: tileBump, bumpScale: 0.004, envMapIntensity: 0.55 }), 0.9, 1.8, WALLZ, scene, false);
+const floor = mesh(new THREE.PlaneGeometry(16, 10), std(0x17191c, 0.78, 0, { roughnessMap: noiseTex }), 0.9, 0, 2, scene, false);
+floor.rotation.x = -Math.PI / 2;
+noiseTex.repeat.set(8, 8);
+
+/* ---------- мизи лаборатория ---------- */
+const TABLE = { x0: -1.75, x1: 3.55, z0: -0.6, z1: 0.36 };
+const tableW = TABLE.x1 - TABLE.x0, tableD = TABLE.z1 - TABLE.z0, tableCX = (TABLE.x0 + TABLE.x1) / 2, tableCZ = (TABLE.z0 + TABLE.z1) / 2;
+const topMat = std(0x1e2125, 0.32, 0, { envMapIntensity: 0.9 });
+box(tableW, 0.04, tableD, topMat, tableCX, TY - 0.02, tableCZ, scene, false);
+const cabMat = std(0x2a2e33, 0.62);
+box(tableW - 0.08, TY - 0.14, tableD - 0.06, cabMat, tableCX, 0.08 + (TY - 0.14) / 2, tableCZ - 0.02, scene, true);
+box(tableW - 0.14, 0.08, tableD - 0.14, std(0x0c0e10, 0.8), tableCX, 0.04, tableCZ - 0.04, scene, false); // плинтус
+{
+  const seam = std(0x15181b, 0.7), steel = std(0xb9c0c7, 0.28, 1);
+  const front = TABLE.z1 - 0.05 + 0.001;
+  box(tableW - 0.08, 0.006, 0.004, seam, tableCX, TY - 0.17, front, scene, false);
+  for (let x = TABLE.x0 + 0.04 + 0.6; x < TABLE.x1 - 0.1; x += 0.6) box(0.006, TY - 0.2, 0.004, seam, x, 0.1 + (TY - 0.2) / 2, front, scene, false);
+  for (let x = TABLE.x0 + 0.04 + 0.3; x < TABLE.x1 - 0.1; x += 0.6) { const hnd = cyl(0.006, 0.006, 0.12, steel, x, TY - 0.24, front + 0.02, scene, false, 12); hnd.rotation.z = Math.PI / 2; }
+}
+// розеткаҳо дар девор
+function socket(x, y) {
+  const g = new THREE.Group(); g.position.set(x, y, WALLZ + 0.007); scene.add(g);
+  box(0.085, 0.085, 0.012, std(0xe8e7e2, 0.38), 0, 0, 0, g, false);
+  cyl(0.026, 0.026, 0.004, std(0xd9d8d2, 0.45), 0, 0, 0.007, g, false).rotation.x = Math.PI / 2;
+  for (const dx of [-0.0095, 0.0095]) cyl(0.0024, 0.0024, 0.006, std(0x111111, 0.6), dx, 0, 0.008, g, false, 12).rotation.x = Math.PI / 2;
+  return g;
+}
+const sockets = [socket(1.02, TY + 0.24), socket(1.12, TY + 0.24), socket(3.0, TY + 0.24), socket(3.1, TY + 0.24)];
+
+/* ---------- тахтаи девор (рама + сатҳи canvas) ---------- */
+function wallBoard(tex, w, h, x, y) {
+  const g = new THREE.Group(); g.position.set(x, y, WALLZ + 0.02); scene.add(g);
+  const frame = std(0x9aa3ab, 0.32, 1);
+  box(w + 0.05, h + 0.05, 0.02, std(0x1a1d21, 0.6), 0, 0, -0.004, g, true);
+  for (const [bw, bh, bx, by] of [[w + 0.06, 0.025, 0, h / 2 + 0.02], [w + 0.06, 0.025, 0, -h / 2 - 0.02], [0.025, h + 0.06, w / 2 + 0.02, 0], [0.025, h + 0.06, -w / 2 - 0.02, 0]])
+    box(bw, bh, 0.03, frame, bx, by, 0.002, g, true);
+  const face = mesh(new THREE.PlaneGeometry(w, h), std(0xffffff, 0.55, 0, { map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, envMapIntensity: 0.35 }), 0, 0, 0.0075, g, false);
+  return { g, face };
+}
+
+/* ---------- аниматсияҳо (tween) ---------- */
+const tweens = [];
+function tween(dur, fn, ease = easeIO) {
+  if (RM) dur = Math.min(dur, 0.25);
+  return new Promise((res) => tweens.push({ t: 0, dur: Math.max(dur, 0.001), fn, ease, res }));
+}
+const wait = (s) => tween(s, () => {});
+function updateTweens(dt) {
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const tw = tweens[i]; tw.t += dt; const k = Math.min(1, tw.t / tw.dur);
+    tw.fn(tw.ease(k));
+    if (k >= 1) { tweens.splice(i, 1); tw.res(); }
+  }
+}
+/** Ҷисмро ба мавқеъ ва quaternion бо easing мебарад. */
+function moveTo(obj, pos, quat, dur) {
+  const p0 = obj.position.clone(), q0 = obj.quaternion.clone();
+  return tween(dur, (k) => { obj.position.lerpVectors(p0, pos, k); obj.quaternion.slerpQuaternions(q0, quat, k); });
+}
+
+/* ---------- hitbox-ҳо (raycaster), tooltip, toast ---------- */
+const hits = [];
+const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+function hitbox(keyName, name, w, h, d, x, y, z, parent = scene, sub = '') {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), hitMat);
+  m.position.set(x, y, z); m.userData = { key: keyName, name, sub }; parent.add(m); hits.push(m);
+  return m;
+}
+let toastTimer = 0;
+function toast(msg, color = 0x3ddc84, ms = 3200) {
+  const el = $('#toast');
+  el.querySelector('span').textContent = msg;
+  const c = hexCss(color); const dot = el.querySelector('i'); dot.style.background = c; dot.style.color = c;
+  el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+const warn = (msg) => toast(msg, 0xff8a7a);
+/* =====================================================================
+   ТАБИ 1: САНҶИШИ ШӮЪЛА — ҷадвали даврӣ, горелка, шӯъла, симча, қадамҳо
+   ===================================================================== */
+const FL_X = 0, FL_Z = -0.05;               // ҷойи горелка
+const BURNER_TOP = TY + 0.012 + 0.022 + 0.13; // нӯги найчаи горелка
+const FL0 = V3(FL_X, BURNER_TOP, FL_Z);     // асоси шӯъла
+const FHOT = V3(FL_X, BURNER_TOP + 0.042, FL_Z); // ҷойи гармтарини шӯъла (симча дар ин ҷо)
+const BLUE = 0x4c7cff;
+
+const SALTS = [
+  { key: 'LiCl', f: 'LiCl', name: 'Хлориди литий', el: 'Литий', ion: 'Li⁺', z: 3, color: 0xff2348, cname: 'сурхи қирмизӣ', powder: 0xf3f1ec },
+  { key: 'NaCl', f: 'NaCl', name: 'Хлориди натрий', el: 'Натрий', ion: 'Na⁺', z: 11, color: 0xffb21a, cname: 'зарди норинҷии дурахшон', powder: 0xf8f8f5 },
+  { key: 'KCl', f: 'KCl', name: 'Хлориди калий', el: 'Калий', ion: 'K⁺', z: 19, color: 0xb07cff, cname: 'бунафши лилӣ', powder: 0xf1f1f5 },
+  { key: 'CaCl2', f: 'CaCl₂', name: 'Хлориди калсий', el: 'Калсий', ion: 'Ca²⁺', z: 20, color: 0xff6424, cname: 'норинҷии хиштӣ', powder: 0xeeebe4 },
+  { key: 'CuCl2', f: 'CuCl₂', name: 'Хлориди мис (II)', el: 'Мис', ion: 'Cu²⁺', z: 29, color: 0x2ee89e, cname: 'кабуду сабз', powder: 0x3aa69e },
+];
+SALTS.forEach((s, i) => { s.pos = V3(-1.0 + i * 0.15, TY, 0.08); });
+
+/* ---------- Ҷадвали даврии элементҳо (118 элемент дар canvas) ---------- */
+const PT_SYM = ('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr ' +
+  'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os ' +
+  'Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og').split(' ');
+const PT_COL = { alk: '#c4473f', ae: '#d4832e', tm: '#3b6ea6', pt: '#4f8a63', md: '#3a9a90', nm: '#77a83a', hal: '#2e9bcc', ng: '#8559c2', lan: '#ad5896', act: '#9c4c6b' };
+const PT_LEG = [['alk', 'Металлҳои ишқорӣ'], ['ae', 'Металлҳои ишқорзаминӣ'], ['tm', 'Металлҳои гузариш'], ['pt', 'Металлҳои дигар'], ['md', 'Металлоидҳо'],
+  ['nm', 'Ғайриметаллҳо'], ['hal', 'Галогенҳо'], ['ng', 'Газҳои инертӣ'], ['lan', 'Лантаноидҳо'], ['act', 'Актиноидҳо']];
+function ptCell(z) { // [сутун 1..18, қатор 1..7; 9 — лантаноидҳо, 10 — актиноидҳо]
+  if (z === 1) return [1, 1]; if (z === 2) return [18, 1];
+  if (z <= 10) return z <= 4 ? [z - 2, 2] : [z + 8, 2];
+  if (z <= 18) return z <= 12 ? [z - 10, 3] : [z, 3];
+  if (z <= 36) return [z - 18, 4];
+  if (z <= 54) return [z - 36, 5];
+  if (z <= 56) return [z - 54, 6];
+  if (z <= 71) return [z - 54, 9];
+  if (z <= 86) return [z - 68, 6];
+  if (z <= 88) return [z - 86, 7];
+  if (z <= 103) return [z - 86, 10];
+  return [z - 100, 7];
+}
+function ptCat(z) {
+  if ([1, 6, 7, 8, 15, 16, 34].includes(z)) return 'nm';
+  if ([9, 17, 35, 53, 85, 117].includes(z)) return 'hal';
+  if ([2, 10, 18, 36, 54, 86, 118].includes(z)) return 'ng';
+  if ([3, 11, 19, 37, 55, 87].includes(z)) return 'alk';
+  if ([4, 12, 20, 38, 56, 88].includes(z)) return 'ae';
+  if ([5, 14, 32, 33, 51, 52].includes(z)) return 'md';
+  if (z >= 57 && z <= 71) return 'lan';
+  if (z >= 89 && z <= 103) return 'act';
+  if ([13, 31, 49, 50, 81, 82, 83, 84, 113, 114, 115, 116].includes(z)) return 'pt';
+  return 'tm';
+}
+let ptHi = null; // { z, color }
+function drawPT(g, w, h) {
+  g.fillStyle = '#0e1115'; g.fillRect(0, 0, w, h);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#eef2f5'; g.font = `800 62px ${FONT}`; g.fillText('Ҷадвали даврии элементҳо', w / 2, 60);
+  const mx = 46, top = 118, cw = (w - 2 * mx) / 18, ch = cw * 0.92, gap = 5;
+  const rowY = (r) => top + (r <= 7 ? r - 1 : 7.35 + (r - 9)) * ch;
+  const cell = (x, y, bg, num, sym, hi) => {
+    if (hi) { g.save(); g.shadowColor = hi; g.shadowBlur = 46; g.fillStyle = hi; rrect(g, x - 4, y - 4, cw - gap + 8, ch - gap + 8, 14); g.fill(); g.restore(); }
+    g.fillStyle = hi || bg; rrect(g, x, y, cw - gap, ch - gap, 10); g.fill();
+    const lg = g.createLinearGradient(0, y, 0, y + ch); lg.addColorStop(0, 'rgba(255,255,255,.14)'); lg.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = lg; rrect(g, x, y, cw - gap, ch - gap, 10); g.fill();
+    if (hi) { g.lineWidth = 5; g.strokeStyle = '#ffffff'; rrect(g, x, y, cw - gap, ch - gap, 10); g.stroke(); }
+    g.fillStyle = hi ? '#0b0d10' : 'rgba(255,255,255,.78)'; g.textAlign = 'left'; g.font = `700 21px ${FONT}`; g.fillText(num, x + 9, y + 18);
+    g.textAlign = 'center'; g.fillStyle = hi ? '#0b0d10' : '#ffffff'; g.font = `800 ${sym.length > 2 ? 30 : 42}px ${FONT}`; g.fillText(sym, x + (cw - gap) / 2, y + ch * 0.58);
+  };
+  for (let z = 1; z <= 118; z++) {
+    const [c, r] = ptCell(z);
+    cell(mx + (c - 1) * cw, rowY(r), PT_COL[ptCat(z)], String(z), PT_SYM[z - 1], ptHi && ptHi.z === z ? ptHi.color : null);
+  }
+  // ҷойҳои лантаноидҳо ва актиноидҳо
+  for (const [r, txt, cat] of [[6, '57–71', 'lan'], [7, '89–103', 'act']]) {
+    const x = mx + 2 * cw, y = rowY(r);
+    g.globalAlpha = 0.55; g.fillStyle = PT_COL[cat]; rrect(g, x, y, cw - gap, ch - gap, 10); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = '#fff'; g.font = `700 22px ${FONT}`; g.fillText(txt, x + (cw - gap) / 2, y + ch / 2);
+  }
+  // шарҳи рангҳо (дар ҷойи холии қаторҳои 1–3)
+  g.textAlign = 'left';
+  PT_LEG.forEach(([k, name], i) => {
+    const col = i < 5 ? 0 : 1, row = i % 5;
+    const x = mx + 2.4 * cw + col * 4.9 * cw, y = top + 10 + row * ch * 0.54;
+    g.fillStyle = PT_COL[k]; rrect(g, x, y, 34, 34, 7); g.fill();
+    g.fillStyle = '#cfd6dc'; g.font = `700 27px ${FONT}`; g.fillText(name, x + 48, y + 18);
+  });
+}
+let ptTex = null;
+function setPTHighlight(z, color) {
+  ptHi = z ? { z, color: hexCss(color) } : null;
+  const c = ptTex.image; drawPT(c.getContext('2d'), c.width, c.height); ptTex.needsUpdate = true;
+}
+
+/* ---------- Шӯъла: ShaderMaterial + AdditiveBlending ---------- */
+const FLAME_VS = `
+uniform float uTime; uniform float uAmp;
+varying float vY; varying vec3 vN; varying vec3 vV;
+void main(){
+  vec3 p = position; float y = p.y;
+  float w1 = sin(uTime*9.0 + y*7.0)*0.55 + sin(uTime*15.3 + y*12.0 + 1.3)*0.3;
+  float w2 = cos(uTime*8.1 + y*6.0)*0.55 + cos(uTime*13.7 + y*10.0 + 0.7)*0.3;
+  p.x += w1*uAmp*y*y; p.z += w2*uAmp*y*y;
+  p.xz *= 1.0 + 0.07*sin(uTime*19.0 + y*22.0);
+  p.y *= 1.0 + 0.05*sin(uTime*11.0);
+  vY = y;
+  vec4 mv = modelViewMatrix*vec4(p,1.0);
+  vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz);
+  gl_Position = projectionMatrix*mv;
+}`;
+const FLAME_FS = `
+uniform vec3 uColor; uniform float uInt;
+varying float vY; varying vec3 vN; varying vec3 vV;
+void main(){
+  float fr = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+  float fade = smoothstep(0.0, 0.07, vY) * (1.0 - smoothstep(0.3, 1.0, vY));
+  vec3 col = mix(uColor, vec3(1.0), 0.35*(1.0-fr)*(1.0-vY));
+  float a = (0.28*(1.0-fr) + 0.72*pow(fr, 1.6)) * fade * uInt;
+  gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
+}`;
+function flameMat(int, amp, color) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColor: { value: srgb3(color) }, uInt: { value: int }, uAmp: { value: amp } },
+    vertexShader: FLAME_VS, fragmentShader: FLAME_FS, transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
+  });
+}
+function flameGeo() {
+  const raw = []; let mx = 0;
+  for (let i = 0; i <= 30; i++) { const t = i / 30, r = Math.pow(t, 0.42) * Math.pow(1 - t, 1.3); raw.push([r, t]); mx = Math.max(mx, r); }
+  return new THREE.LatheGeometry(raw.map(([r, t]) => new THREE.Vector2(Math.max(r / mx, 1e-4), t)), 40);
+}
+const FLAME = {
+  cur: { int: 0, inner: 0, h: 0.06, r: 0.012, glow: 0, light: 0, col: srgb3(BLUE) },
+  tgt: { int: 0, inner: 0, h: 0.06, r: 0.012, glow: 0, light: 0, col: srgb3(BLUE) },
+  mode: 'off',
+};
+function flameSet(mode, color = BLUE) {
+  FLAME.mode = mode;
+  const T = FLAME.tgt;
+  if (mode === 'off') Object.assign(T, { int: 0, inner: 0, h: 0.06, r: 0.012, glow: 0, light: 0 });
+  else if (mode === 'blue') Object.assign(T, { int: 0.62, inner: 1, h: 0.105, r: 0.019, glow: 0.2, light: 0.35 });
+  else Object.assign(T, { int: 1.3, inner: 0.5, h: 0.17, r: 0.03, glow: 0.62, light: 1.7 });
+  T.col = srgb3(mode === 'salt' ? color : BLUE);
+}
+
+/* ---------- объектҳои таби 1 (баъд аз боркунии шрифт сохта мешаванд) ---------- */
+let burner, flameOuter, flameInner, flameGlow, flameLight, flameParts, sparkParts;
+let tapHandle, lighter, wire, wireMat, grain, goggles, gogMats = [], gogHit, corkX, xPowder, arrow, ring, ring2, redBtn;
+const P_N = 110, S_N = 46;
+const pData = { life: new Float32Array(P_N), vel: new Float32Array(P_N * 3) };
+const sData = { life: new Float32Array(S_N), vel: new Float32Array(S_N * 3) };
+let REST_LIGHTER = null;
+const BEAKER = V3(-0.32, TY, -0.22);
+const XPOS = V3(0.76, TY, -0.27);
+
+function pointsCloud(n, size, color) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos[i * 3 + 1] = -10;
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ size, map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  const p = new THREE.Points(geo, mat); p.frustumCulled = false; scene.add(p); return p;
+}
+function moundGeo(rx, ry) {
+  const g = new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const n = 1 + 0.1 * Math.sin(x * 23 + z * 17) * Math.cos(z * 19 - x * 11) + 0.05 * Math.sin(x * 51 - z * 43);
+    p.setXYZ(i, x * rx * n, y * ry * (0.85 + 0.3 * (n - 0.9)), z * rx * n);
+  }
+  g.computeVertexNormals(); return g;
+}
+
+function buildFlameTab() {
+  // Ҷадвали даврӣ дар девор
+  ptTex = canvasTex(2048, 1216, drawPT);
+  wallBoard(ptTex, 1.6, 0.95, 0, TY + 0.79);
+  hitbox('board', 'Ҷадвали даврии элементҳо', 1.62, 0.97, 0.03, 0, TY + 0.79, WALLZ + 0.03, scene, 'Элементи санҷидашуда бо ранги шӯълааш равшан мешавад');
+  for (const s of sockets.slice(0, 2)) hitbox('socket', 'Розеткаҳо', 0.09, 0.09, 0.02, s.position.x, s.position.y, s.position.z);
+
+  // Плиткаи сафолии сафед
+  box(0.3, 0.012, 0.3, std(0xf3f3ef, 0.16, 0, { envMapIntensity: 1 }), FL_X, TY + 0.006, FL_Z);
+  hitbox('tile', 'Плиткаи сафолӣ', 0.3, 0.014, 0.3, FL_X, TY + 0.007, FL_Z, scene, 'Рӯи он горелка мегузоранд — миз намесӯзад');
+
+  // Горелкаи Бунзен
+  burner = new THREE.Group(); burner.position.set(FL_X, TY + 0.012, FL_Z); scene.add(burner);
+  lathe([[0, 0], [0.046, 0], [0.047, 0.004], [0.041, 0.012], [0.02, 0.02], [0.012, 0.022], [0, 0.022]], std(0x1d4ea6, 0.34, 0.25), 48, burner);
+  const steel = std(0xd9dee3, 0.22, 1), copper = std(0xc47a44, 0.28, 1), brass = std(0xcaa142, 0.3, 1);
+  cyl(0.0095, 0.0095, 0.13, steel, 0, 0.022 + 0.065, 0, burner);
+  cyl(0.0102, 0.0102, 0.006, steel, 0, 0.022 + 0.129, 0, burner); // лаби найча
+  cyl(0.0118, 0.0118, 0.024, copper, 0, 0.022 + 0.02, 0, burner);  // ҳалқаи мисӣ (танзими ҳаво)
+  box(0.008, 0.008, 0.002, std(0x0a0a0a, 0.9), 0, 0.042, 0.0115, burner, false); // сӯрохи ҳаво
+  const inlet = cyl(0.0042, 0.0042, 0.045, brass, 0.03, 0.011, 0, burner, true, 16); inlet.rotation.z = Math.PI / 2;
+  hitbox('burner', 'Горелкаи Бунзен', 0.1, 0.2, 0.1, FL_X, TY + 0.1, FL_Z, scene, 'Таги кабуд, найчаи пӯлодӣ, ҳалқаи мисӣ');
+
+  // Шӯъла: конуси дохилӣ + шӯълаи берунӣ, glow, зарраҳо, PointLight
+  const fg = flameGeo();
+  flameOuter = new THREE.Mesh(fg, flameMat(0, 0.28, BLUE)); flameOuter.position.copy(FL0); flameOuter.renderOrder = 10;
+  flameInner = new THREE.Mesh(fg, flameMat(0, 0.08, 0x7fc4ff)); flameInner.position.copy(FL0); flameInner.renderOrder = 11;
+  flameInner.scale.set(0.0085, 0.036, 0.0085);
+  scene.add(flameOuter, flameInner);
+  flameGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, toneMapped: false }));
+  flameGlow.position.copy(FL0).add(V3(0, 0.05, 0)); flameGlow.renderOrder = 12; scene.add(flameGlow);
+  flameLight = new THREE.PointLight(0xffffff, 0, 1.8, 2); flameLight.position.copy(FL0).add(V3(0, 0.06, 0)); scene.add(flameLight);
+  flameParts = pointsCloud(P_N, 0.0065, 0xffffff);
+  sparkParts = pointsCloud(S_N, 0.006, 0xffc070);
+
+  // Крани газ (биринҷӣ, дастаки зард)
+  const tapG = new THREE.Group(); tapG.position.set(0.36, TY, -0.45); scene.add(tapG);
+  cyl(0.02, 0.024, 0.012, brass, 0, 0.006, 0, tapG);
+  cyl(0.013, 0.013, 0.07, brass, 0, 0.047, 0, tapG);
+  const noz = cyl(0.0055, 0.0055, 0.04, brass, -0.028, 0.03, 0, tapG, true, 16); noz.rotation.z = Math.PI / 2;
+  for (let i = 0; i < 3; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.0058, 0.0012, 6, 16), brass); t.rotation.y = Math.PI / 2; t.position.set(-0.036 - i * 0.006, 0.03, 0); add(t, tapG); }
+  tapHandle = new THREE.Group(); tapHandle.position.set(0, 0.086, 0); tapG.add(tapHandle);
+  cyl(0.008, 0.008, 0.008, brass, 0, -0.002, 0, tapHandle);
+  box(0.08, 0.009, 0.016, std(0xf2c12e, 0.38), 0.03, 0.004, 0, tapHandle);
+  tapHandle.rotation.y = Math.PI / 2; // пӯшида: дастак ба қубур перпендикуляр
+  hitbox('tap', 'Крани газ', 0.09, 0.11, 0.09, 0.36, TY + 0.055, -0.45, scene, 'Биринҷӣ, дастаки зард — 90° мегардад');
+
+  // Шланги норинҷӣ (TubeGeometry аз CatmullRom)
+  const hose = new THREE.CatmullRomCurve3([
+    V3(FL_X + 0.052, TY + 0.023, FL_Z), V3(0.09, TY + 0.016, -0.06), V3(0.15, TY + 0.0065, -0.13), V3(0.22, TY + 0.0065, -0.3),
+    V3(0.27, TY + 0.009, -0.42), V3(0.3, TY + 0.024, -0.45), V3(0.318, TY + 0.03, -0.45),
+  ]);
+  mesh(new THREE.TubeGeometry(hose, 90, 0.0058, 14), std(0xe8621c, 0.5, 0, { envMapIntensity: 0.9 }));
+  hitbox('hose', 'Шланги газ', 0.3, 0.03, 0.42, 0.17, TY + 0.015, -0.25, scene, 'Резинӣ — газро аз кран ба горелка мебарад');
+
+  // Оташгираки газӣ
+  lighter = new THREE.Group(); scene.add(lighter);
+  box(0.1, 0.03, 0.022, std(0x7f868d, 0.48, 0.15), 0.05, 0, 0, lighter);
+  box(0.03, 0.022, 0.024, std(0x2a2d31, 0.7), 0.088, -0.004, 0, lighter);
+  redBtn = box(0.024, 0.008, 0.012, std(0xd3261f, 0.4), 0.06, 0.017, 0, lighter);
+  const lnoz = cyl(0.0042, 0.0036, 0.17, std(0xcfd4d9, 0.2, 1), -0.085, 0, 0, lighter, true, 16); lnoz.rotation.z = Math.PI / 2;
+  REST_LIGHTER = { p: V3(0.34, TY + 0.0115, 0.17), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.35, 0)) };
+  lighter.position.copy(REST_LIGHTER.p); lighter.quaternion.copy(REST_LIGHTER.q);
+  hitbox('lighter', 'Оташгираки газӣ', 0.3, 0.045, 0.045, -0.035, 0, 0, lighter, 'Дастаи хокистарӣ, тугмаи сурх');
+
+  // Симчаи нихромӣ: дастаи сурх, сими тунук, ҳалқа дар нӯг
+  wire = new THREE.Group(); scene.add(wire);
+  wireMat = std(0x9b988f, 0.32, 1, { emissive: 0xff3a0a, emissiveIntensity: 0 });
+  box(0.014, 0.09, 0.014, std(0xc8211b, 0.45), 0, 0.045, 0, wire);
+  cyl(0.004, 0.0035, 0.008, std(0xb8bec4, 0.3, 1), 0, 0.093, 0, wire, true, 12);
+  cyl(0.0016, 0.0016, 0.1, wireMat, 0, 0.14, 0, wire, true, 8);
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.0045, 0.0013, 8, 28), wireMat); loop.position.set(0, 0.1942, 0); add(loop, wire);
+  grain = new THREE.Mesh(new THREE.SphereGeometry(0.0036, 12, 8), std(0xffffff, 0.95)); grain.position.set(0, 0.1942, 0); grain.visible = false; wire.add(grain);
+  hitbox('wire', 'Симчаи нихромӣ', 0.035, 0.21, 0.035, 0, 0.1, 0, wire, 'Ҳалқа дар нӯг — барои гирифтани намак');
+
+  // Табақчаҳои шишагии соат бо намак ва кортҳо
+  const wgPts = [[0, 0], [0.02, 0.0015], [0.04, 0.0062], [0.05, 0.0108], [0.0506, 0.0118], [0.0485, 0.012], [0.038, 0.0078], [0.019, 0.0034], [0, 0.0019]];
+  for (const s of SALTS) {
+    const dish = lathe(wgPts, glassMat({ thickness: 0.002 }), 64, scene, false); dish.position.copy(s.pos);
+    const m = mesh(moundGeo(0.026, 0.0095), std(s.powder, 0.95, 0, { bumpMap: noiseTex, bumpScale: 0.002 }), s.pos.x, s.pos.y + 0.0019, s.pos.z);
+    m.rotation.y = Math.random() * 6;
+    tentCard(cardTex(s.f, s.name), 0.11, 0.055, s.pos.x, s.pos.z + 0.085);
+    hitbox(s.key, `${s.f} — ${s.name}`, 0.13, 0.07, 0.2, s.pos.x, TY + 0.035, s.pos.z + 0.04, scene, 'Клик — санҷиш дар шӯъла');
+  }
+
+  // Стакани HCl-и обшуда
+  const bk = new THREE.Group(); bk.position.copy(BEAKER); scene.add(bk);
+  lathe([[0, 0], [0.035, 0], [0.036, 0.004], [0.036, 0.085], [0.0378, 0.0885], [0.0372, 0.0895], [0.0335, 0.087], [0.0335, 0.004], [0, 0.004]], glassMat(), 64, bk, false);
+  mesh(new THREE.CylinderGeometry(0.0333, 0.0333, 0.045, 48), new THREE.MeshPhysicalMaterial({ color: 0xcbdbe7, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 }), 0, 0.004 + 0.0225, 0, bk, false);
+  const lbl = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#c0261f'; g.fillRect(0, 0, w, 22); g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitFont(g, 'HCl', w - 20, 58); g.fillText('HCl', w / 2, 66); fitFont(g, 'обшуда', w - 20, 24, 700); g.fillText('обшуда', w / 2, 108); });
+  const lblM = new THREE.Mesh(new THREE.CylinderGeometry(0.0364, 0.0364, 0.03, 32, 1, true, -0.55, 1.1), std(0xffffff, 0.6, 0, { map: lbl })); lblM.position.y = 0.06; bk.add(lblM);
+  tentCard(cardTex('HCl-и обшуда', 'барои тоза кардан', 'кислотаи хлорид'), 0.13, 0.065, BEAKER.x, BEAKER.z + 0.09);
+  hitbox('hcl', 'HCl-и обшуда — барои тоза кардан', 0.09, 0.12, 0.17, BEAKER.x, TY + 0.06, BEAKER.z + 0.04, scene, 'Симчаро дар он шуста, дар шӯъла гарм мекунанд');
+
+  // Айнаки муҳофизатии кабуд
+  goggles = new THREE.Group(); goggles.position.set(0.62, TY, 0.13); goggles.rotation.y = -0.25; scene.add(goggles);
+  const lensM = new THREE.MeshPhysicalMaterial({ color: 0x6fa8ff, transmission: 0.55, roughness: 0.08, thickness: 0.003, ior: 1.5, transparent: true, envMapIntensity: 1.2 });
+  const rimM = std(0x1b4b94, 0.55, 0, { transparent: true }), strapM = std(0x223a66, 0.85, 0, { transparent: true });
+  gogMats = [lensM, rimM, strapM];
+  for (const dx of [-0.031, 0.031]) {
+    const rim = new THREE.Mesh(new THREE.CapsuleGeometry(0.019, 0.024, 6, 20), rimM); rim.rotation.z = Math.PI / 2; rim.scale.set(1, 1, 0.75); rim.position.set(dx, 0.024, -0.004); add(rim, goggles);
+    const lens = new THREE.Mesh(new THREE.CapsuleGeometry(0.0165, 0.022, 6, 20), lensM); lens.rotation.z = Math.PI / 2; lens.scale.set(1, 1, 0.55); lens.position.set(dx, 0.024, 0.004); add(lens, goggles, false);
+  }
+  box(0.016, 0.01, 0.012, rimM, 0, 0.03, 0, goggles);
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.0045, 8, 40, Math.PI), strapM); strap.rotation.x = -Math.PI / 2; strap.position.set(0, 0.022, -0.002); strap.scale.set(1, 1.15, 1); add(strap, goggles);
+  gogHit = hitbox('goggles', 'Айнаки муҳофизатӣ', 0.16, 0.06, 0.15, 0, 0.026, -0.035, goggles, 'Пеш аз кор ҳатман пӯшед');
+
+  // «НАМУНАИ X — номаълум»: пробирка бо пӯкак дар штатив
+  const wood = std(0x8a5a36, 0.68, 0, { bumpMap: noiseTex, bumpScale: 0.001 });
+  const rack = new THREE.Group(); rack.position.copy(XPOS); scene.add(rack);
+  box(0.17, 0.012, 0.055, wood, 0, 0.074, 0, rack);
+  box(0.17, 0.012, 0.055, wood, 0, 0.006, 0, rack);
+  for (const dx of [-0.079, 0.079]) box(0.012, 0.068, 0.055, wood, dx, 0.04, 0, rack);
+  for (const dx of [-0.04, 0.04]) cyl(0.0105, 0.0105, 0.0125, std(0x2a1a10, 0.9), dx, 0.074, 0, rack, false, 20); // сӯрохҳои холӣ
+  const tube = lathe(tubeProfile(0.0085, 0.0075, 0.11), glassMat({ thickness: 0.0015 }), 40, rack, false); tube.position.y = 0.012;
+  xPowder = mesh(new THREE.CylinderGeometry(0.0068, 0.0055, 0.012, 20), std(0xffffff, 0.95, 0, { bumpMap: noiseTex, bumpScale: 0.001 }), 0, 0.0225, 0, rack);
+  corkX = cyl(0.0098, 0.0078, 0.02, std(0xa77446, 0.88, 0, { bumpMap: noiseTex, bumpScale: 0.0015 }), XPOS.x, TY + 0.012 + 0.11 + 0.004, XPOS.z, scene, true, 20);
+  tentCard(cardTex('НАМУНАИ X', 'номаълум'), 0.12, 0.06, XPOS.x, XPOS.z + 0.085);
+  hitbox('X', 'НАМУНАИ X — номаълум', 0.18, 0.16, 0.16, XPOS.x, TY + 0.08, XPOS.z + 0.04, scene, 'Яке аз 5 намак — бо ранги шӯъла муайян кунед');
+
+  // Тирчаи сабзи 3D ва ҳалқаи пулсдор
+  const arM = std(0x3ddc84, 0.35, 0, { emissive: 0x3ddc84, emissiveIntensity: 0.9 });
+  arrow = new THREE.Group(); scene.add(arrow);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.036, 24), arM); cone.rotation.x = Math.PI; cone.position.y = 0.018; arrow.add(cone);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.045, 16), arM); shaft.position.y = 0.058; arrow.add(shaft);
+  const rgeo = new THREE.RingGeometry(1, 1.13, 56); rgeo.rotateX(-Math.PI / 2);
+  ring = new THREE.Mesh(rgeo, new THREE.MeshBasicMaterial({ color: 0x3ddc84, transparent: true, depthWrite: false, toneMapped: false }));
+  ring2 = new THREE.Mesh(rgeo, new THREE.MeshBasicMaterial({ color: 0x3ddc84, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false }));
+  scene.add(ring, ring2);
+  anchors();
+  resetFlameScene();
+}
+
+function tubeProfile(ro, ri, h) {
+  const pts = [];
+  for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + (i / 10) * (Math.PI / 2); pts.push([Math.max(Math.cos(a) * ro, 0), ro + Math.sin(a) * ro]); }
+  pts.push([ro, h], [ro + 0.0007, h + 0.0008], [ri, h + 0.0004], [ri, ro]);
+  for (let i = 10; i >= 0; i--) { const a = -Math.PI / 2 + (i / 10) * (Math.PI / 2); pts.push([Math.max(Math.cos(a) * ri, 0), ro + Math.sin(a) * ri]); }
+  return pts;
+}
+
+/* ---------- ҳолатҳои симча ---------- */
+const TIP = 0.1942;
+function wirePose(tip, dir) {
+  const d = dir.clone().normalize();
+  return { p: tip.clone().addScaledVector(d, -TIP), q: new THREE.Quaternion().setFromUnitVectors(Y_UP, d) };
+}
+const W_REST = () => wirePose(V3(-0.12, TY + 0.0075, 0.24), V3(1, 0, 0));
+const W_HAND = () => wirePose(V3(-0.07, TY + 0.36, 0.2), V3(0.3, 1, -0.12));
+const W_FLAME = () => wirePose(FHOT, V3(0.6, -0.25, -0.76));
+const DIP_DIR = V3(0.18, -0.8, -0.55);
+let wireHeat = 0;
+function wireTo(pose, dur = 0.8) { return moveTo(wire, pose.p, pose.q, dur); }
+
+/* ---------- Қадамҳо (8) ---------- */
+const STEPS1 = [
+  { t: 'Айнаки муҳофизатиро пӯшед', d: 'Пеш аз кор бо оташ ва кислота чашмонро ҳифз кунед. Ба айнаки кабуд дар рӯи миз клик кунед.', target: 'goggles' },
+  { t: 'Крани газро кушоед', d: 'Дастаки зарди крани газро 90° гардонед, то газ аз шланг ба горелка равад.', target: 'tap' },
+  { t: 'Оташгиракро гиред', d: 'Оташгираки газиро гиред — он ба назди горелка меояд.', target: 'lighter' },
+  { t: 'Горелкаи Бунзенро даргиронед', d: 'Ба горелка клик кунед: шарора, баъд шӯълаи кабуди гарм. Оташгирак ба ҷояш бармегардад.', target: 'burner' },
+  { t: 'Симчаро дар шӯъла тоза кунед', d: 'Симчаи нихромиро ба шӯъла дароред. Вақте ки сурх мешавад ва шӯъла ранг намегирад, симча тоза аст.', target: 'wire' },
+  { t: 'Хлориди литийро санҷед', d: 'Симчаро ба LiCl фурӯ бурда, ба шӯъла дароред ва ранги шӯъларо мушоҳида кунед.', target: 'LiCl' },
+  { t: 'Симчаро дар HCl тоза кунед', d: 'Симчаро ба кислотаи хлорид фурӯ баред ва дар шӯъла гарм кунед, то намаки пештара намонад.', target: 'hcl' },
+  { t: 'Намакҳои дигар ва Намунаи X-ро санҷед', d: 'Ба ҳар намак клик кунед — симча худкор дар HCl шуста мешавад. Дар охир Намунаи X-ро санҷед ва ионашро муайян кунед.', target: null },
+];
+const st = { step: 1 };
+let sampleX = SALTS[0];
+const OBS = new Map();
+
+function target1() {
+  if (st.step < 8) return STEPS1[st.step - 1].target;
+  for (const k of ['NaCl', 'KCl', 'CaCl2', 'CuCl2']) if (!st.tested.has(k)) return k;
+  return st.xTested ? null : 'X';
+}
+function stepView1() {
+  if (TAB !== 1) return;
+  if (st.answered) {
+    setCard('Тамом ✓', 'Офарин! Санҷиши шӯъла анҷом ёфт', 'Шумо панҷ намакро санҷидед ва ионро дар Намунаи X муайян кардед. Барои такрор «Аз нав оғоз кардан»-ро пахш кунед.', 1);
+    setArrow(null); return;
+  }
+  const s = STEPS1[st.step - 1];
+  let prog = (st.step - 1) / 8;
+  if (st.step === 8) prog = (7 + (['NaCl', 'KCl', 'CaCl2', 'CuCl2'].filter((k) => st.tested.has(k)).length + (st.xTested ? 1 : 0)) / 5) / 8;
+  setCard(`Қадами ${st.step} аз 8`, s.t, s.d, prog);
+  setArrow(st.busy ? ARROW_KEY : target1());
+}
+
+/* тирча */
+const ANCH = {};
+let ARROW_KEY = null;
+function anchors() {
+  const a = (top, ring, r) => ({ top, ring, r });
+  Object.assign(ANCH, {
+    goggles: a(V3(0.62, TY + 0.075, 0.13), V3(0.62, TY + 0.002, 0.12), 0.085),
+    tap: a(V3(0.36, TY + 0.13, -0.45), V3(0.36, TY + 0.002, -0.45), 0.05),
+    lighter: a(V3(0.3, TY + 0.06, 0.18), V3(0.3, TY + 0.002, 0.182), 0.14),
+    burner: a(V3(FL_X, TY + 0.26, FL_Z), V3(FL_X, TY + 0.0125, FL_Z), 0.06),
+    wire: a(V3(-0.22, TY + 0.07, 0.24), V3(-0.217, TY + 0.002, 0.24), 0.11),
+    hcl: a(V3(BEAKER.x, TY + 0.16, BEAKER.z), V3(BEAKER.x, TY + 0.002, BEAKER.z), 0.055),
+    X: a(V3(XPOS.x, TY + 0.22, XPOS.z), V3(XPOS.x, TY + 0.002, XPOS.z), 0.075),
+  });
+  for (const s of SALTS) ANCH[s.key] = a(V3(s.pos.x, TY + 0.08, s.pos.z), V3(s.pos.x, TY + 0.002, s.pos.z), 0.06);
+}
+function setArrow(k) {
+  ARROW_KEY = k;
+  const on = !!k && TAB === 1;
+  arrow.visible = ring.visible = ring2.visible = on;
+  if (!on) return;
+  const A = ANCH[k];
+  arrow.userData.base = A.top; ring.position.copy(A.ring); ring2.position.copy(A.ring); ring.userData.r = A.r; ring2.scale.setScalar(A.r);
+}
+
+/* ---------- амалҳо ---------- */
+async function act(fn) {
+  ARROW_KEY = null; st.busy = true; stepView1();
+  try { await fn(); } finally { st.busy = false; stepView1(); }
+}
+function onClick1(k) {
+  if (st.busy) return;
+  const salt = SALTS.find((s) => s.key === k);
+  if (!salt && !['goggles', 'tap', 'lighter', 'burner', 'wire', 'hcl', 'X'].includes(k)) return;
+  if (k !== 'goggles' && !st.goggles) return warn('Аввал айнаки муҳофизатиро пӯшед.');
+  switch (k) {
+    case 'goggles': if (!st.goggles) act(doGoggles); return;
+    case 'tap': if (st.gas) return toast('Крани газ аллакай кушода аст.'); act(doTap); return;
+    case 'lighter':
+      if (!st.gas) return warn('Аввал крани газро кушоед.');
+      if (st.lit) return toast('Горелка аллакай месӯзад.');
+      if (st.lighter) return toast('Оташгирак дар даст аст — ба горелка клик кунед.');
+      act(doLighter); return;
+    case 'burner':
+      if (st.lit) return toast('Горелка аллакай месӯзад.');
+      if (!st.gas) return warn('Аввал крани газро кушоед.');
+      if (!st.lighter) return warn('Аввал оташгиракро гиред.');
+      act(doIgnite); return;
+    case 'wire':
+      if (!st.lit) return warn('Аввал горелкаи Бунзенро даргиронед.');
+      if (st.step === 5) { act(doCleanInFlame); return; }
+      if (st.step === 7) return warn('Симчаро дар HCl тоза кунед — ба стакани HCl клик кунед.');
+      return toast('Барои санҷиш ба табақчаи намак клик кунед.', 0x9fc3ff);
+    case 'hcl':
+      if (!st.lit) return warn('Аввал горелкаи Бунзенро даргиронед.');
+      if (st.step < 6) return warn('Аввал симчаро дар шӯъла тоза кунед.');
+      if (st.step === 6) return warn('Аввал хлориди литийро (LiCl) санҷед.');
+      if (!st.dirty) return toast('Симча тоза аст — намакро санҷед.', 0x9fc3ff);
+      act(async () => { await doWash(); if (st.step === 7) st.step = 8; }); return;
+    case 'X':
+      if (st.step < 8) return warn('Намунаи X-ро дар қадами 8 санҷед.');
+      if (st.xTested) return toast('Намунаи X санҷида шуд — ба савол дар панели рост ҷавоб диҳед.', 0x9fc3ff);
+      act(() => doTest(sampleX, true)); return;
+    default:
+      if (!st.lit) return warn('Аввал горелкаи Бунзенро даргиронед.');
+      if (st.step < 6) return warn('Аввал симчаро дар шӯъла тоза кунед.');
+      if (st.step === 6 && k !== 'LiCl') return warn('Аввал хлориди литийро (LiCl) санҷед.');
+      if (st.step === 7) return warn('Аввал симчаро дар HCl тоза кунед.');
+      act(() => doTest(salt, false));
+  }
+}
+
+async function doGoggles() {
+  const p0 = goggles.position.clone(), s0 = goggles.scale.clone();
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const p1 = camera.position.clone().addScaledVector(dir, 0.14).add(V3(0, -0.02, 0));
+  const q0 = goggles.quaternion.clone(), q1 = camera.quaternion.clone();
+  ARROW_KEY = null; setArrow(null);
+  await tween(1.0, (k) => {
+    goggles.position.lerpVectors(p0, p1, k); goggles.quaternion.slerpQuaternions(q0, q1, k);
+    goggles.scale.copy(s0).multiplyScalar(1 + 1.6 * k);
+    const o = 1 - clamp((k - 0.45) / 0.55, 0, 1); gogMats.forEach((m) => { m.opacity = o; });
+  });
+  goggles.visible = false;
+  const i = hits.indexOf(gogHit); if (i >= 0) hits.splice(i, 1);
+  $('#gFrame').classList.add('on');
+  st.goggles = true; st.step = 2;
+  toast('Айнак пӯшида шуд — чашмон ҳифз шуданд.', 0x6fa8ff);
+}
+async function doTap() {
+  await tween(0.6, (k) => { tapHandle.rotation.y = (Math.PI / 2) * (1 - k); });
+  st.gas = true; st.step = 3;
+  toast('Крани газ кушода шуд. Горелкаро зуд даргиронед.', 0xf2c12e);
+}
+const LT_TIP = () => FL0.clone().add(V3(0.017, 0.006, 0.012));
+function lighterPose(tip, dir) {
+  const d = dir.clone().normalize();
+  return { p: tip.clone().addScaledVector(d, -0.17), q: new THREE.Quaternion().setFromUnitVectors(V3(-1, 0, 0), d) };
+}
+async function doLighter() {
+  const hand = lighterPose(V3(0.16, TY + 0.26, 0.1), V3(-0.8, -0.25, -0.4));
+  const hold = lighterPose(LT_TIP().add(V3(0.03, 0.03, 0.02)), V3(-0.75, -0.32, -0.38));
+  await moveTo(lighter, hand.p, hand.q, 0.7);
+  await moveTo(lighter, hold.p, hold.q, 0.6);
+  st.lighter = true; st.step = 4;
+  toast('Оташгирак дар даст. Акнун ба горелка клик кунед.', 0x9fc3ff);
+}
+async function doIgnite() {
+  const at = lighterPose(LT_TIP(), V3(-0.75, -0.32, -0.38));
+  await moveTo(lighter, at.p, at.q, 0.35);
+  redBtn.position.y = 0.013;
+  sparkBurst(LT_TIP());
+  await wait(0.22);
+  flameSet('blue'); st.lit = true;
+  redBtn.position.y = 0.017;
+  await wait(0.45);
+  const hand = lighterPose(V3(0.16, TY + 0.26, 0.1), V3(-0.8, -0.25, -0.4));
+  await moveTo(lighter, hand.p, hand.q, 0.55);
+  await moveTo(lighter, REST_LIGHTER.p, REST_LIGHTER.q, 0.6);
+  st.lighter = false; st.step = 5;
+  toast('Горелка даргиронда шуд — шӯълаи кабуди гарм.', BLUE);
+}
+async function heatInFlame(sec) {
+  await wireTo(W_FLAME(), 0.9);
+  wireHeat = 1; await wait(sec); wireHeat = 0;
+}
+async function doCleanInFlame() {
+  await wireTo(W_HAND(), 0.7);
+  await heatInFlame(3.0);
+  await wireTo(W_HAND(), 0.7); await wireTo(W_REST(), 0.7);
+  st.dirty = false; st.step = 6;
+  toast('Симча тоза шуд: дар шӯъла сурх шуд, вале ранги шӯъла иваз нашуд.', 0xff6a3a);
+}
+async function doWash() {
+  setArrow('hcl'); ARROW_KEY = 'hcl';
+  const above = wirePose(BEAKER.clone().add(V3(0, 0.13, 0)), V3(0.05, -0.95, -0.3));
+  const dip = wirePose(BEAKER.clone().add(V3(0, 0.028, 0)), V3(0.05, -0.95, -0.3));
+  await wireTo(W_HAND(), 0.6);
+  await wireTo(above, 0.6); await wireTo(dip, 0.45); await wait(0.4); await wireTo(above, 0.45);
+  await heatInFlame(1.6);
+  st.dirty = false;
+  toast('Симча дар HCl шуста ва дар шӯъла гарм карда шуд — тоза аст.', 0x9fc3ff);
+}
+async function doTest(salt, isX) {
+  if (st.dirty) { toast('Симча ифлос аст — аввал дар HCl шуста мешавад…', 0x9fc3ff); await doWash(); await wireTo(W_HAND(), 0.5); }
+  ARROW_KEY = isX ? 'X' : salt.key; setArrow(ARROW_KEY);
+  grain.material.color.setHex(salt.powder);
+  await wireTo(W_HAND(), 0.6);
+  if (isX) {
+    const d = V3(0, -1, 0.04);
+    const above = wirePose(XPOS.clone().add(V3(0, 0.215, -0.002)), d), dip = wirePose(XPOS.clone().add(V3(0, 0.026, -0.002)), d);
+    const c0 = corkX.position.clone(), cUp = c0.clone().add(V3(0, 0.05, 0)), cDown = V3(XPOS.x + 0.06, TY + 0.0098, XPOS.z + 0.03);
+    await tween(0.35, (k) => corkX.position.lerpVectors(c0, cUp, k));
+    await tween(0.35, (k) => { corkX.position.lerpVectors(cUp, cDown, k); corkX.rotation.z = (Math.PI / 2) * k; });
+    await wireTo(above, 0.6); await wireTo(dip, 0.55);
+    grain.visible = true; await wait(0.3);
+    await wireTo(above, 0.5);
+    tween(0.6, (k) => { corkX.position.lerpVectors(cDown, c0, k); corkX.rotation.z = (Math.PI / 2) * (1 - k); });
+  } else {
+    const above = wirePose(salt.pos.clone().add(V3(0, 0.065, 0)), DIP_DIR), dip = wirePose(salt.pos.clone().add(V3(0, 0.0085, 0)), DIP_DIR);
+    await wireTo(above, 0.6); await wireTo(dip, 0.45);
+    grain.visible = true; await wait(0.3);
+    await wireTo(above, 0.4);
+  }
+  await wireTo(W_FLAME(), 0.85);
+  flameSet('salt', salt.color); wireHeat = 1;
+  await tween(3.4, (k) => grain.scale.setScalar(1 - 0.8 * k), (k) => k);
+  grain.visible = false; grain.scale.setScalar(1);
+  flameSet('blue'); wireHeat = 0;
+  addObs(isX ? 'X' : salt.key, isX ? 'Намунаи X' : salt.f, salt);
+  toast(isX ? `Намунаи X — шӯълаи ${salt.cname}` : `${salt.el} — шӯълаи ${salt.cname}`, salt.color, 4200);
+  await wireTo(W_HAND(), 0.7); await wireTo(W_REST(), 0.7);
+  st.dirty = true;
+  if (isX) { st.xTested = true; showQuiz(); }
+  else { st.tested.add(salt.key); setPTHighlight(salt.z, salt.color); if (st.step === 6) st.step = 7; }
+}
+
+/* ---------- шарора ҳангоми даргирондан ---------- */
+function sparkBurst(at) {
+  const pos = sparkParts.geometry.attributes.position.array;
+  for (let i = 0; i < S_N; i++) {
+    pos[i * 3] = at.x; pos[i * 3 + 1] = at.y; pos[i * 3 + 2] = at.z;
+    const a = Math.random() * Math.PI * 2, u = Math.random() * 0.9 + 0.1, s = 0.25 + Math.random() * 0.55;
+    sData.vel[i * 3] = Math.cos(a) * u * s; sData.vel[i * 3 + 1] = (Math.random() * 0.8 + 0.2) * s; sData.vel[i * 3 + 2] = Math.sin(a) * u * s;
+    sData.life[i] = 0.18 + Math.random() * 0.25;
+  }
+  sparkParts.geometry.attributes.position.needsUpdate = true;
+}
+
+/* ---------- мушоҳидаҳо ва савол ---------- */
+function addObs(key, label, salt) {
+  OBS.set(key, { label, salt });
+  const ul = $('#obs'); ul.replaceChildren();
+  for (const [k, o] of OBS) {
+    const li = document.createElement('li');
+    const dot = document.createElement('i'); dot.style.background = dot.style.color = hexCss(o.salt.color);
+    const b = document.createElement('b'); b.textContent = o.label;
+    li.append(dot, b, document.createTextNode(' — ' + (k === 'X' ? 'шӯълаи ' : '') + o.salt.cname));
+    ul.append(li);
+  }
+}
+function showQuiz() {
+  const box = $('#quiz'), wrap = $('#qbtns'); box.hidden = false; $('#quizRes').textContent = '';
+  wrap.replaceChildren();
+  for (const s of SALTS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = s.ion;
+    b.addEventListener('click', () => answer(s, b));
+    wrap.append(b);
+  }
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function answer(s, btn) {
+  if (st.answered) return;
+  const ok = s.key === sampleX.key;
+  for (const b of $('#qbtns').children) { b.disabled = true; if (b.textContent === sampleX.ion) b.classList.add('ok'); }
+  if (!ok) btn.classList.add('bad');
+  $('#quizRes').textContent = ok
+    ? `✅ Дуруст! Шӯълаи ${sampleX.cname} — ин иони ${sampleX.ion} (${sampleX.name}) аст.`
+    : `❌ Нодуруст. Шӯъла ${sampleX.cname} буд — ин иони ${sampleX.ion} (${sampleX.name}) аст.`;
+  st.answered = true;
+  setPTHighlight(sampleX.z, sampleX.color);
+  toast(ok ? 'Офарин! Ҷавоб дуруст аст.' : 'Ҷавоби дуруст: ' + sampleX.ion, ok ? 0x3ddc84 : 0xff8a7a);
+  stepView1();
+}
+
+/* ---------- аз нав ---------- */
+function resetFlameScene() {
+  Object.assign(st, { step: 1, goggles: false, gas: false, lighter: false, lit: false, dirty: false, tested: new Set(), xTested: false, answered: false, busy: false });
+  sampleX = SALTS[Math.floor(Math.random() * SALTS.length)];
+  xPowder.material.color.setHex(sampleX.powder);
+  goggles.visible = true; goggles.position.set(0.62, TY, 0.13); goggles.rotation.set(0, -0.25, 0); goggles.scale.setScalar(1);
+  gogMats.forEach((m) => { m.opacity = 1; });
+  if (!hits.includes(gogHit)) hits.push(gogHit);
+  $('#gFrame').classList.remove('on');
+  tapHandle.rotation.y = Math.PI / 2;
+  lighter.position.copy(REST_LIGHTER.p); lighter.quaternion.copy(REST_LIGHTER.q);
+  const r = W_REST(); wire.position.copy(r.p); wire.quaternion.copy(r.q);
+  grain.visible = false; wireHeat = 0;
+  flameSet('off');
+  OBS.clear(); $('#obs').innerHTML = '<li class="empty">Ҳоло холӣ — намакҳоро дар шӯъла санҷед.</li>';
+  $('#quiz').hidden = true;
+  setPTHighlight(null);
+  stepView1();
+}
+
+/* ---------- навсозии ҳар кадр ---------- */
+let fTime = 0;
+function updateFlame(dt) {
+  fTime += dt;
+  const C = FLAME.cur, T = FLAME.tgt, k = 1 - Math.exp(-dt * 6);
+  for (const p of ['int', 'inner', 'h', 'r', 'glow', 'light']) C[p] = lerp(C[p], T[p], k);
+  C.col.lerp(T.col, 1 - Math.exp(-dt * 8));
+  const on = C.int > 0.01;
+  flameOuter.visible = flameInner.visible = flameGlow.visible = on;
+  const flick = 0.86 + 0.14 * Math.sin(fTime * 23) * Math.sin(fTime * 7.3 + 1) + 0.08 * Math.sin(fTime * 41);
+  if (on) {
+    const u = flameOuter.material.uniforms; u.uTime.value = fTime; u.uInt.value = C.int; u.uColor.value.copy(C.col);
+    const ui = flameInner.material.uniforms; ui.uTime.value = fTime * 1.3; ui.uInt.value = C.inner * 1.2;
+    flameOuter.scale.set(C.r, C.h * (0.96 + 0.06 * flick), C.r);
+    flameGlow.material.color.setRGB(C.col.x, C.col.y, C.col.z, THREE.SRGBColorSpace);
+    flameGlow.material.opacity = C.glow * flick;
+    const gs = 0.14 + C.glow * 0.42; flameGlow.scale.set(gs, gs * 1.25, 1);
+    flameGlow.position.y = FL0.y + C.h * 0.45;
+  }
+  flameLight.color.setRGB(C.col.x, C.col.y, C.col.z, THREE.SRGBColorSpace);
+  flameLight.intensity = C.light * flick;
+  // зарраҳо
+  const pos = flameParts.geometry.attributes.position.array;
+  const rate = !on ? 0 : FLAME.mode === 'salt' ? 120 : 26;
+  let spawn = rate * dt + (Math.random() < (rate * dt) % 1 ? 1 : 0);
+  for (let i = 0; i < P_N; i++) {
+    if (pData.life[i] > 0) {
+      pData.life[i] -= dt;
+      pos[i * 3] += pData.vel[i * 3] * dt; pos[i * 3 + 1] += pData.vel[i * 3 + 1] * dt; pos[i * 3 + 2] += pData.vel[i * 3 + 2] * dt;
+      if (pData.life[i] <= 0) pos[i * 3 + 1] = -10;
+    } else if (spawn >= 1) {
+      spawn--;
+      const a = Math.random() * Math.PI * 2, rr = Math.random() * C.r * 0.8;
+      pos[i * 3] = FL0.x + Math.cos(a) * rr; pos[i * 3 + 1] = FL0.y + C.h * (0.25 + Math.random() * 0.45); pos[i * 3 + 2] = FL0.z + Math.sin(a) * rr;
+      pData.vel[i * 3] = (Math.random() - 0.5) * 0.05; pData.vel[i * 3 + 1] = 0.12 + Math.random() * 0.22; pData.vel[i * 3 + 2] = (Math.random() - 0.5) * 0.05;
+      pData.life[i] = 0.25 + Math.random() * 0.45;
+    }
+  }
+  flameParts.geometry.attributes.position.needsUpdate = true;
+  flameParts.material.color.setRGB(C.col.x, C.col.y, C.col.z, THREE.SRGBColorSpace);
+  flameParts.material.opacity = FLAME.mode === 'salt' ? 0.95 : 0.45;
+  // шарораҳо
+  const sp = sparkParts.geometry.attributes.position.array; let any = false;
+  for (let i = 0; i < S_N; i++) {
+    if (sData.life[i] <= 0) continue;
+    any = true; sData.life[i] -= dt; sData.vel[i * 3 + 1] -= 2.2 * dt;
+    sp[i * 3] += sData.vel[i * 3] * dt; sp[i * 3 + 1] += sData.vel[i * 3 + 1] * dt; sp[i * 3 + 2] += sData.vel[i * 3 + 2] * dt;
+    if (sData.life[i] <= 0) sp[i * 3 + 1] = -10;
+  }
+  if (any) sparkParts.geometry.attributes.position.needsUpdate = true;
+  // симча дар шӯъла сурх мешавад
+  wireMat.emissiveIntensity = lerp(wireMat.emissiveIntensity, wireHeat * (3.4 + 0.8 * flick), 1 - Math.exp(-dt * (wireHeat ? 2.5 : 1.5)));
+  // тирча ва ҳалқа
+  if (arrow.visible) {
+    const b = arrow.userData.base; arrow.position.set(b.x, b.y + 0.012 * Math.sin(fTime * 3.2), b.z);
+    arrow.rotation.y += dt * 1.4;
+    const ph = (fTime * 0.85) % 1; ring.scale.setScalar(ring.userData.r * (1 + 0.55 * ph)); ring.material.opacity = 0.9 * (1 - ph);
+  }
+}
+/* =====================================================================
+   ТАБИ 2: КИСЛОТА ВА ИШҚОР — титронии HCl 0,1 M бо NaOH 0,1 M
+   ===================================================================== */
+const TX = 2.4, TZ = 0.0;
+const N_ACID = 0.0025, C_BASE = 0.1, V_ACID = 25, DROP_ML = 0.05, V_MAX = 50;
+const VISK = 6; // миқёси визуалии ҳаҷм дар колба
+// Шкалаи индикатори универсалӣ: pH 1 … 14
+const IND = [0xe8212b, 0xf04a24, 0xf57a1f, 0xf9a51b, 0xfbd216, 0xc9dd2a, 0x6cc04a, 0x2fa66b, 0x1f9a9c, 0x2378c4, 0x3a55b5, 0x5a3fa8, 0x6e2f9a, 0x5a2380];
+function indColor(pH) {
+  const x = clamp(pH - 1, 0, 13), i = Math.min(12, Math.floor(x)), t = x - i;
+  const a = srgb3(IND[i]), b = srgb3(IND[i + 1]);
+  return a.lerp(b, t);
+}
+const css3 = (v) => `rgb(${Math.round(v.x * 255)},${Math.round(v.y * 255)},${Math.round(v.z * 255)})`;
+/** pH аз рӯи мол. Бо ҳисоби Kw — дар дур аз нуқтаи эквивалентӣ ҳамон формулаҳои −lg[H⁺] ва 14 + lg[OH⁻]. */
+function calcPH(vB) {
+  const vTot = (V_ACID + vB) / 1000;
+  const nB = (C_BASE * vB) / 1000;
+  if (Math.abs(N_ACID - nB) < 1e-12) return 7;
+  const C = (N_ACID - nB) / vTot;               // >0 — барзиёдии H⁺, <0 — барзиёдии OH⁻
+  const H = (C + Math.sqrt(C * C + 4e-14)) / 2; // [H⁺]
+  return clamp(-Math.log10(H), 0, 14);
+}
+
+const TT = { drops: 0, pH: 1, step: 1, pouring: false, acc: 0, flying: [] };
+let liquidMesh, liquidMat, naohMesh, scHandle, phTex, Y_TIP, Y0, Y50, FLASK_Y;
+let dropPool = [];
+
+/* ---------- профили колбаи конусӣ ---------- */
+function flaskRin(y) {
+  if (y <= 0.021) return 0.0532;
+  if (y <= 0.12) return lerp(0.0532, 0.0168, (y - 0.021) / 0.099);
+  if (y <= 0.129) return lerp(0.0168, 0.0144, (y - 0.12) / 0.009);
+  return 0.0144;
+}
+const VOL_T = []; // [y, мл-и модел]
+(function () { let v = 0; for (let y = 0.0045; y <= 0.165; y += 0.0005) { VOL_T.push([y, v]); const r = flaskRin(y); v += Math.PI * r * r * 0.0005 * 1e6; } })();
+function levelFor(mlModel) {
+  for (let i = 1; i < VOL_T.length; i++) if (VOL_T[i][1] >= mlModel) { const [y0, v0] = VOL_T[i - 1], [y1, v1] = VOL_T[i]; return lerp(y0, y1, (mlModel - v0) / (v1 - v0)); }
+  return VOL_T[VOL_T.length - 1][0];
+}
+function liquidGeo(level) {
+  const pts = [new THREE.Vector2(0, 0.0045)];
+  for (let y = 0.0045; y < level; y += 0.003) pts.push(new THREE.Vector2(flaskRin(y) - 0.0005, y));
+  pts.push(new THREE.Vector2(flaskRin(level) - 0.0005, level), new THREE.Vector2(0, level));
+  return new THREE.LatheGeometry(pts, 56);
+}
+
+/* ---------- Тахтаи «Шкалаи pH» ---------- */
+function drawPHBoard(g, w, h) {
+  const pH = TT.pH;
+  g.fillStyle = '#0e1115'; g.fillRect(0, 0, w, h);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#eef2f5'; g.font = `800 66px ${FONT}`; g.fillText('Шкалаи pH', w / 2, 66);
+  const x0 = 90, cw = (w - 2 * x0) / 14, cy = 196, chh = 200;
+  for (let i = 0; i < 14; i++) {
+    const x = x0 + i * cw;
+    g.fillStyle = hexCss(IND[i]); rrect(g, x + 4, cy, cw - 8, chh, 14); g.fill();
+    const lg = g.createLinearGradient(0, cy, 0, cy + chh); lg.addColorStop(0, 'rgba(255,255,255,.18)'); lg.addColorStop(1, 'rgba(0,0,0,.15)');
+    g.fillStyle = lg; rrect(g, x + 4, cy, cw - 8, chh, 14); g.fill();
+    g.fillStyle = i >= 3 && i <= 6 ? '#14181c' : '#ffffff'; g.font = `800 64px ${FONT}`; g.fillText(String(i + 1), x + cw / 2, cy + chh / 2);
+  }
+  // нишонаи pH-и ҷорӣ
+  const mx = x0 + (clamp(pH, 0.5, 14.5) - 0.5) * cw;
+  g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(mx - 26, cy - 50); g.lineTo(mx + 26, cy - 50); g.lineTo(mx, cy - 10); g.closePath(); g.fill();
+  g.fillRect(mx - 3, cy - 6, 6, chh + 12);
+  g.font = `800 44px ${FONT}`;
+  g.textAlign = 'left'; g.fillStyle = '#ff7b6b'; g.fillText('КИСЛОТА ←', x0, cy + chh + 58);
+  g.textAlign = 'center'; g.fillStyle = '#7ddc7a'; g.fillText('НЕЙТРАЛӢ', w / 2, cy + chh + 58);
+  g.textAlign = 'right'; g.fillStyle = '#a98bff'; g.fillText('→ ИШҚОР', w - x0, cy + chh + 58);
+  // pH-и ҷорӣ
+  g.textAlign = 'center';
+  const col = css3(indColor(pH));
+  g.fillStyle = 'rgba(255,255,255,.06)'; rrect(g, w / 2 - 330, 530, 660, 130, 24); g.fill();
+  g.fillStyle = col; g.beginPath(); g.arc(w / 2 - 250, 595, 40, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffffff'; g.font = `800 76px ${FONT}`; g.fillText('pH = ' + fmt(pH), w / 2 + 40, 598);
+  g.fillStyle = '#cfd6dc'; g.font = `700 50px ${FONT}`;
+  g.fillText('кислота + ишқор → намак + об (нейтрализатсия)', w / 2, 760);
+  g.fillStyle = '#ffe08a'; g.font = `800 72px ${FONT}`; g.fillText('HCl + NaOH → NaCl + H₂O', w / 2, 880);
+  g.fillStyle = '#9fc3ff'; g.font = `700 52px ${FONT}`; g.fillText('H⁺ + OH⁻ → H₂O', w / 2, 990);
+  g.fillStyle = '#7f8a94'; g.font = `600 34px ${FONT}`; g.fillText('Индикатори универсалӣ ранги маҳлулро аз рӯи pH иваз мекунад', w / 2, 1100);
+}
+let phLast = '';
+function refreshPHBoard() {
+  const s = fmt(TT.pH); if (s === phLast) return; phLast = s;
+  const c = phTex.image; drawPHBoard(c.getContext('2d'), c.width, c.height); phTex.needsUpdate = true;
+}
+
+/* ---------- сохтани таби 2 ---------- */
+function buildTitrTab() {
+  phTex = canvasTex(2048, 1216, drawPHBoard);
+  wallBoard(phTex, 1.6, 0.95, TX, TY + 0.79);
+  hitbox('phboard', 'Шкалаи pH', 1.62, 0.97, 0.03, TX, TY + 0.79, WALLZ + 0.03, scene, 'Нишонаи сафед — pH-и ҷорӣ');
+  for (const s of sockets.slice(2)) hitbox('socket', 'Розеткаҳо', 0.09, 0.09, 0.02, s.position.x, s.position.y, s.position.z);
+
+  // Штатив: тахтаи кабуд, мили пӯлодӣ, клампҳо
+  const steel = std(0xc9cfd5, 0.25, 1), dark = std(0x2b2f34, 0.5, 0.6);
+  box(0.24, 0.012, 0.34, std(0x1f55b6, 0.38, 0.35), TX, TY + 0.006, TZ - 0.06);
+  FLASK_Y = TY + 0.012;
+  const rodZ = TZ - 0.19;
+  cyl(0.0062, 0.0062, 0.9, steel, TX, TY + 0.012 + 0.45, rodZ, scene, true, 20);
+  cyl(0.012, 0.012, 0.01, dark, TX, TY + 0.017, rodZ, scene, true, 20);
+  Y_TIP = TY + 0.215;
+  const Y_SC = Y_TIP + 0.07, YB0 = Y_SC + 0.012, YB1 = YB0 + 0.52;
+  Y0 = YB1 - 0.04; Y50 = Y0 - 0.45;
+  for (const cy of [Y_SC + 0.14, Y0 - 0.06]) {
+    box(0.03, 0.03, 0.03, dark, TX, cy, rodZ, scene);                          // муфта
+    const arm = cyl(0.004, 0.004, 0.17, steel, TX, cy, rodZ + 0.09, scene, true, 12); arm.rotation.x = Math.PI / 2;
+    for (const dx of [-0.0115, 0.0115]) box(0.006, 0.022, 0.03, std(0x30343a, 0.6), TX + dx, cy, TZ, scene); // ҷағҳои кламп
+    box(0.03, 0.008, 0.012, dark, TX, cy, TZ - 0.018, scene);
+  }
+  const knob = cyl(0.007, 0.007, 0.016, dark, TX + 0.022, Y_SC + 0.14, rodZ, scene, true, 12); knob.rotation.z = Math.PI / 2;
+
+  // Колбаи конусӣ
+  const flask = new THREE.Group(); flask.position.set(TX, FLASK_Y, TZ); scene.add(flask);
+  lathe([[0, 0], [0.055, 0], [0.058, 0.005], [0.057, 0.02], [0.019, 0.118], [0.0165, 0.128], [0.0165, 0.165], [0.019, 0.168], [0.0185, 0.1695],
+    [0.0145, 0.167], [0.0145, 0.129], [0.017, 0.12], [0.0535, 0.021], [0.054, 0.008], [0.05, 0.004], [0, 0.004]], glassMat({ thickness: 0.003 }), 72, flask, false);
+  // моеъ — ношаффоф (дар Three.js ашёи шаффоф аз паси шишаи transmission намоён нест), бо сатҳи ялақнок
+  liquidMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2 });
+  liquidMesh = mesh(liquidGeo(0.03), liquidMat, 0, 0, 0, flask, false);
+  // нишонаҳои ҳаҷм дар колба
+  const fl = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `700 30px ${FONT}`; g.textAlign = 'left';
+    [[200, '50'], [140, '100'], [80, '150']].forEach(([y, t]) => { g.fillRect(20, y, 60, 4); g.fillText(t, 90, y + 10); }); });
+  const flM = new THREE.Mesh(new THREE.CylinderGeometry(0.0425, 0.0505, 0.05, 32, 1, true, -0.45, 0.9), new THREE.MeshBasicMaterial({ map: fl, transparent: true, depthWrite: false, toneMapped: false }));
+  flM.position.y = 0.06; flask.add(flM);
+  hitbox('flask', 'Колбаи конусӣ — 25 мл HCl 0,1 M', 0.13, 0.18, 0.13, TX, FLASK_Y + 0.085, TZ, scene, 'Бо индикатори универсалӣ');
+
+  // Бюретка бо NaOH 0,1 M
+  const bur = glassMat({ thickness: 0.001 });
+  cyl(0.0075, 0.0075, YB1 - YB0, bur, TX, (YB0 + YB1) / 2, TZ, scene, false, 32).material = bur;
+  const tipG = cyl(0.0055, 0.0016, 0.06, bur, TX, Y_TIP + 0.03, TZ, scene, false, 24);
+  cyl(0.009, 0.009, 0.016, glassMat({ thickness: 0.004 }), TX, Y_SC, TZ, scene, false, 20); // ҷисми кран
+  scHandle = new THREE.Group(); scHandle.position.set(TX, Y_SC, TZ); scene.add(scHandle);
+  const scBar = cyl(0.003, 0.003, 0.05, std(0x2f6fd6, 0.4), 0, 0, 0.0, scHandle, true, 12); scBar.rotation.z = Math.PI / 2;
+  box(0.014, 0.01, 0.006, std(0x2f6fd6, 0.4), 0.028, 0, 0, scHandle);
+  const naohMat = new THREE.MeshPhysicalMaterial({ color: 0xc9d9e6, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 });
+  naohMesh = mesh(new THREE.CylinderGeometry(0.006, 0.006, 1, 24), naohMat, TX, 0, TZ, scene, false);
+  mesh(new THREE.CylinderGeometry(0.0045, 0.0012, 0.058, 16), naohMat, TX, Y_TIP + 0.03, TZ, scene, false);
+  mesh(new THREE.CylinderGeometry(0.006, 0.006, Y50 - YB0, 24), naohMat, TX, (Y50 + YB0) / 2, TZ, scene, false);
+  // ҷадвали тақсимот: 0 дар боло, 50 дар поён
+  const span = Y0 - Y50 + 0.02, gH = 2048;
+  const grad = canvasTex(128, gH, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    for (let ml = 0; ml <= 50; ml += 0.5) {
+      const y = ((0.01 + (ml / 50) * 0.45) / span) * h;
+      const major = ml % 5 === 0, mid = ml % 1 === 0;
+      g.fillRect(4, y - (major ? 2.5 : 1.5), major ? 58 : mid ? 38 : 22, major ? 5 : 3);
+      if (major) { g.font = `800 34px ${FONT}`; g.fillText(String(ml), 68, y); }
+    }
+  });
+  const gradM = new THREE.Mesh(new THREE.CylinderGeometry(0.0077, 0.0077, span, 32, 1, true, -0.7, 1.4), new THREE.MeshBasicMaterial({ map: grad, transparent: true, depthWrite: false, toneMapped: false }));
+  gradM.position.set(TX, Y50 - 0.01 + span / 2, TZ); scene.add(gradM);
+  hitbox('burette', 'Бюретка — NaOH 0,1 M', 0.05, YB1 - Y_TIP, 0.05, TX, (YB1 + Y_TIP) / 2, TZ, scene, 'Клик — як қатра (0,05 мл)');
+  hitbox('stand', 'Штатив бо клампҳо', 0.06, 0.9, 0.06, TX, TY + 0.45, rodZ, scene, 'Бюреткаро амудӣ нигоҳ медорад');
+
+  // Шишаҳои реактив бо тамға
+  bottle(2.76, -0.3, 'HCl', '0,1 M', 'кислотаи хлорид', glassMat({ thickness: 0.004 }), 0xc0261f, true, 'bHCl', 'Шишаи HCl 0,1 M');
+  bottle(2.9, -0.27, 'NaOH', '0,1 M', 'гидроксиди натрий', std(0xf1f1ee, 0.45, 0, { transparent: true, opacity: 0.96 }), 0x1f55b6, false, 'bNaOH', 'Шишаи NaOH 0,1 M');
+  dropperBottle(3.03, -0.24);
+
+  // қатраҳо (пул)
+  const dropGeo = new THREE.SphereGeometry(0.0026, 14, 10); dropGeo.scale(1, 1.35, 1);
+  const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xeef6ff, transmission: 0.85, roughness: 0.02, ior: 1.34, thickness: 0.004, envMapIntensity: 1.4 });
+  for (let i = 0; i < 24; i++) { const d = new THREE.Mesh(dropGeo, dropMat); d.visible = false; scene.add(d); dropPool.push(d); }
+  updateTitr(true);
+}
+function bottle(x, z, f, conc, name, mat, capCol, liquid, keyName, title) {
+  const g = new THREE.Group(); g.position.set(x, TY, z); scene.add(g);
+  lathe([[0, 0], [0.03, 0], [0.032, 0.006], [0.032, 0.095], [0.026, 0.11], [0.012, 0.118], [0.012, 0.132], [0.0102, 0.132], [0.0102, 0.119], [0.0235, 0.109], [0.0295, 0.095], [0.0295, 0.006], [0, 0.005]], mat, 56, g, !liquid);
+  if (liquid) mesh(new THREE.CylinderGeometry(0.0288, 0.0288, 0.07, 40), new THREE.MeshPhysicalMaterial({ color: 0xcddbe6, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 }), 0, 0.006 + 0.035, 0, g, false);
+  cyl(0.0135, 0.0135, 0.022, std(capCol, 0.45), 0, 0.14, 0, g, true, 28);
+  const lbl = canvasTex(512, 256, (c, w, h) => {
+    c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, w, h); c.fillStyle = hexCss(capCol); c.fillRect(0, 0, w, 34); c.fillRect(0, h - 20, w, 20);
+    c.fillStyle = '#121519'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    fitFont(c, f, w - 60, 96); c.fillText(f, w / 2, 100);
+    fitFont(c, conc, w - 60, 52, 800); c.fillStyle = '#c0261f'; c.fillText(conc, w / 2, 168);
+    fitFont(c, name, w - 40, 34, 700); c.fillStyle = '#4a535c'; c.fillText(name, w / 2, 212);
+  });
+  const lm = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0325, 0.055, 40, 1, true, -0.85, 1.7), std(0xffffff, 0.6, 0, { map: lbl })); lm.position.y = 0.05; g.add(lm);
+  hitbox(keyName, title, 0.07, 0.16, 0.07, x, TY + 0.08, z, scene, name);
+}
+function dropperBottle(x, z) {
+  const g = new THREE.Group(); g.position.set(x, TY, z); scene.add(g);
+  lathe([[0, 0], [0.019, 0], [0.02, 0.004], [0.02, 0.055], [0.012, 0.066], [0.008, 0.07], [0.008, 0.074], [0, 0.074]], glassMat({ color: 0x8a4a12, thickness: 0.004, attenuationColor: new THREE.Color(0x6a3208), attenuationDistance: 0.03 }), 48, g, false);
+  cyl(0.0095, 0.0095, 0.016, std(0x15171a, 0.5), 0, 0.082, 0, g, true, 24);
+  const bulb = mesh(new THREE.SphereGeometry(0.0085, 20, 14), std(0x15171a, 0.55), 0, 0.097, 0, g); bulb.scale.set(1, 1.4, 1);
+  const lbl = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, w, h); c.fillStyle = '#6cc04a'; c.fillRect(0, 0, w, 30);
+    c.fillStyle = '#121519'; c.textAlign = 'center'; c.textBaseline = 'middle'; fitFont(c, 'Индикатори', w - 40, 64); c.fillText('Индикатори', w / 2, 100); fitFont(c, 'универсалӣ', w - 40, 64); c.fillText('универсалӣ', w / 2, 175); });
+  const lm = new THREE.Mesh(new THREE.CylinderGeometry(0.0205, 0.0205, 0.032, 32, 1, true, -0.9, 1.8), std(0xffffff, 0.6, 0, { map: lbl })); lm.position.y = 0.028; g.add(lm);
+  hitbox('ind', 'Индикатори универсалӣ', 0.05, 0.12, 0.05, x, TY + 0.055, z, scene, 'Чанд қатра аллакай дар колба аст');
+}
+
+/* ---------- қатраҳо ва ҳисоб ---------- */
+const vNow = () => TT.drops * DROP_ML;
+function liquidTopY() { return FLASK_Y + levelFor((V_ACID + vNow()) * VISK); }
+function spawnDrop() {
+  if (TT.drops + TT.flying.length >= V_MAX / DROP_ML) { warn('Бюретка холӣ шуд — «Аз нав»-ро пахш кунед.'); TT.pouring = false; return false; }
+  const m = dropPool.find((d) => !d.visible); if (!m) return false;
+  m.visible = true; m.position.set(TX, Y_TIP - 0.004, TZ);
+  TT.flying.push({ m, v: 0 });
+  return true;
+}
+const STEPS2 = [
+  { t: 'pH-ро то ≈ 7 расонед', d: 'NaOH-ро аз бюретка ба колба резед. Ранги маҳлул аз сурх ба сабз иваз мешавад. Назди pH 7 қатраҳо сусттар меафтанд — эҳтиёт шавед.' },
+  { t: 'Маҳлулро ишқорӣ кунед', d: 'Боз NaOH илова кунед, то барзиёдии OH⁻ пайдо шавад ва ранг бунафш гардад (pH ≥ 12).' },
+  { t: 'Офарин!', d: 'Шумо дидед: кислота + ишқор → намак + об. Дар нуқтаи эквивалентӣ (25,00 мл NaOH) pH = 7,00. Индикатор аз сурх → сабз → бунафш гузашт.' },
+];
+function stepView2() {
+  if (TAB !== 2) return;
+  const s = STEPS2[TT.step - 1];
+  setCard(TT.step === 3 ? 'Тамом ✓' : `Қадами ${TT.step} аз 3`, s.t, s.d, TT.step === 3 ? 1 : (TT.step - 1) / 3 + clamp((TT.pH - 1) / 6, 0, 1) * (TT.step === 1 ? 1 / 3 : 0) + (TT.step === 2 ? clamp((TT.pH - 7) / 5, 0, 1) / 3 : 0));
+}
+function updateTitr(force) {
+  const V = vNow();
+  TT.pH = calcPH(V);
+  const col = indColor(TT.pH);
+  liquidMat.color.setRGB(col.x, col.y, col.z, THREE.SRGBColorSpace);
+  liquidMesh.geometry.dispose(); liquidMesh.geometry = liquidGeo(liquidTopY() - FLASK_Y);
+  const lvl = Y0 - (V / V_MAX) * 0.45, bottom = Y50 - 0.0;
+  const hgt = Math.max(0.0005, lvl - bottom); naohMesh.scale.y = hgt; naohMesh.position.y = bottom + hgt / 2;
+  $('#phVal').textContent = fmt(TT.pH); $('#phDot').style.background = css3(col);
+  $('#phMark').style.left = (clamp((TT.pH - 1) / 13, 0, 1) * 100) + '%';
+  $('#vVal').textContent = fmt(V) + ' мл'; $('#vTot').textContent = fmt(V_ACID + V) + ' мл';
+  refreshPHBoard();
+  if (!force) {
+    if (TT.step === 1 && Math.abs(TT.pH - 7) <= 0.6) { TT.step = 2; toast(`pH ≈ ${fmt(TT.pH)} — нейтрализатсия! Маҳлул сабз шуд.`, 0x6cc04a, 4200); }
+    else if (TT.step === 2 && TT.pH >= 12) { TT.step = 3; TT.pouring = false; toast('Маҳлул ишқорӣ ва бунафш шуд — Офарин!', 0x8a5cff, 4200); }
+  }
+  stepView2();
+}
+function resetTitr() {
+  TT.drops = 0; TT.step = 1; TT.pouring = false; TT.acc = 0;
+  for (const f of TT.flying) f.m.visible = false; TT.flying = [];
+  phLast = ''; updateTitr(true);
+}
+function titrFrame(dt) {
+  const near = TT.pH > 2.3 && TT.pH < 11.3;
+  if (TT.pouring) {
+    TT.acc += dt * (near ? 2.2 : 9);
+    while (TT.acc >= 1) { TT.acc -= 1; if (!spawnDrop()) break; }
+  }
+  scHandle.rotation.y = lerp(scHandle.rotation.y, TT.pouring ? Math.PI / 2 : 0, 1 - Math.exp(-dt * 10));
+  if (!TT.flying.length) return;
+  const top = liquidTopY();
+  let landed = 0;
+  for (let i = TT.flying.length - 1; i >= 0; i--) {
+    const f = TT.flying[i]; f.v += 6.5 * dt; f.m.position.y -= f.v * dt;
+    if (f.m.position.y <= top) { f.m.visible = false; TT.flying.splice(i, 1); landed++; }
+  }
+  // ҳар қатра алоҳида — то нуқтаи pH 7 (25,00 мл) гузаронда нашавад
+  for (let i = 0; i < landed; i++) { TT.drops++; updateTitr(false); }
+}
+/* =====================================================================
+   UI: табҳо, корти қадам, камера, raycaster (hover/клик), давраи асосӣ
+   ===================================================================== */
+let TAB = 1;
+function setCard(kick, title, desc, prog) {
+  $('#stepK').textContent = kick; $('#stepT').textContent = title; $('#stepD').textContent = desc;
+  $('#stepBar').style.width = Math.round(clamp(prog, 0, 1) * 100) + '%';
+}
+
+/* ---------- камера ---------- */
+const VIEWS = {
+  1: { pos: V3(-0.08, 1.8, 1.9), tgt: V3(-0.08, 1.38, -0.12), x: [-1.45, 1.35] },
+  2: { pos: V3(2.5, 1.78, 1.82), tgt: V3(2.5, 1.37, -0.1), x: [1.35, 3.45] },
+};
+function viewFor(tab) {
+  const v = VIEWS[tab], off = v.pos.clone().sub(v.tgt), a = camera.aspect;
+  const f = a < 1 ? Math.min(3.1, 1.35 / a) : a < 1.4 ? 1.22 : 1; // экрани амудӣ — камера дуртар
+  return { pos: v.tgt.clone().add(off.multiplyScalar(f)), tgt: v.tgt.clone() };
+}
+let flying = false;
+async function flyTo(tab, dur = 1.25) {
+  const v = viewFor(tab), p0 = camera.position.clone(), t0 = controls.target.clone();
+  flying = true; controls.enabled = false;
+  await tween(dur, (k) => {
+    camera.position.lerpVectors(p0, v.pos, k); camera.position.y += Math.sin(k * Math.PI) * 0.12;
+    controls.target.lerpVectors(t0, v.tgt, k);
+  });
+  controls.enabled = true; flying = false;
+}
+function clampTarget() {
+  const t = controls.target, X = VIEWS[TAB].x;
+  t.set(clamp(t.x, X[0], X[1]), clamp(t.y, TY + 0.02, 1.75), clamp(t.z, -0.5, 0.4));
+}
+
+/* ---------- табҳо ---------- */
+function switchTab(n, instant = false) {
+  if (TAB === n && !instant) return;
+  TAB = n;
+  $('#tab1').setAttribute('aria-selected', String(n === 1)); $('#tab2').setAttribute('aria-selected', String(n === 2));
+  $('#side1').hidden = n !== 1; $('#side2').hidden = n !== 2;
+  TT.pouring = false; hideTip();
+  if (n === 1) stepView1(); else { setArrow(null); stepView2(); }
+  if (instant) { const v = viewFor(n); camera.position.copy(v.pos); controls.target.copy(v.tgt); }
+  else flyTo(n);
+}
+$('#tab1').addEventListener('click', () => switchTab(1));
+$('#tab2').addEventListener('click', () => switchTab(2));
+$('#topbar').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = TAB === 1 ? 2 : 1; switchTab(n); $('#tab' + n).focus(); e.preventDefault(); }
+});
+
+/* ---------- hover ва клик дар саҳна ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const ACT1 = new Set(['goggles', 'tap', 'lighter', 'burner', 'wire', 'hcl', 'X', ...SALTS.map((s) => s.key)]);
+const KEYS2 = new Set(['burette', 'flask', 'stand', 'bHCl', 'bNaOH', 'ind', 'phboard']);
+function pick(x, y) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const h = ray.intersectObjects(hits, false);
+  return h.length ? h[0].object : null;
+}
+const tipEl = $('#tip');
+let tipTimer = 0;
+function showTip(obj, x, y) {
+  const { name, sub } = obj.userData;
+  tipEl.replaceChildren(document.createTextNode(name));
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; tipEl.append(s); }
+  const w = tipEl.offsetWidth || 200;
+  tipEl.style.left = clamp(x + 16, 8, innerWidth - w - 8) + 'px'; tipEl.style.top = clamp(y + 18, 8, innerHeight - 70) + 'px';
+  tipEl.classList.add('show');
+}
+function hideTip() { tipEl.classList.remove('show'); renderer.domElement.style.cursor = ''; }
+const isAct = (k) => (TAB === 1 && ACT1.has(k)) || (TAB === 2 && k === 'burette');
+let downAt = null;
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || flying || e.buttons) { if (e.buttons) hideTip(); return; }
+  const o = pick(e.clientX, e.clientY);
+  if (!o) return hideTip();
+  showTip(o, e.clientX, e.clientY);
+  renderer.domElement.style.cursor = isAct(o.userData.key) ? 'pointer' : '';
+});
+renderer.domElement.addEventListener('pointerleave', hideTip);
+renderer.domElement.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!downAt || flying) return;
+  const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y), dt = performance.now() - downAt.t; downAt = null;
+  if (moved > 7 || dt > 700) return;
+  const o = pick(e.clientX, e.clientY); if (!o) return;
+  const k = o.userData.key;
+  if (e.pointerType !== 'mouse') { showTip(o, e.clientX, e.clientY); clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 1400); }
+  if (TAB === 1 && !KEYS2.has(k)) onClick1(k);
+  else if (TAB === 2 && k === 'burette') spawnDrop();
+});
+
+/* ---------- тугмаҳои панелҳо ---------- */
+$('#reset1').addEventListener('click', () => { if (st.busy) return toast('Интизор шавед — амал тамом шавад.', 0x9fc3ff); resetFlameScene(); toast('Таҷриба аз нав оғоз шуд.', 0x9fc3ff); });
+const pourBtn = $('#pour');
+const pourOn = (e) => { e.preventDefault(); TT.pouring = true; pourBtn.classList.add('on'); try { pourBtn.setPointerCapture(e.pointerId); } catch { /* */ } };
+const pourOff = () => { TT.pouring = false; pourBtn.classList.remove('on'); };
+pourBtn.addEventListener('pointerdown', pourOn);
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) pourBtn.addEventListener(ev, pourOff);
+pourBtn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); TT.pouring = true; pourBtn.classList.add('on'); } });
+pourBtn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') pourOff(); });
+pourBtn.addEventListener('blur', pourOff);
+pourBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+$('#drop1').addEventListener('click', () => spawnDrop());
+$('#reset2').addEventListener('click', () => { resetTitr(); toast('Колба аз нав пур карда шуд: 25 мл HCl 0,1 M.', 0x9fc3ff); });
+addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.key === '1') switchTab(1); else if (e.key === '2') switchTab(2);
+});
+
+/* ---------- андоза ---------- */
+let rzRaf = 0;
+function onResize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  controls.maxDistance = Math.max(3.2, viewFor(1).pos.distanceTo(viewFor(1).tgt) * 1.25); // экрани амудӣ — дуртар
+  if (!flying) { const v = viewFor(TAB); camera.position.copy(v.pos); controls.target.copy(v.tgt); } // камера аз нав ҷо мегирад
+}
+addEventListener('resize', () => { cancelAnimationFrame(rzRaf); rzRaf = requestAnimationFrame(onResize); });
+
+/* ---------- давраи асосӣ ---------- */
+const clock = new THREE.Clock();
+let firstFrame = true;
+function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  updateTweens(dt);
+  updateFlame(dt);
+  titrFrame(dt);
+  if (!flying) clampTarget();
+  controls.update();
+  renderer.render(scene, camera);
+  if (firstFrame) { firstFrame = false; requestAnimationFrame(() => $('#loading').classList.add('hide')); window.__labReady = true; }
+}
+
+async function init() {
+  try { // матнҳо дар canvas бо шрифти Manrope кашида мешаванд
+    await Promise.race([Promise.all([document.fonts.load(`800 40px Manrope`), document.fonts.load(`700 40px Manrope`)]), new Promise((r) => setTimeout(r, 2500))]);
+  } catch { /* шрифти захиравӣ */ }
+  buildFlameTab();
+  buildTitrTab();
+  onResize();
+  const q = new URLSearchParams(location.search).get('tab');
+  switchTab(q === '2' ? 2 : 1, true);
+  frame();
+}
+init().catch((e) => { console.error(e); labFail('Хатои лаборатория: ' + e.message); });
+
+</script>
+</body>
+</html>

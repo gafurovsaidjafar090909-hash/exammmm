@@ -1,0 +1,203 @@
+/* =====================================================================
+   Тарҳи нави саҳифаҳои «Қисм» (/day/N) ва «Лексия» (/day/N/lecture)
+   Ягона: ҳарфҳои Geist (сарлавҳа) ва Inter (матн), ранги бунафши AI, кортҳои тоза.
+   Пас аз paper.css бор мешавад ва онро барои ҳамин ду саҳифа иваз мекунад.
+   ===================================================================== */
+html body.page-day, html body.page-lecture {
+  --l-bg: #f4f5fb; --l-card: #ffffff; --l-ink: #14162b; --l-mut: #5d6380; --l-line: rgba(79, 70, 229, .13);
+  --l-soft: #eef0ff; --l-acc: #5b5bd6; --l-acc-ink: #4338ca;
+  --l-grad: linear-gradient(135deg, #6366f1, #7c3aed 60%, #a855f7);
+  --l-shadow: 0 1px 2px rgba(20, 22, 43, .04), 0 18px 40px -26px rgba(49, 46, 129, .5);
+  --l-head: "Geist", Inter, system-ui, sans-serif; --l-body: Inter, InterVariable, system-ui, sans-serif;
+  /* тағйирёбандаҳои paper.css — ба ранги нав */
+  --p-bg: var(--l-bg); --p-card: var(--l-card); --p-line: var(--l-line); --p-ink: var(--l-ink); --p-mut: var(--l-mut);
+  --p-soft: var(--l-soft); --p-green: var(--l-acc); --p-gold: #a855f7;
+  background-color: var(--l-bg) !important;
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(168, 85, 247, .12), transparent 60%),
+                    radial-gradient(700px 420px at -5% 10%, rgba(99, 102, 241, .10), transparent 60%) !important;
+  background-size: auto !important; background-attachment: scroll; /* fixed scroll-ро вазнин мекард */
+  color: var(--l-ink); font-family: var(--l-body);
+}
+html[data-theme="dark"] body.page-day, html[data-theme="dark"] body.page-lecture {
+  --l-bg: #0c0e1a; --l-card: #151829; --l-ink: #eceefe; --l-mut: #9aa0c3; --l-line: rgba(165, 180, 252, .14);
+  --l-soft: #1d2140; --l-acc: #8b8ff7; --l-acc-ink: #c7cbff;
+  --l-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -24px rgba(0, 0, 0, .8);
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(168, 85, 247, .16), transparent 60%),
+                    radial-gradient(700px 420px at -5% 10%, rgba(99, 102, 241, .14), transparent 60%) !important;
+}
+
+/* ---------- Тугмаҳо (ягона барои ҳарду саҳифа) ---------- */
+html body:is(.page-day, .page-lecture) .dp-btn,
+html body.page-lecture .lec-nav .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px;
+  border-radius: 999px !important; font: 700 1rem/1 var(--l-body) !important; letter-spacing: -.005em;
+  text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s, box-shadow .15s, filter .15s, background .15s;
+}
+html body:is(.page-day, .page-lecture) .dp-btn.green,
+html body.page-lecture .lec-nav .btn.primary {
+  background: var(--l-grad) !important; color: #fff !important; border: 0 !important;
+  box-shadow: 0 12px 26px -12px rgba(124, 58, 237, .85) !important;
+}
+html body:is(.page-day, .page-lecture) .dp-btn.ghost,
+html body.page-lecture .lec-nav .btn:not(.primary) {
+  background: var(--l-card) !important; color: var(--l-ink) !important; border: 1.5px solid var(--l-line) !important; box-shadow: var(--l-shadow) !important;
+}
+html body:is(.page-day, .page-lecture) .dp-btn:hover:not([disabled]),
+html body.page-lecture .lec-nav .btn:hover:not([disabled]) { transform: translateY(-2px); filter: brightness(1.06); }
+html body.page-lecture .lec-nav .btn[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: none !important; }
+html body:is(.page-day, .page-lecture) :is(.dp-btn, .btn, a):focus-visible { outline: 3px solid var(--l-acc); outline-offset: 3px; }
+html body.page-day .dp-btn.lg { min-height: 56px; padding: 0 28px; font-size: 1.04rem !important; }
+html body.page-day .dp-btn.sm { min-height: 44px; padding: 0 18px; font-size: .9rem !important; }
+
+/* ═════════════════════ САҲИФАИ ҚИСМ ═════════════════════ */
+html body.page-day .dp { gap: 28px; padding-top: 22px; }
+.page-day .dp-script { font: 700 .74rem/1.2 var(--l-body) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--l-acc) !important; }
+.page-day .dp-crumbs { margin: 0 0 16px; font-size: .85rem; }
+.page-day .dp-crumbs a:hover { color: var(--l-acc); }
+
+/* Hero — корти градиентӣ */
+html body.page-day .dp-hero {
+  position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr) 250px; gap: 26px;
+  padding: 36px 38px; border-radius: 28px; color: #fff; background: var(--l-grad);
+  box-shadow: 0 30px 60px -34px rgba(91, 33, 182, .9);
+}
+html body.page-day .dp-hero::before { content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 70%); pointer-events: none; }
+html body.page-day .dp-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1.2px); background-size: 18px 18px; mask-image: linear-gradient(90deg, transparent 40%, #000); }
+.page-day .dp-copy { position: relative; z-index: 1; }
+html body.page-day .dp-hero #dayKicker { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); color: #fff !important; font-size: .72rem !important; backdrop-filter: blur(6px); }
+html body.page-day .dp-hero h1 { font: 800 clamp(2rem, 3.6vw, 2.9rem)/1.08 var(--l-head) !important; letter-spacing: -.03em; color: #fff; margin: 16px 0 14px; }
+html body.page-day .dp-lead { color: rgba(255, 255, 255, .86); font-size: 1.02rem; line-height: 1.6; }
+html body.page-day .dp-meta { gap: 8px; margin-bottom: 26px; }
+html body.page-day .dp-actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+html body.page-day .dp-meta span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-weight: 600; font-size: .84rem;
+  color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); }
+html body.page-day .dp-hero .dp-btn.green { background: #fff !important; color: #4c1d95 !important; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55) !important; }
+html body.page-day .dp-hero .dp-btn.ghost { background: rgba(255, 255, 255, .12) !important; color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; box-shadow: none !important; backdrop-filter: blur(6px); }
+/* корти рост дар hero */
+html body.page-day .dp-cover { min-height: 0; z-index: 1; }
+html body.page-day .dp-cover::before, .page-day .dp-spark { display: none; }
+html body.page-day .dp-cover-card { transform: none; width: 100%; padding: 22px; border-radius: 22px; display: grid; gap: 12px; justify-items: start;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); color: #fff; box-shadow: none; backdrop-filter: blur(10px); }
+html body.page-day .dp-cover-card b { font: 700 1.2rem/1.25 var(--l-head) !important; color: #fff; }
+html body.page-day .dp-cover-card .dp-script { color: rgba(255, 255, 255, .8) !important; }
+html body.page-day .dp-cover-n { background: rgba(255, 255, 255, .2); color: #fff; }
+
+/* Сарлавҳаи қадамҳо */
+html body.page-day .dp-maphead { margin: 38px 0 16px; align-items: center; }
+html body.page-day .dp-maphead h2 { font: 800 1.6rem/1.15 var(--l-head) !important; letter-spacing: -.02em; text-decoration: none; margin-top: 4px; }
+.page-day .dp-legend { gap: 8px; }
+.page-day .dp-legend > span { padding: 6px 12px; border-radius: 999px; background: var(--l-card); border: 1px solid var(--l-line); font-weight: 600; }
+.page-day .dp-lgi { width: 18px; height: 18px; border: 0; background: var(--l-soft); }
+.page-day .dp-lgi.done { background: #10b981; }
+.page-day .dp-lgi.cur { background: var(--l-grad); }
+
+/* Қадамҳо — се корт дар як қатор, бо хати пайвасткунанда */
+html body.page-day .dp-path { display: flex; flex-wrap: wrap; gap: 16px; padding: 0; }
+html body.page-day .dp-path::before { display: none; }
+html body.page-day .dp-step { flex: 1 1 220px; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 22px; border-radius: 22px;
+  background: var(--l-card); border: 1px solid var(--l-line); box-shadow: var(--l-shadow); grid-template-columns: none; text-align: left; transition: transform .15s, box-shadow .15s; }
+html body.page-day .dp-step:hover { transform: translateY(-3px); }
+html body.page-day .dp-step.cur { border: 2px solid transparent; background: linear-gradient(var(--l-card), var(--l-card)) padding-box, var(--l-grad) border-box;
+  box-shadow: 0 22px 44px -26px rgba(124, 58, 237, .8); }
+html body.page-day .dp-step.off { opacity: .55; }
+.page-day .dp-step-top { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 8px; }
+.page-day .dp-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 800 .95rem/1 var(--l-head); background: var(--l-soft); color: var(--l-acc-ink); }
+.page-day .dp-step.cur .dp-num { background: var(--l-grad); color: #fff; }
+.page-day .dp-step.done .dp-num { background: #10b981; color: #fff; }
+.page-day .dp-ico { font-size: 1.45rem; }
+.page-day .dp-pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: auto; padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; background: var(--l-soft); color: var(--l-mut); white-space: nowrap; }
+.page-day .dp-step.cur .dp-pill { background: rgba(124, 58, 237, .12); color: #7c3aed; }
+.page-day .dp-step.done .dp-pill { background: rgba(16, 185, 129, .14); color: #059669; }
+html[data-theme="dark"] .page-day .dp-step.cur .dp-pill { color: #c4b5fd; }
+html[data-theme="dark"] .page-day .dp-step.done .dp-pill { color: #6ee7b7; }
+.page-day .dp-step > b { font: 700 1.15rem/1.25 var(--l-head); letter-spacing: -.01em; }
+.page-day .dp-step > small { color: var(--l-mut); font-size: .88rem; line-height: 1.45; margin-bottom: 12px; flex: 1; }
+.page-day .dp-step .dp-btn { margin-top: auto; }
+/* «Қисми навбатӣ» */
+html body.page-day .dp-goal { flex: 1 1 100%; justify-self: stretch; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px;
+  border-radius: 18px; border: 1.5px dashed var(--l-line); background: transparent; text-decoration: none; color: var(--l-ink); }
+html body.page-day .dp-goal:hover { border-color: var(--l-acc); background: var(--l-soft); }
+.page-day .dp-trophy { font-size: 1.4rem; }
+html body.page-day .dp-goal .dp-script { font-size: .82rem !important; }
+
+/* Паҳлӯ: харитаи модул */
+html body.page-day .dp-side { background: var(--l-card); border: 1px solid var(--l-line); border-radius: 22px; box-shadow: var(--l-shadow); padding: 20px; }
+html body.page-day .dp-side h3 { font: 800 1.15rem/1.25 var(--l-head) !important; letter-spacing: -.01em; }
+.page-day .dp-bar { height: 8px; background: var(--l-soft); }
+.page-day .dp-bar i { background: var(--l-grad); }
+html body.page-day .dp-tree { border-left: 0; padding-left: 0; gap: 2px; }
+html body.page-day .dp-tree li::before { display: none; }
+html body.page-day .dp-tree a { padding: 9px 10px; border-radius: 12px; font-size: .88rem; border-left: 3px solid transparent; }
+html body.page-day .dp-tree a:hover { background: var(--l-soft); }
+html body.page-day .dp-tree li.on a { background: var(--l-soft); color: var(--l-ink); border-left-color: #7c3aed; box-shadow: none; }
+html body.page-day .dp-tree li.ok .dp-code::after { content: " ✓"; color: #10b981; }
+.page-day .dp-code { color: var(--l-acc); }
+html body.page-day .dp-mods a { font: 600 .9rem/1.3 var(--l-body) !important; border-radius: 12px; }
+html body.page-day .dp-mods a:hover { background: var(--l-soft); }
+
+/* Поён: қисми пешина / навбатӣ */
+html body.page-day .dp-nav { border-top: 1px solid var(--l-line); }
+
+@media (max-width: 760px) {
+  html body.page-day .dp-hero { grid-template-columns: 1fr; padding: 26px 22px; border-radius: 24px; }
+  html body.page-day .dp-cover { display: none; }
+  html body.page-day .dp-actions .dp-btn { flex: 1 1 100%; }
+}
+
+/* ═════════════════════ САҲИФАИ ЛЕКСИЯ ═════════════════════ */
+html body.page-lecture .lecture { max-width: 1180px; padding-top: 16px; font-family: var(--l-body); }
+/* сарлавҳа: тугмаи бозгашт, навори пешрафт, ҳисобгар */
+html body.page-lecture .lec-head { gap: 14px; padding: 8px 8px 8px 8px; border-radius: 999px; background: var(--l-card); border: 1px solid var(--l-line); box-shadow: var(--l-shadow); }
+html body.page-lecture .back { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--l-soft); color: var(--l-acc-ink); font-weight: 700; font-size: .92rem; gap: 6px; white-space: nowrap; }
+html body.page-lecture .back:hover { color: #fff; background: var(--l-grad); }
+html body.page-lecture .progress { flex: 1; height: 8px; border-radius: 999px; background: var(--l-soft); border: 0; overflow: hidden; }
+html body.page-lecture .progress-fill { border-radius: inherit; background: var(--l-grad) !important; transition: width .35s ease; }
+html body.page-lecture .slide-count { min-width: 64px; padding: 10px 14px; border-radius: 999px; text-align: center; font: 700 .9rem/1 var(--l-head) !important; color: var(--l-ink); background: var(--l-soft); }
+
+/* слайд */
+html body.page-lecture .slide { margin: 18px 0; padding: 40px 46px 44px; border-radius: 28px; background: var(--l-card); border: 1px solid var(--l-line); box-shadow: var(--l-shadow); }
+html body.page-lecture .slide::before { display: none; }
+html body.page-lecture .slide-title { font: 800 clamp(1.8rem, 3.2vw, 2.5rem)/1.12 var(--l-head) !important; letter-spacing: -.03em; color: var(--l-ink);
+  background: none !important; text-decoration: none !important; margin: 0 0 22px; padding: 0 0 18px; border-bottom: 1px solid var(--l-line); }
+html body.page-lecture .slide-title::before { content: ""; display: block; height: 6px; width: 54px; margin-bottom: 14px; border-radius: 6px; background: var(--l-grad); }
+html body.page-lecture .slide-body { font: 400 1.22rem/1.75 var(--l-body); color: var(--l-ink); max-width: 68ch; }
+/* бе расм: як сутуни хонданӣ, каме калонтар */
+html body.page-lecture .slide.no-media .slide-body { max-width: 74ch; font-size: 1.3rem; }
+html body.page-lecture .slide.no-media .slide-media { display: none; }
+html body.page-lecture .slide-body p { margin: 0 0 16px; }
+html body.page-lecture .bullets { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+html body.page-lecture .bullets li { position: relative; padding: 10px 14px 10px 44px; border-radius: 14px; background: var(--l-soft); margin: 0; }
+html body.page-lecture .bullets li::before { content: ""; position: absolute; left: 16px; top: 1.05em; width: 10px; height: 10px; border-radius: 50%; background: var(--l-grad); }
+html body.page-lecture .hl { color: var(--l-acc-ink); font-weight: 700; background: rgba(124, 58, 237, .08); padding: 0 4px; border-radius: 6px; }
+html body.page-lecture .eq { margin: 6px 0 18px; padding: 16px 20px; border-radius: 16px; font: 600 1.25rem/1.5 "Geist Mono", ui-monospace, monospace; color: var(--l-ink);
+  border: 2px solid transparent; border-left-width: 2px; background: linear-gradient(var(--l-soft), var(--l-soft)) padding-box, var(--l-grad) border-box; }
+html body.page-lecture .slide-media .placeholder { min-height: 240px; border-radius: 20px; border: 2px dashed var(--l-line); background: var(--l-soft); color: var(--l-mut); font-size: .9rem; }
+html body.page-lecture .slide-media img { border-radius: 20px; border: 1px solid var(--l-line); }
+html body.page-lecture .btn-3d { min-height: 48px !important; width: auto !important; padding: 0 22px !important; font: 700 .95rem/1 var(--l-body) !important; box-shadow: 0 12px 26px -14px rgba(124, 58, 237, .85) !important; border-radius: 999px !important; background: var(--l-grad) !important; color: #fff !important; border: 0 !important; }
+
+/* поён: тугмаҳо ва нишонаҳои слайд */
+html body.page-lecture .lec-nav { gap: 16px; }
+html body.page-lecture .lec-nav .btn { min-width: 190px; }
+html body.page-lecture .dots { gap: 6px; }
+html body.page-lecture .dot { width: 10px; height: 10px; border-radius: 999px; border: 0 !important; background: var(--l-line) !important; transform: none !important; transition: width .25s, background .25s; }
+html body.page-lecture .dot:hover { background: var(--l-acc) !important; }
+html body.page-lecture .dot.on { width: 34px; background: var(--l-grad) !important; }
+html body.page-lecture .dot:focus-visible { outline: 3px solid var(--l-acc); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  html body.page-lecture .slide { padding: 24px 20px 26px; border-radius: 22px; }
+  html body.page-lecture .slide-body { font-size: 1.08rem; }
+  html body.page-lecture .lec-head { border-radius: 20px; }
+  html body.page-lecture .lec-nav .btn { min-width: 0; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body:is(.page-day, .page-lecture) * { transition: none !important; }
+}
+
+/* Сарлавҳаи сайт дар ин ду саҳифа — ба ранги нав (на кремӣ) */
+html body:is(.page-day, .page-lecture) header.topbar.hd2 { --h-card: #ffffff; --h-line: rgba(79, 70, 229, .13); background: rgba(255, 255, 255, .86); backdrop-filter: blur(12px); }
+html body:is(.page-day, .page-lecture) .hd2-nav a.active { background: var(--l-soft) !important; color: var(--l-acc-ink) !important; }
+html[data-theme="dark"] body:is(.page-day, .page-lecture) header.topbar.hd2 { --h-card: #151829; --h-line: rgba(165, 180, 252, .14); background: rgba(21, 24, 41, .9); }

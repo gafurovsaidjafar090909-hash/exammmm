@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Лабораторияи 3D-и физика: ҳамон тарҳи лабораторияи химия — саҳнаи калон, рӯйхати таҷрибаҳо дар тарафи рост -->
+<section class="pl" id="plRoot">
+  <div class="pl-wrap">
+    <div class="pl-main">
+      <div class="pl-stage" id="plStage">
+        <div class="pl-canvas" id="plCanvas" role="img"></div>
+        <div class="pl-topbar"><b id="plTitle"></b><span id="plFormula"></span></div>
+        <div class="pl-reads" id="plReads" aria-live="polite"></div>
+        <p class="pl-no3d" data-i18n="plNo3d">Браузер WebGL-ро дастгирӣ намекунад — модели 3D намоиш дода намешавад.</p>
+      </div>
+
+      <div class="pl-bar">
+        <button type="button" class="pl-btn dark" id="plPlay"></button>
+        <button type="button" class="pl-btn" id="plReset"><span aria-hidden="true">↺</span> <span data-i18n="plReset"></span></button>
+        <a class="pl-btn" id="plBack" href="/physics/course" hidden><span aria-hidden="true">←</span> <span id="plBackTxt"></span></a>
+        <button type="button" class="pl-btn pl-fs" id="plFs"><span aria-hidden="true">⛶</span> <span data-i18n="plFull">Пурра экран</span></button>
+      </div>
+
+      <div class="pl-card pl-graph-card" id="plGraphCard" hidden>
+        <h3 class="pl-h" id="plGraphTitle"></h3>
+        <canvas id="plGraph" height="220"></canvas>
+      </div>
+    </div>
+
+    <aside class="pl-side">
+      <div class="pl-card">
+        <h3 class="pl-h">🧲 <span data-i18n="plExpList">Таҷрибаҳо</span></h3>
+        <div class="pl-exps" id="plExps" role="tablist"></div>
+      </div>
+      <div class="pl-card">
+        <h3 class="pl-h">⚙️ <span data-i18n="plParams">Бузургиҳо</span></h3>
+        <div class="pl-controls" id="plControls"></div>
+      </div>
+      <div class="pl-card">
+        <h3 class="pl-h">📘 <span data-i18n="plAbout">Шарҳ</span></h3>
+        <p class="pl-desc" id="plDesc"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="{{ asset('js/physlab.js') }}"></script>
+{% endblock %}

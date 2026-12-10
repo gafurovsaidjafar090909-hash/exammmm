@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9fa">
+  <script>
+    // Мавзӯъ пеш аз намоиш (бе «чашмакзанӣ»): интихоби корбар ё танзими дастгоҳ
+    (function () {
+      var t; try { t = localStorage.getItem("mmt-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Химия · ММТ — IlmuAmal.tj</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+  <link rel="apple-touch-icon" href="/static/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/ds.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/warm.css') }}">
+  {% if page in ['course', 'day', 'quiz', 'lecture', 'ai', 'login', 'olympiad', 'admin', 'profile', 'rating'] %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="{{ asset('css/paper.css') }}">{% endif %}
+  {% if page in ['day', 'lecture'] %}<link rel="stylesheet" href="{{ asset('css/lesson.css') }}">{% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ page }}"{% if me %} data-user="1"{% endif %}{% if subject %} data-subject="{{ subject }}"{% endif %}>
+  <header class="topbar hd2">
+    <a class="hd2-brand" href="/" aria-label="IlmuAmal.tj — ММТ" title="IlmuAmal.tj">
+      <span class="hd2-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#2b3d8f"/> <path d="M28.6 10.5h6.8a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 0 1-1.2 1.2h-.4v8.6l7.6 13.2c.9 1.6-.2 3.6-2 3.6H23.4c-1.8 0-2.9-2-2-3.6L29 23.1v-8.6h-.4a1.2 1.2 0 0 1-1.2-1.2v-1.6a1.2 1.2 0 0 1 1.2-1.2z" fill="#f4a338"/> <ellipse cx="29.6" cy="32.4" rx="2.3" ry="2.3" fill="#2b3d8f"/> <ellipse cx="34.6" cy="35.4" rx="1.5" ry="1.5" fill="#2b3d8f"/> <path d="M12.5 42.2c6.6-1.9 13.2-1.6 19 .6v9.6c-5.8-2.1-12.4-2.4-19-.6z" fill="#ffffff"/> <path d="M32.5 42.8c5.8-2.2 12.4-2.5 19-.6v9.6c-6.6-1.8-13.2-1.5-19 .6z" fill="#d3dbe8"/></svg>
+      </span>
+    </a>
+    <nav class="hd2-nav" aria-label="Меню">
+      <a href="/" class="hd2-home{{ ' active' if page == 'home' }}"{% if page == 'home' %} aria-current="page"{% endif %}><i class="hd2-dot" aria-hidden="true"></i><span data-i18n="navHome"></span></a>
+      <a href="{{ base or '' }}/course" id="navCourse" class="hd2-course{{ ' active' if page in ['course','day','lecture','quiz'] }}"{% if page in ['course','day','lecture','quiz'] %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1V19c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z"/><path d="M12 6.5V20"/></svg><span data-i18n="navCourse"></span></a>
+      <a href="{{ base or '' }}/lab" id="navLab" class="hd2-lab{{ ' active' if page == 'lab' }}"{% if page == 'lab' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg><span data-i18n="navLab"></span></a>
+      <a href="/olympiad" class="hd2-oly{{ ' active' if page == 'olympiad' }}"{% if page == 'olympiad' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span data-i18n="navOly">Олимпиада</span></a>
+      <a href="/rating" class="hd2-rate{{ ' active' if page == 'rating' }}"{% if page == 'rating' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="navRate">Рейтинг</span></a>
+    </nav>
+    <div class="hd2-tools">
+      <div class="hd2-seg hd2-subj hd-subj" role="group" aria-label="Химия / Физика">
+        <button type="button" title="Химия" data-subject-btn="chem" class="{{ 'on' if subject == 'chem' }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="subjChem">Химия</span></button>
+        <button type="button" title="Физика" data-subject-btn="phys" class="{{ 'on' if subject == 'phys' }}"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="16" cy="16" rx="13" ry="5.2"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg><span data-i18n="subjPhys">Физика</span></button>
+      </div>
+      <div class="hd2-langdd">
+        <button type="button" class="hd2-seg hd2-langbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Забон / Язык">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/></svg>
+          <b id="langCur">ТҶ</b>
+          <svg class="hd2-chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hd2-menu" id="langMenu" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-set-lang="tj" aria-checked="false"><b>ТҶ</b><span>Тоҷикӣ</span><i aria-hidden="true">✓</i></button>
+          <button type="button" role="menuitemradio" data-set-lang="ru" aria-checked="false"><b>РУ</b><span>Русский</span><i aria-hidden="true">✓</i></button>
+        </div>
+      </div>
+      <button type="button" class="hd2-themebtn" id="themeBtn" data-i18n-title="themeTitle">
+        <span data-t="light" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span data-t="dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span>
+      </button>
+      <button type="button" class="tool-btn fs-btn hd2-fs" id="fsBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="hd2-sr" data-i18n="bigScreen"></span></button>
+      {% if me %}
+      <div class="hd2-acct">
+        <button type="button" class="hd2-user" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" aria-label="{{ me.name }}" title="{{ me.name }}"><span class="hd2-ava" aria-hidden="true">{{ me.name[0] | upper }}</span></button>
+        <div class="hd2-menu" id="acctMenu" role="menu" hidden>
+          <span class="hd2-mname">{{ me.name }}</span>
+          <span class="hd2-role" data-role="{{ me.role }}"></span>
+          <a role="menuitem" href="/profile">👤 <span data-i18n="navProfile">Профил</span></a>
+          <a role="menuitem" href="/olympiad">🏆 <span data-i18n="navOly">Олимпиада</span></a>
+          {% if me.role == 'admin' %}<a role="menuitem" href="/admin">⚙ <span data-i18n="navAdmin">Панели админ</span></a>{% endif %}
+          <button type="button" role="menuitem" id="logoutBtn">↩ <span data-i18n="navLogout">Баромадан</span></button>
+        </div>
+      </div>
+      {% else %}
+      <a class="hd2-login" href="/login"><span data-i18n="navLogin">Ворид шудан</span></a>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <span>🖐 <span data-i18n="footHint"></span></span>
+    <span class="keys">
+      <kbd>PageUp</kbd> / <kbd>PageDown</kbd> <span data-i18n="keyNav"></span>
+      <kbd>F11</kbd> <span data-i18n="keyFull"></span>
+      <kbd>Space</kbd> <span data-i18n="keySpace"></span>
+    </span>
+    <span data-i18n="copyright"></span>
+  </footer>
+  <script src="{{ asset('js/common.js') }}"></script>
+  <script src="{{ asset('js/chem.js') }}"></script>
+  <script src="{{ asset('js/tjvoice.js') }}"></script>
+  <script src="{{ asset('js/aichat.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

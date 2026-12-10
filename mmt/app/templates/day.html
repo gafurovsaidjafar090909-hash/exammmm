@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dp" id="dayRoot" data-day="{{ day }}">
+  <!-- Харитаи модул (паҳлӯ) -->
+  <details class="dp-side" id="dpSide" aria-label="Харитаи модул"></details>
+
+  <section class="dp-main">
+    <nav class="dp-crumbs" id="dpCrumbs" aria-label="Пайраҳа"></nav>
+    <div class="dp-hero">
+      <div class="dp-copy">
+        <span class="dp-script" id="dayKicker"></span>
+        <h1 id="dayTitle" data-i18n="loading"></h1>
+        <p class="dp-lead" id="dpLead"></p>
+        <div class="dp-meta" id="dpMeta"></div>
+        <div class="dp-actions" id="dpActions"></div>
+      </div>
+      <div class="dp-cover" id="dpCover" aria-hidden="true"></div>
+    </div>
+
+    <div class="dp-maphead">
+      <div><span class="dp-script sm" data-i18n="dpPathK"></span><h2 data-i18n="dpPathH"></h2></div>
+      <div class="dp-legend"><span><i class="dp-lgi done">✓</i><span data-i18n="dpLgDone"></span></span><span><i class="dp-lgi cur">●</i><span data-i18n="dpLgCur"></span></span><span><i class="dp-lgi">○</i><span data-i18n="dpLgNext"></span></span></div>
+    </div>
+    <div class="dp-path" id="steps"></div>
+
+    <nav class="dp-nav">
+      <a class="dp-btn ghost" id="prevDay" href="#">← <span data-i18n="prevDay"></span></a>
+      <a class="dp-btn green" id="nextDay" href="#"><span data-i18n="nextDay"></span> →</a>
+    </nav>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/day.js') }}"></script>{% endblock %}

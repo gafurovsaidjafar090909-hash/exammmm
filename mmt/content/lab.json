@@ -1,0 +1,379 @@
+[
+ {
+  "key": "zn_hcl",
+  "day_number": 5,
+  "title_tj": "Руҳ + кислотаи хлорид",
+  "title_ru": "Цинк + соляная кислота",
+  "reagents": [
+   "Zn",
+   "HCl"
+  ],
+  "equation": "Zn + 2HCl → ZnCl₂ + H₂↑",
+  "effects": {
+   "gas": "H₂",
+   "precipitate": null,
+   "color": null,
+   "flame": null,
+   "heat": true
+  },
+  "description_tj": "Аз рӯи донаҳои руҳ пуфакҳои гидроген мебароянд, зарф каме гарм мешавад.",
+  "description_ru": "На поверхности гранул цинка выделяются пузырьки водорода, пробирка слегка нагревается."
+ },
+ {
+  "key": "fe_cuso4",
+  "day_number": 6,
+  "title_tj": "Оҳан + сулфати мис (II)",
+  "title_ru": "Железо + сульфат меди(II)",
+  "reagents": [
+   "Fe",
+   "CuSO₄"
+  ],
+  "equation": "Fe + CuSO₄ → FeSO₄ + Cu",
+  "effects": {
+   "gas": null,
+   "precipitate": null,
+   "color": {
+    "from": "#2f7fd8",
+    "to": "#9cc9a4"
+   },
+   "flame": null,
+   "heat": false,
+   "coating": "#b4532a"
+  },
+  "description_tj": "Мехи оҳанин бо қабати сурхи мис пӯшида мешавад, ранги кабуди маҳлул суст шуда, сабзтоб мегардад.",
+  "description_ru": "Железный гвоздь покрывается красным налётом меди, синяя окраска раствора ослабевает и становится зеленоватой."
+ },
+ {
+  "key": "agno3_nacl",
+  "day_number": 18,
+  "title_tj": "Нитрати нуқра + хлориди натрий",
+  "title_ru": "Нитрат серебра + хлорид натрия",
+  "reagents": [
+   "AgNO₃",
+   "NaCl"
+  ],
+  "equation": "AgNO₃ + NaCl → AgCl↓ + NaNO₃\nAg⁺ + Cl⁻ → AgCl↓",
+  "effects": {
+   "gas": null,
+   "precipitate": {
+    "color": "#f4f4f0",
+    "name_tj": "таҳшини сафеди лахтамонанд",
+    "name_ru": "белый творожистый осадок"
+   },
+   "color": null,
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Фавран таҳшини сафеди лахтамонанди AgCl ҳосил мешавад — реаксияи сифатӣ ба ионҳои Cl⁻.",
+  "description_ru": "Сразу выпадает белый творожистый осадок AgCl — качественная реакция на ионы Cl⁻."
+ },
+ {
+  "key": "bacl2_na2so4",
+  "day_number": 18,
+  "title_tj": "Хлориди барий + сулфати натрий",
+  "title_ru": "Хлорид бария + сульфат натрия",
+  "reagents": [
+   "BaCl₂",
+   "Na₂SO₄"
+  ],
+  "equation": "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl\nBa²⁺ + SO₄²⁻ → BaSO₄↓",
+  "effects": {
+   "gas": null,
+   "precipitate": {
+    "color": "#ffffff",
+    "name_tj": "таҳшини сафеди майдакристаллӣ",
+    "name_ru": "белый мелкокристаллический осадок"
+   },
+   "color": null,
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Таҳшини сафеди BaSO₄ ҳосил мешавад, ки дар кислотаҳо ҳал намешавад — реаксияи сифатӣ ба ионҳои SO₄²⁻.",
+  "description_ru": "Выпадает белый осадок BaSO₄, нерастворимый в кислотах — качественная реакция на ионы SO₄²⁻."
+ },
+ {
+  "key": "na2co3_hcl",
+  "day_number": 18,
+  "title_tj": "Карбонати натрий + кислотаи хлорид",
+  "title_ru": "Карбонат натрия + соляная кислота",
+  "reagents": [
+   "Na₂CO₃",
+   "HCl"
+  ],
+  "equation": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑\nCO₃²⁻ + 2H⁺ → H₂O + CO₂↑",
+  "effects": {
+   "gas": "CO₂",
+   "precipitate": null,
+   "color": null,
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Маҳлул «меҷӯшад» — гази карбонат (CO₂) бо пуфакҳои зиёд хориҷ мешавад.",
+  "description_ru": "Раствор «вскипает» — бурно выделяется углекислый газ CO₂."
+ },
+ {
+  "key": "indicators",
+  "day_number": 19,
+  "title_tj": "Индикаторҳо дар муҳитҳои гуногун",
+  "title_ru": "Индикаторы в разных средах",
+  "reagents": [
+   "HCl",
+   "H₂O",
+   "NaOH",
+   "лакмус",
+   "фенолфталеин",
+   "метилоранж"
+  ],
+  "equation": null,
+  "effects": {
+   "gas": null,
+   "precipitate": null,
+   "color": null,
+   "flame": null,
+   "heat": false,
+   "indicators": {
+    "litmus": {
+     "acid": "#d23b3b",
+     "neutral": "#8a4fa8",
+     "base": "#2f5fd0"
+    },
+    "phenolphthalein": {
+     "acid": null,
+     "neutral": null,
+     "base": "#d4206f"
+    },
+    "methyl_orange": {
+     "acid": "#e0363a",
+     "neutral": "#f08a24",
+     "base": "#f2d21b"
+    }
+   }
+  },
+  "description_tj": "Лакмус: дар кислота сурх, дар муҳити нейтралӣ бунафш, дар ишқор кабуд. Фенолфталеин: дар кислота ва об беранг, дар ишқор арғувонӣ. Метилоранж: дар кислота сурх, дар муҳити нейтралӣ норанҷӣ, дар ишқор зард.",
+  "description_ru": "Лакмус: в кислоте красный, в нейтральной среде фиолетовый, в щёлочи синий. Фенолфталеин: в кислоте и воде бесцветный, в щёлочи малиновый. Метилоранж: в кислоте красный, в нейтральной среде оранжевый, в щёлочи жёлтый."
+ },
+ {
+  "key": "cuso4_naoh",
+  "day_number": 22,
+  "title_tj": "Сулфати мис (II) + гидроксиди натрий",
+  "title_ru": "Сульфат меди(II) + гидроксид натрия",
+  "reagents": [
+   "CuSO₄",
+   "NaOH"
+  ],
+  "equation": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄\nCu²⁺ + 2OH⁻ → Cu(OH)₂↓",
+  "effects": {
+   "gas": null,
+   "precipitate": {
+    "color": "#3a7fd0",
+    "name_tj": "таҳшини кабуд",
+    "name_ru": "голубой осадок"
+   },
+   "color": {
+    "from": "#2f7fd8",
+    "to": "#cfe3f5"
+   },
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Таҳшини кабуди Cu(OH)₂ ҳосил мешавад. Ҳангоми гарм кардан он сиёҳ мешавад: Cu(OH)₂ → CuO + H₂O.",
+  "description_ru": "Выпадает голубой осадок Cu(OH)₂. При нагревании он чернеет: Cu(OH)₂ → CuO + H₂O."
+ },
+ {
+  "key": "na_water",
+  "day_number": 24,
+  "title_tj": "Натрий + об",
+  "title_ru": "Натрий + вода",
+  "reagents": [
+   "Na",
+   "H₂O",
+   "фенолфталеин"
+  ],
+  "equation": "2Na + 2H₂O → 2NaOH + H₂↑",
+  "effects": {
+   "gas": "H₂",
+   "precipitate": null,
+   "color": {
+    "from": null,
+    "to": "#d4206f"
+   },
+   "flame": "#ffc21a",
+   "heat": true,
+   "melts": true,
+   "floats": true
+  },
+  "description_tj": "Натрий мегудозад, ба тӯбча табдил меёбад ва бо ҷизиллос дар рӯи об медавад. Фенолфталеин маҳлулро арғувонӣ мекунад (NaOH). Гидроген баъзан бо алангаи зард даргирад.",
+  "description_ru": "Натрий плавится, превращается в шарик и с шипением бегает по воде. Фенолфталеин окрашивает раствор в малиновый цвет (NaOH). Водород иногда вспыхивает жёлтым пламенем."
+ },
+ {
+  "key": "k_water",
+  "day_number": 24,
+  "title_tj": "Калий + об",
+  "title_ru": "Калий + вода",
+  "reagents": [
+   "K",
+   "H₂O",
+   "фенолфталеин"
+  ],
+  "equation": "2K + 2H₂O → 2KOH + H₂↑",
+  "effects": {
+   "gas": "H₂",
+   "precipitate": null,
+   "color": {
+    "from": null,
+    "to": "#d4206f"
+   },
+   "flame": "#a865e0",
+   "heat": true,
+   "melts": true,
+   "floats": true
+  },
+  "description_tj": "Калий аз натрий шадидтар реаксия мекунад: гидроген фавран даргирифта, бо алангаи бунафш месӯзад; метавонад пошад. Фенолфталеин арғувонӣ мешавад.",
+  "description_ru": "Калий реагирует бурнее натрия: водород сразу воспламеняется и горит фиолетовым пламенем; возможно разбрызгивание. Фенолфталеин становится малиновым."
+ },
+ {
+  "key": "aloh3_naoh",
+  "day_number": 25,
+  "title_tj": "Гидроксиди алюминий + NaOH (барзиёд)",
+  "title_ru": "Гидроксид алюминия + NaOH (избыток)",
+  "reagents": [
+   "AlCl₃",
+   "NaOH"
+  ],
+  "equation": "AlCl₃ + 3NaOH → Al(OH)₃↓ + 3NaCl\nAl(OH)₃ + NaOH → Na[Al(OH)₄]",
+  "effects": {
+   "gas": null,
+   "precipitate": {
+    "color": "#eef2f2",
+    "name_tj": "таҳшини сафеди желемонанд",
+    "name_ru": "белый студенистый осадок"
+   },
+   "color": null,
+   "flame": null,
+   "heat": false,
+   "dissolves_in_excess": true
+  },
+  "description_tj": "Аввал таҳшини сафеди желемонанди Al(OH)₃ ҳосил мешавад. Ҳангоми иловаи NaOH-и барзиёд таҳшин ҳал мешавад — Al(OH)₃ амфотерӣ аст.",
+  "description_ru": "Сначала выпадает белый студенистый осадок Al(OH)₃. При избытке NaOH осадок растворяется — Al(OH)₃ амфотерен."
+ },
+ {
+  "key": "fecl3_naoh",
+  "day_number": 26,
+  "title_tj": "Хлориди оҳан (III) + гидроксиди натрий",
+  "title_ru": "Хлорид железа(III) + гидроксид натрия",
+  "reagents": [
+   "FeCl₃",
+   "NaOH"
+  ],
+  "equation": "FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl\nFe³⁺ + 3OH⁻ → Fe(OH)₃↓",
+  "effects": {
+   "gas": null,
+   "precipitate": {
+    "color": "#8a3f12",
+    "name_tj": "таҳшини қаҳваранг (сурхи қаҳвагӣ)",
+    "name_ru": "бурый осадок"
+   },
+   "color": {
+    "from": "#d9a13a",
+    "to": "#f2e6cf"
+   },
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Таҳшини қаҳварангу сурхтоби Fe(OH)₃ ҳосил мешавад — реаксияи сифатӣ ба ионҳои Fe³⁺.",
+  "description_ru": "Выпадает бурый осадок Fe(OH)₃ — качественная реакция на ионы Fe³⁺."
+ },
+ {
+  "key": "co2_caoh2",
+  "day_number": 31,
+  "title_tj": "Гази карбонат + оби оҳак",
+  "title_ru": "Углекислый газ + известковая вода",
+  "reagents": [
+   "CO₂",
+   "Ca(OH)₂"
+  ],
+  "equation": "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O\nCaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂",
+  "effects": {
+   "gas": "CO₂",
+   "precipitate": {
+    "color": "#f6f6f2",
+    "name_tj": "хираи сафед",
+    "name_ru": "белая муть"
+   },
+   "color": null,
+   "flame": null,
+   "heat": false,
+   "dissolves_in_excess": true
+  },
+  "description_tj": "Оби оҳак хира мешавад (CaCO₃). Агар CO₂-ро дароз гузаронем, маҳлул боз шаффоф мешавад — Ca(HCO₃)₂-и ҳалшаванда ҳосил мешавад.",
+  "description_ru": "Известковая вода мутнеет (CaCO₃). При длительном пропускании CO₂ раствор снова становится прозрачным — образуется растворимый Ca(HCO₃)₂."
+ },
+ {
+  "key": "c2h4_br2",
+  "day_number": 37,
+  "title_tj": "Этилен + оби бромдор",
+  "title_ru": "Этилен + бромная вода",
+  "reagents": [
+   "C₂H₄",
+   "Br₂ (aq)"
+  ],
+  "equation": "CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br",
+  "effects": {
+   "gas": "C₂H₄",
+   "precipitate": null,
+   "color": {
+    "from": "#e0a030",
+    "to": null
+   },
+   "flame": null,
+   "heat": false
+  },
+  "description_tj": "Оби бромдори зард-норанҷӣ беранг мешавад — реаксияи сифатӣ ба банди дугона (C=C).",
+  "description_ru": "Жёлто-оранжевая бромная вода обесцвечивается — качественная реакция на двойную связь C=C."
+ },
+ {
+  "key": "glycerol_cuoh2",
+  "day_number": 40,
+  "title_tj": "Глитсерин + гидроксиди мис (II)",
+  "title_ru": "Глицерин + гидроксид меди(II)",
+  "reagents": [
+   "C₃H₅(OH)₃",
+   "Cu(OH)₂"
+  ],
+  "equation": "2C₃H₅(OH)₃ + Cu(OH)₂ → (C₃H₇O₃)₂Cu + 2H₂O",
+  "effects": {
+   "gas": null,
+   "precipitate": null,
+   "color": {
+    "from": "#3a7fd0",
+    "to": "#1f4fe0"
+   },
+   "flame": null,
+   "heat": false,
+   "precipitate_dissolves": true
+  },
+  "description_tj": "Таҳшини кабуди Cu(OH)₂-и тоза тайёркардашуда ҳал шуда, маҳлули кабуди равшан (глитсерати мис) ҳосил мешавад — реаксияи сифатӣ ба спиртҳои бисёратома.",
+  "description_ru": "Свежеосаждённый голубой Cu(OH)₂ растворяется с образованием ярко-синего раствора (глицерат меди) — качественная реакция на многоатомные спирты."
+ },
+ {
+  "key": "silver_mirror",
+  "day_number": 41,
+  "title_tj": "Реаксияи «оинаи нуқра»",
+  "title_ru": "Реакция «серебряного зеркала»",
+  "reagents": [
+   "CH₃CHO",
+   "[Ag(NH₃)₂]OH"
+  ],
+  "equation": "CH₃CHO + 2[Ag(NH₃)₂]OH → CH₃COONH₄ + 2Ag↓ + 3NH₃ + H₂O",
+  "effects": {
+   "gas": null,
+   "precipitate": null,
+   "color": null,
+   "flame": null,
+   "heat": true,
+   "mirror": "#d8dde2"
+  },
+  "description_tj": "Ҳангоми гарм кардани алдегид бо маҳлули аммиакии оксиди нуқра деворҳои пробирка бо қабати ҷилодори нуқра пӯшида мешаванд.",
+  "description_ru": "При нагревании альдегида с аммиачным раствором оксида серебра стенки пробирки покрываются блестящим слоем серебра."
+ }
+]

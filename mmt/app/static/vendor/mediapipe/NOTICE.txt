@@ -1,0 +1,3 @@
+MediaPipe Tasks Vision 0.10.14 ва модели Face Landmarker (float16/1)
+Манбаъ: https://www.npmjs.com/package/@mediapipe/tasks-vision ва https://storage.googleapis.com/mediapipe-models/
+Иҷозатнома: Apache License 2.0 (Google LLC). Дар сервери худи сайт нигоҳ дошта мешавад, то назорати олимпиада зуд бор шавад.

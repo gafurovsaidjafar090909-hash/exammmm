@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IlmuAmal.tj">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#2b3d8f"/>
+  <path d="M28.6 10.5h6.8a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 0 1-1.2 1.2h-.4v8.6l7.6 13.2c.9 1.6-.2 3.6-2 3.6H23.4c-1.8 0-2.9-2-2-3.6L29 23.1v-8.6h-.4a1.2 1.2 0 0 1-1.2-1.2v-1.6a1.2 1.2 0 0 1 1.2-1.2z" fill="#f4a338"/>
+  <ellipse cx="29.6" cy="32.4" rx="2.3" ry="2.3" fill="#2b3d8f"/>
+  <ellipse cx="34.6" cy="35.4" rx="1.5" ry="1.5" fill="#2b3d8f"/>
+  <path d="M12.5 42.2c6.6-1.9 13.2-1.6 19 .6v9.6c-5.8-2.1-12.4-2.4-19-.6z" fill="#ffffff"/>
+  <path d="M32.5 42.8c5.8-2.2 12.4-2.5 19-.6v9.6c-6.6-1.8-13.2-1.5-19 .6z" fill="#d3dbe8"/>
+</svg>

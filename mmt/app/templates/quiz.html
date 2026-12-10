@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="quiz" id="quizRoot" data-day="{{ day }}">
+  <div class="quiz-head">
+    <a class="back" href="{{ base or '' }}/day/{{ day }}">◀ <span data-i18n="dayN" data-n="{{ day }}"></span></a>
+    <h1 class="quiz-title" id="quizTitle"></h1>
+  </div>
+  <div class="qdots" id="qdots"></div>
+  <div id="qCard" class="qcard" aria-live="polite"><p class="muted" data-i18n="loading"></p></div>
+  <nav class="quiz-nav" id="quizNav">
+    <button class="btn" id="qPrev" type="button">◀ <span data-i18n="prev"></span></button>
+    <button class="btn primary" id="qNext" type="button"></button>
+  </nav>
+</section>
+<canvas id="confetti" aria-hidden="true"></canvas>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/quiz.js') }}"></script><script src="{{ asset('js/tools.js') }}"></script>{% endblock %}

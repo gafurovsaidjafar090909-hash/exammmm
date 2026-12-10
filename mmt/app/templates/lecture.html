@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="lecture" id="lectureRoot" data-day="{{ day }}">
+  <div class="lec-head">
+    <a class="back" href="{{ base or '' }}/day/{{ day }}">← <span data-i18n="dayN" data-n="{{ day }}"></span></a>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="slide-count" id="slideCount"></span>
+  </div>
+
+  <article class="slide" id="slide">
+    <h1 class="slide-title" id="slideTitle" data-i18n="loading"></h1>
+    <div class="slide-grid">
+      <div class="slide-body" id="slideBody"></div>
+      <aside class="slide-media" id="slideMedia"></aside>
+    </div>
+  </article>
+
+  <nav class="lec-nav">
+    <button class="btn" id="prevBtn" type="button">← <span data-i18n="prev"></span></button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" id="nextBtn" type="button"><span data-i18n="next"></span> →</button>
+  </nav>
+</section>
+
+<div class="modal" id="modal3d" role="dialog" aria-modal="true" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="✕">✕</button>
+    <h2 id="modalTitle"></h2>
+    <div class="viewer" id="viewer"></div>
+    <p class="muted" id="modalNote"></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/lecture.js') }}"></script>{% endblock %}

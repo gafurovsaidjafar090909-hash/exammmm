@@ -1,0 +1,415 @@
+{
+ "modules": [
+  {
+   "order": 1,
+   "title_tj": "Мафҳумҳо ва қонунҳои асосӣ",
+   "title_ru": "Основные понятия и законы"
+  },
+  {
+   "order": 2,
+   "title_tj": "Сохти атом ва қонуни даврӣ",
+   "title_ru": "Строение атома и периодический закон"
+  },
+  {
+   "order": 3,
+   "title_tj": "Маҳлулҳо",
+   "title_ru": "Растворы"
+  },
+  {
+   "order": 4,
+   "title_tj": "Химияи элементҳо",
+   "title_ru": "Химия элементов"
+  },
+  {
+   "order": 5,
+   "title_tj": "Химияи органикӣ",
+   "title_ru": "Органическая химия"
+  }
+ ],
+ "days": [
+  {
+   "number": 1,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Моддаҳои содда ва мураккаб, омехтаҳо",
+   "title_ru": "Простые и сложные вещества, смеси",
+   "lab_preset": null
+  },
+  {
+   "number": 2,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Миқдори модда, мол, массаи молярӣ, ҳаҷми молярӣ (22,4 л)",
+   "title_ru": "Количество вещества, моль, молярная масса, молярный объём (22,4 л)",
+   "lab_preset": null
+  },
+  {
+   "number": 3,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Нисбатҳои ҳаҷмии газҳо, зичии нисбӣ",
+   "title_ru": "Объёмные отношения газов, относительная плотность",
+   "lab_preset": null
+  },
+  {
+   "number": 4,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Дараҷаи оксидшавӣ",
+   "title_ru": "Степень окисления",
+   "lab_preset": null
+  },
+  {
+   "number": 5,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Навъҳои реаксияҳо, эффекти гармӣ (кДж)",
+   "title_ru": "Типы реакций, тепловой эффект (кДж)",
+   "lab_preset": "zn_hcl"
+  },
+  {
+   "number": 6,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Реаксияҳои оксидшавӣ-барқароршавӣ",
+   "title_ru": "Окислительно-восстановительные реакции",
+   "lab_preset": "fe_cuso4"
+  },
+  {
+   "number": 7,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Суръати реаксия (қоидаи Вант-Гофф)",
+   "title_ru": "Скорость реакции (правило Вант-Гоффа)",
+   "lab_preset": null
+  },
+  {
+   "number": 8,
+   "module": 1,
+   "type": "lesson",
+   "title_tj": "Мувозинати химиявӣ, принсипи Ле-Шателье",
+   "title_ru": "Химическое равновесие, принцип Ле Шателье",
+   "lab_preset": null
+  },
+  {
+   "number": 9,
+   "module": 1,
+   "type": "review",
+   "title_tj": "Такрори модули 1",
+   "title_ru": "Повторение модуля 1",
+   "lab_preset": null
+  },
+  {
+   "number": 10,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Протон, нейтрон, электрон, изотопҳо, ионҳо",
+   "title_ru": "Протон, нейтрон, электрон, изотопы, ионы",
+   "lab_preset": null
+  },
+  {
+   "number": 11,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Конфигуратсияи электронӣ",
+   "title_ru": "Электронная конфигурация",
+   "lab_preset": null
+  },
+  {
+   "number": 12,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Хосиятҳо дар давр ва гурӯҳ",
+   "title_ru": "Свойства в периоде и группе",
+   "lab_preset": null
+  },
+  {
+   "number": 13,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Банди химиявӣ, σ ва π, гибридизатсия",
+   "title_ru": "Химическая связь, σ- и π-связи, гибридизация",
+   "lab_preset": null
+  },
+  {
+   "number": 14,
+   "module": 2,
+   "type": "lesson",
+   "title_tj": "Панҷараҳои кристаллӣ",
+   "title_ru": "Кристаллические решётки",
+   "lab_preset": null
+  },
+  {
+   "number": 15,
+   "module": 2,
+   "type": "review",
+   "title_tj": "Такрори модули 2",
+   "title_ru": "Повторение модуля 2",
+   "lab_preset": null
+  },
+  {
+   "number": 16,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Ҳиссаи массавӣ ва консентратсияи молярӣ",
+   "title_ru": "Массовая доля и молярная концентрация",
+   "lab_preset": null
+  },
+  {
+   "number": 17,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Диссотсиатсияи электролитӣ",
+   "title_ru": "Электролитическая диссоциация",
+   "lab_preset": null
+  },
+  {
+   "number": 18,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Реаксияҳои мубодилаи ионӣ",
+   "title_ru": "Реакции ионного обмена",
+   "lab_preset": "agno3_nacl"
+  },
+  {
+   "number": 19,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Гидролиз, муҳит, pH",
+   "title_ru": "Гидролиз, среда, pH",
+   "lab_preset": "indicators"
+  },
+  {
+   "number": 20,
+   "module": 3,
+   "type": "lesson",
+   "title_tj": "Сахтии об",
+   "title_ru": "Жёсткость воды",
+   "lab_preset": null
+  },
+  {
+   "number": 21,
+   "module": 3,
+   "type": "review",
+   "title_tj": "Такрори модули 3",
+   "title_ru": "Повторение модуля 3",
+   "lab_preset": null
+  },
+  {
+   "number": 22,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Синфҳои пайвастҳои ғайриорганикӣ",
+   "title_ru": "Классы неорганических соединений",
+   "lab_preset": "cuso4_naoh"
+  },
+  {
+   "number": 23,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Гидроген ва об",
+   "title_ru": "Водород и вода",
+   "lab_preset": null
+  },
+  {
+   "number": 24,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Металлҳои ишқорӣ ва ишқорзаминӣ",
+   "title_ru": "Щелочные и щёлочноземельные металлы",
+   "lab_preset": "na_water"
+  },
+  {
+   "number": 25,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Алюминий",
+   "title_ru": "Алюминий",
+   "lab_preset": "aloh3_naoh"
+  },
+  {
+   "number": 26,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Оҳан, мис, хром, манган",
+   "title_ru": "Железо, медь, хром, марганец",
+   "lab_preset": "fecl3_naoh"
+  },
+  {
+   "number": 27,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Қатори фаъолнокӣ, электролиз",
+   "title_ru": "Ряд активности металлов, электролиз",
+   "lab_preset": null
+  },
+  {
+   "number": 28,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Галогенҳо",
+   "title_ru": "Галогены",
+   "lab_preset": null
+  },
+  {
+   "number": 29,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Оксиген, сулфур, H₂SO₄",
+   "title_ru": "Кислород, сера, H₂SO₄",
+   "lab_preset": null
+  },
+  {
+   "number": 30,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Нитроген, фосфор, нуриҳои минералӣ",
+   "title_ru": "Азот, фосфор, минеральные удобрения",
+   "lab_preset": null
+  },
+  {
+   "number": 31,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Карбон ва силитсий",
+   "title_ru": "Углерод и кремний",
+   "lab_preset": "co2_caoh2"
+  },
+  {
+   "number": 32,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Таҷзияи гармии намакҳо",
+   "title_ru": "Термическое разложение солей",
+   "lab_preset": null
+  },
+  {
+   "number": 33,
+   "module": 4,
+   "type": "lesson",
+   "title_tj": "Занҷираҳои табдилот (X → Y → Z)",
+   "title_ru": "Цепочки превращений (X → Y → Z)",
+   "lab_preset": null
+  },
+  {
+   "number": 34,
+   "module": 4,
+   "type": "review",
+   "title_tj": "Такрори модули 4",
+   "title_ru": "Повторение модуля 4",
+   "lab_preset": null
+  },
+  {
+   "number": 35,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "IUPAC, изомерия, гомологҳо, sp/sp²/sp³",
+   "title_ru": "IUPAC, изомерия, гомологи, sp/sp²/sp³",
+   "lab_preset": null
+  },
+  {
+   "number": 36,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Алканҳо ва сиклоалканҳо",
+   "title_ru": "Алканы и циклоалканы",
+   "lab_preset": null
+  },
+  {
+   "number": 37,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Алкенҳо ва алкадиенҳо",
+   "title_ru": "Алкены и алкадиены",
+   "lab_preset": "c2h4_br2"
+  },
+  {
+   "number": 38,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Алкинҳо, реаксияи Кучеров",
+   "title_ru": "Алкины, реакция Кучерова",
+   "lab_preset": null
+  },
+  {
+   "number": 39,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Аренҳо",
+   "title_ru": "Арены",
+   "lab_preset": null
+  },
+  {
+   "number": 40,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Спиртҳо ва фенол",
+   "title_ru": "Спирты и фенол",
+   "lab_preset": "glycerol_cuoh2"
+  },
+  {
+   "number": 41,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Алдегидҳо ва кетонҳо",
+   "title_ru": "Альдегиды и кетоны",
+   "lab_preset": "silver_mirror"
+  },
+  {
+   "number": 42,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Кислотаҳои карбонӣ",
+   "title_ru": "Карбоновые кислоты",
+   "lab_preset": null
+  },
+  {
+   "number": 43,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Эфирҳои мураккаб ва равғанҳо",
+   "title_ru": "Сложные эфиры и жиры",
+   "lab_preset": null
+  },
+  {
+   "number": 44,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Карбогидратҳо",
+   "title_ru": "Углеводы",
+   "lab_preset": null
+  },
+  {
+   "number": 45,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Аминҳо, аминокислотаҳо, сафедаҳо",
+   "title_ru": "Амины, аминокислоты, белки",
+   "lab_preset": null
+  },
+  {
+   "number": 46,
+   "module": 5,
+   "type": "lesson",
+   "title_tj": "Ёфтани формулаи модда (масъалаҳо)",
+   "title_ru": "Нахождение формулы вещества (задачи)",
+   "lab_preset": null
+  },
+  {
+   "number": 47,
+   "module": 5,
+   "type": "review",
+   "title_tj": "Такрори модули 5",
+   "title_ru": "Повторение модуля 5",
+   "lab_preset": null
+  },
+  {
+   "number": 48,
+   "module": 5,
+   "type": "mock",
+   "title_tj": "Тести пурраи намунавии ММТ",
+   "title_ru": "Полный пробный тест ММТ",
+   "lab_preset": null
+  }
+ ]
+}

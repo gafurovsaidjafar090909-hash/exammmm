@@ -1,0 +1,255 @@
+S: Занҷираи табдилот чист? || Что такое цепочка превращений?
+T: Занҷира — пайдарпаии реаксияҳо: X → Y → Z. Ҳар тир — як реаксия.
+T: Вазифа: моддаи номаълумро ёфтан ё реактивро интихоб кардан.
+T: Усул: ба дараҷаи оксидшавӣ ва синфи модда нигаред — оё тағйир меёбад?
+T: • Дараҷа тағйир намеёбад → реаксияи мубодила ё пайвастшавӣ/таҷзия.
+T: • Дараҷа тағйир меёбад → оксидкунанда ё барқароркунанда лозим.
+R: Цепочка — последовательность реакций: X → Y → Z. Каждая стрелка — одна реакция.
+R: Задача: найти неизвестное вещество или выбрать реактив.
+R: Метод: смотрите на степень окисления и класс вещества — меняются ли они?
+R: • Степень не меняется → реакция обмена, соединения/разложения.
+R: • Степень меняется → нужен окислитель или восстановитель.
+
+S: Занҷираи металл || Цепочка металла
+T: Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂
+T: 1) 2Ca + O₂ → 2CaO
+T: 2) CaO + H₂O → Ca(OH)₂
+T: 3) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O
+T: 4) CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂
+T: 5) CaCl₂ + 2AgNO₃ → Ca(NO₃)₂ + 2AgCl↓
+R: Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂
+R: 1) 2Ca + O₂ → 2CaO
+R: 2) CaO + H₂O → Ca(OH)₂
+R: 3) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O
+R: 4) CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂
+R: 5) CaCl₂ + 2AgNO₃ → Ca(NO₃)₂ + 2AgCl↓
+
+S: Занҷираи металли амфотерӣ || Цепочка амфотерного металла
+T: Al → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄] → Al(OH)₃ → Al₂O₃
+T: • Al + HCl → AlCl₃
+T: • AlCl₃ + 3NaOH (камбуд) → Al(OH)₃↓
+T: • Al(OH)₃ + NaOH → Na[Al(OH)₄]
+T: • Na[Al(OH)₄] + CO₂ → Al(OH)₃↓ + NaHCO₃
+T: • 2Al(OH)₃ → Al₂O₃ + 3H₂O (t)
+R: Al → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄] → Al(OH)₃ → Al₂O₃
+R: • Al + HCl → AlCl₃
+R: • AlCl₃ + 3NaOH (недост.) → Al(OH)₃↓
+R: • Al(OH)₃ + NaOH → Na[Al(OH)₄]
+R: • Na[Al(OH)₄] + CO₂ → Al(OH)₃↓ + NaHCO₃
+R: • 2Al(OH)₃ → Al₂O₃ + 3H₂O (t)
+
+S: Занҷираи оҳан (тағйири дараҷа) || Цепочка железа (смена степени)
+T: Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ → Fe₂O₃ → Fe
+T: • Fe + 2HCl → FeCl₂ + H₂ (на Cl₂ — он FeCl₃ медиҳад!)
+T: • FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl
+T: • 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ (оксидшавӣ)
+T: • 2Fe(OH)₃ → Fe₂O₃ + 3H₂O
+T: • Fe₂O₃ + 3CO → 2Fe + 3CO₂ (барқароршавӣ)
+R: Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ → Fe₂O₃ → Fe
+R: • Fe + 2HCl → FeCl₂ + H₂ (не Cl₂ — он даёт FeCl₃!)
+R: • FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl
+R: • 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ (окисление)
+R: • 2Fe(OH)₃ → Fe₂O₃ + 3H₂O
+R: • Fe₂O₃ + 3CO → 2Fe + 3CO₂ (восстановление)
+
+S: Занҷираи ғайриметалл || Цепочка неметалла
+T: S → H₂S → SO₂ → SO₃ → H₂SO₄ → BaSO₄
+T: • S + H₂ → H₂S
+T: • 2H₂S + 3O₂ → 2SO₂ + 2H₂O
+T: • 2SO₂ + O₂ ⇄ 2SO₃ (V₂O₅)
+T: • SO₃ + H₂O → H₂SO₄
+T: • H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl
+T: Ҳамин тавр: N₂ → NH₃ → NO → NO₂ → HNO₃ → KNO₃.
+R: S → H₂S → SO₂ → SO₃ → H₂SO₄ → BaSO₄
+R: • S + H₂ → H₂S
+R: • 2H₂S + 3O₂ → 2SO₂ + 2H₂O
+R: • 2SO₂ + O₂ ⇄ 2SO₃ (V₂O₅)
+R: • SO₃ + H₂O → H₂SO₄
+R: • H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl
+R: Аналогично: N₂ → NH₃ → NO → NO₂ → HNO₃ → KNO₃.
+
+S: Маслиҳатҳо || Советы
+T: • Аз оксиди ҳалнашаванда (CuO, Fe₂O₃) гидроксидро бевосита гирифтан мумкин нест: аввал намак, баъд ишқор.
+T: • Аз намак ба намаки дигар: таҳшин ё газ лозим (AgCl, BaSO₄, CO₂).
+T: • Ба реактивҳо диққат диҳед: «Cl₂» ё «HCl» — натиҷаҳо гуногун!
+R: • Из нерастворимого оксида (CuO, Fe₂O₃) гидроксид напрямую не получить: сначала соль, затем щёлочь.
+R: • От соли к другой соли: нужен осадок или газ (AgCl, BaSO₄, CO₂).
+R: • Обращайте внимание на реактив: «Cl₂» или «HCl» — результаты разные!
+
+Q single class
+T: Дар занҷираи Ca → X → Ca(OH)₂ модда X кадом аст?
+R: В цепочке Ca → X → Ca(OH)₂ вещество X — это:
+O: CaCO₃ || CaCO₃
+O: *CaO || CaO
+O: CaCl₂ || CaCl₂
+O: CaSO₄ || CaSO₄
+E: Ca + O₂ → CaO; CaO + H₂O → Ca(OH)₂. || Ca + O₂ → CaO; CaO + H₂O → Ca(OH)₂.
+
+Q single class
+T: Дар занҷираи CuO → X → Cu(OH)₂ модда X кадом аст?
+R: В цепочке CuO → X → Cu(OH)₂ вещество X — это:
+O: Cu || Cu
+O: *CuSO₄ || CuSO₄
+O: Cu₂O || Cu₂O
+O: CuS || CuS
+E: CuO + H₂SO₄ → CuSO₄; CuSO₄ + 2NaOH → Cu(OH)₂↓. || CuO + H₂SO₄ → CuSO₄; CuSO₄ + 2NaOH → Cu(OH)₂↓.
+
+Q single class
+T: Барои табдили Fe → FeCl₃ кадом реактив лозим аст?
+R: Какой реактив нужен для превращения Fe → FeCl₃?
+O: HCl || HCl
+O: *Cl₂ || Cl₂
+O: NaCl || NaCl
+O: CuCl₂ || CuCl₂
+E: 2Fe + 3Cl₂ → 2FeCl₃. Бо HCl — FeCl₂. || 2Fe + 3Cl₂ → 2FeCl₃. С HCl — FeCl₂.
+
+Q single class
+T: Дар занҷираи SO₂ → X → H₂SO₄ модда X кадом аст?
+R: В цепочке SO₂ → X → H₂SO₄ вещество X — это:
+O: H₂S || H₂S
+O: S || S
+O: *SO₃ || SO₃
+O: H₂SO₃ || H₂SO₃
+E: 2SO₂ + O₂ → 2SO₃; SO₃ + H₂O → H₂SO₄. || 2SO₂ + O₂ → 2SO₃; SO₃ + H₂O → H₂SO₄.
+
+Q single class
+T: Барои табдили AlCl₃ → Al(OH)₃ кадом реактив беҳтар аст?
+R: Какой реактив лучше для превращения AlCl₃ → Al(OH)₃?
+O: NaOH-и барзиёд || избыток NaOH
+O: *NH₃·H₂O || NH₃·H₂O
+O: H₂O || H₂O
+O: HCl || HCl
+E: Дар барзиёди NaOH Al(OH)₃ ҳал мешавад; дар аммиак — не. || В избытке NaOH Al(OH)₃ растворяется; в аммиаке — нет.
+
+Q single class
+T: Дар занҷираи N₂ → X → NO модда X кадом аст?
+R: В цепочке N₂ → X → NO вещество X — это:
+O: NO₂ || NO₂
+O: *NH₃ || NH₃
+O: HNO₃ || HNO₃
+O: N₂O₅ || N₂O₅
+E: N₂ + 3H₂ → 2NH₃; 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt). || N₂ + 3H₂ → 2NH₃; 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt).
+
+Q single class
+T: Табдили Fe(OH)₂ → Fe(OH)₃ кадом навъи реаксия аст?
+R: Каким процессом является превращение Fe(OH)₂ → Fe(OH)₃?
+O: мубодила || обмен
+O: *оксидшавӣ || окисление
+O: барқароршавӣ || восстановление
+O: гидролиз || гидролиз
+E: Fe⁺² → Fe⁺³ — оксидшавӣ бо O₂-и ҳаво. || Fe⁺² → Fe⁺³ — окисление кислородом воздуха.
+
+Q single class
+T: Дар занҷираи CaCO₃ → X → CaC₂ модда X кадом аст?
+R: В цепочке CaCO₃ → X → CaC₂ вещество X — это:
+O: Ca(OH)₂ || Ca(OH)₂
+O: *CaO || CaO
+O: CaCl₂ || CaCl₂
+O: Ca || Ca
+E: CaCO₃ → CaO + CO₂; CaO + 3C → CaC₂ + CO. || CaCO₃ → CaO + CO₂; CaO + 3C → CaC₂ + CO.
+
+Q single class
+T: Барои табдили Na₂CO₃ → NaCl кадом реактив мувофиқ аст?
+R: Какой реактив подходит для превращения Na₂CO₃ → NaCl?
+O: KCl || KCl
+O: *HCl || HCl
+O: Cl₂ || Cl₂
+O: AgCl || AgCl
+E: Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ (газ). || Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ (газ).
+
+Q single class
+T: Дар занҷираи P → X → H₃PO₄ модда X кадом аст?
+R: В цепочке P → X → H₃PO₄ вещество X — это:
+O: PH₃ || PH₃
+O: *P₂O₅ || P₂O₅
+O: PCl₃ || PCl₃
+O: Ca₃(PO₄)₂ || Ca₃(PO₄)₂
+E: 4P + 5O₂ → 2P₂O₅; P₂O₅ + 3H₂O → 2H₃PO₄. || 4P + 5O₂ → 2P₂O₅; P₂O₅ + 3H₂O → 2H₃PO₄.
+
+Q matching class
+T: Барои занҷираи Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO байни қадам ва реактив мувофиқат муқаррар кунед.
+R: Для цепочки Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO установите соответствие между стадией и реактивом.
+L: Cu → CuO || Cu → CuO
+L: CuO → CuCl₂ || CuO → CuCl₂
+L: CuCl₂ → Cu(OH)₂ || CuCl₂ → Cu(OH)₂
+L: Cu(OH)₂ → CuO || Cu(OH)₂ → CuO
+G: гарм кардан (t) || нагревание (t)
+G: NaOH || NaOH
+G: O₂ || O₂
+G: HCl || HCl
+G: H₂O || H₂O
+C: 2 3 1 0
+E: O₂ (3); HCl (4); NaOH (2); t (1). Ҷавоб: A3 B4 C2 D1. || O₂ (3); HCl (4); NaOH (2); t (1). Ответ: A3 B4 C2 D1.
+
+Q open class
+T: Дар занҷираи Ca → CaO → Ca(OH)₂ → CaCO₃ аз 8 г Ca (баромади 100%) чанд грамм CaCO₃ ҳосил мешавад?
+R: В цепочке Ca → CaO → Ca(OH)₂ → CaCO₃ сколько граммов CaCO₃ получится из 8 г Ca (выход 100%)?
+A: 20 0,05 г
+E: n(Ca) = 8 / 40 = 0,2 мол = n(CaCO₃). || n(Ca) = 8 / 40 = 0,2 моль = n(CaCO₃).
+E: m = 0,2 · 100 = 20 г. || m = 0,2 · 100 = 20 г.
+
+Q open class
+T: Дар занҷираи S → SO₂ → SO₃ → H₂SO₄ → BaSO₄ аз 3,2 г S чанд грамм BaSO₄ ҳосил мешавад?
+R: В цепочке S → SO₂ → SO₃ → H₂SO₄ → BaSO₄ сколько граммов BaSO₄ получится из 3,2 г S?
+A: 23,3 0,05 г
+E: n(S) = 0,1 мол = n(BaSO₄); m = 0,1 · 233 = 23,3 г. || n(S) = 0,1 моль = n(BaSO₄); m = 0,1 · 233 = 23,3 г.
+
+Q single home
+T: Дар занҷираи Zn → ZnO → X → Zn(OH)₂ модда X кадом аст?
+R: В цепочке Zn → ZnO → X → Zn(OH)₂ вещество X — это:
+O: ZnS || ZnS
+O: *ZnCl₂ || ZnCl₂
+O: Zn || Zn
+O: ZnCO₃ || ZnCO₃
+E: ZnO + 2HCl → ZnCl₂; ZnCl₂ + 2NaOH → Zn(OH)₂↓. || ZnO + 2HCl → ZnCl₂; ZnCl₂ + 2NaOH → Zn(OH)₂↓.
+
+Q single home
+T: Барои табдили CO₂ → CaCO₃ кадом модда лозим аст?
+R: Какое вещество нужно для превращения CO₂ → CaCO₃?
+O: CaCl₂ || CaCl₂
+O: *Ca(OH)₂ || Ca(OH)₂
+O: Ca || Ca
+O: CaSO₄ || CaSO₄
+E: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O. || CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.
+
+Q single home
+T: Дар занҷираи NH₃ → NO → X → HNO₃ модда X кадом аст?
+R: В цепочке NH₃ → NO → X → HNO₃ вещество X — это:
+O: N₂ || N₂
+O: N₂O || N₂O
+O: *NO₂ || NO₂
+O: NH₄NO₃ || NH₄NO₃
+E: 2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃. || 2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃.
+
+Q matching home
+T: Байни табдил ва навъи реаксия мувофиқат муқаррар кунед.
+R: Установите соответствие между превращением и типом реакции.
+L: CaCO₃ → CaO + CO₂ || CaCO₃ → CaO + CO₂
+L: SO₃ + H₂O → H₂SO₄ || SO₃ + H₂O → H₂SO₄
+L: Fe + CuSO₄ → FeSO₄ + Cu || Fe + CuSO₄ → FeSO₄ + Cu
+L: CuCl₂ + 2NaOH → Cu(OH)₂ + 2NaCl || CuCl₂ + 2NaOH → Cu(OH)₂ + 2NaCl
+G: мубодила || обмена
+G: пайвастшавӣ || соединения
+G: таҷзия || разложения
+G: ивазкунӣ || замещения
+G: полимеризатсия || полимеризации
+C: 2 1 3 0
+E: таҷзия (3); пайвастшавӣ (2); ивазкунӣ (4); мубодила (1). Ҷавоб: A3 B2 C4 D1. || разложение (3); соединение (2); замещение (4); обмен (1). Ответ: A3 B2 C4 D1.
+
+Q open home
+T: Дар занҷираи Al → AlCl₃ → Al(OH)₃ → Al₂O₃ аз 5,4 г Al чанд грамм Al₂O₃ ҳосил мешавад?
+R: В цепочке Al → AlCl₃ → Al(OH)₃ → Al₂O₃ сколько граммов Al₂O₃ получится из 5,4 г Al?
+A: 10,2 0,05 г
+E: n(Al) = 0,2 мол; 2Al → Al₂O₃ → n = 0,1 мол; m = 0,1 · 102 = 10,2 г. || n(Al) = 0,2 моль; 2Al → Al₂O₃ → n = 0,1 моль; m = 0,1 · 102 = 10,2 г.
+
+Q open home
+T: Дар занҷираи Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ аз 11,2 г Fe чанд грамм Fe(OH)₃ ҳосил мешавад?
+R: В цепочке Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ сколько граммов Fe(OH)₃ получится из 11,2 г Fe?
+A: 21,4 0,05 г
+E: n(Fe) = 0,2 мол = n(Fe(OH)₃); m = 0,2 · 107 = 21,4 г. || n(Fe) = 0,2 моль = n(Fe(OH)₃); m = 0,2 · 107 = 21,4 г.
+
+Q open home
+T: Шумораи реаксияҳоро дар занҷираи Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂ ёбед.
+R: Найдите число реакций в цепочке Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂.
+A: 5 0
+E: Ҳар тир — як реаксия: 5 тир. || Каждая стрелка — одна реакция: 5 стрелок.

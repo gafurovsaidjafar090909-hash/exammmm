@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#05070b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Лабораторияи физикаи 3D · IlmuAmal.tj</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="apple-touch-icon" href="/static/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Caveat:wght@700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Системаи ягонаи дизайни сайт (ҳамон ки дар лабораторияи химия ва курс) */
+:root{
+  --bg:#f8f9fa; --panel:#ffffff; --panel2:#f4f4f5; --ink:#0a0a0a; --muted:#71717a; --line:#e4e4e7;
+  --accent:#2563eb; --accent-ink:#ffffff; --phys:#60a5fa; --phys2:#ff4d8d; --r:24px;
+  --ok:#15803d; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec; --focus:#ffbf00;
+  --shadow:0 1px 2px rgba(10,10,10,.04),0 12px 32px -12px rgba(10,10,10,.12);
+  --btnsh:#d4d4d8; --mono:"Geist Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  font-family:"Geist","Inter","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#05070b; --panel:#0d1117; --panel2:#151b23; --ink:#e6edf3; --muted:#8b949e; --line:#232a33;
+  --accent:#60a5fa; --accent-ink:#05070b; --okbg:#0f2c1a; --ok:#6fdc8c; --badbg:#3a1515; --bad:#ff8a80;
+  --shadow:0 12px 32px -14px rgba(0,0,0,.6); --btnsh:#000;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+html:not([data-theme="dark"]) body{background-image:linear-gradient(rgba(10,10,10,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,.035) 1px,transparent 1px);background-size:88px 88px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0}
+
+/* Навор — мисли сарлавҳаи сайт */
+#labNav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 16px 0;max-width:2200px;margin:0 auto}
+#labNav a{text-decoration:none;color:var(--ink)}
+#labNav .lbrand{display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 0}
+#labNav .sj-logo{position:relative;flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#0b111c;border:1px solid #1f2a3a;box-shadow:0 8px 22px -10px rgba(96,165,250,.55)}
+#labNav .sj-logo svg{position:absolute;width:42px;height:42px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5)) drop-shadow(0 0 10px rgba(168,85,247,.35))}
+#labNav .sj-logo b{position:relative;font-size:13px;font-weight:800;color:#e0f7ff}
+#labNav .lbrand em{font-style:normal;background:linear-gradient(90deg,var(--phys),var(--phys2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#labNav .lbrand > span:last-child{display:flex;flex-direction:column;line-height:1.1;font-weight:800;letter-spacing:.01em}
+#labNav .lbrand small{font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+#labNav .lmenu{display:flex;gap:4px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;margin:0 auto}
+#labNav .lmenu a{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 18px;border-radius:999px;font-weight:600}
+#labNav .lmenu a i{font-style:normal;font-family:var(--mono);font-size:.82em;color:var(--muted);margin-right:2px}
+#labNav .lmenu a.main{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--phys),0 0 18px -4px rgba(96,165,250,.55)}
+#labNav .lmenu a.main i{color:var(--phys)}
+#labNav .lday{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;background:#0a0a0a;color:#fff!important;box-shadow:0 3px 0 #000}
+#labNav .lday[hidden]{display:none}
+
+#wrap{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:16px;padding:16px;max-width:2200px;margin:0 auto;align-items:start}
+#mainCol{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* Саҳнаи 3D */
+#scene{position:relative;height:clamp(460px,calc(100vh - 210px),940px);border-radius:var(--r);overflow:hidden;background:#2b2f35;touch-action:none;user-select:none;-webkit-user-select:none;
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent),0 30px 80px -30px color-mix(in srgb,var(--accent) 55%,transparent),0 20px 60px -30px rgba(255,77,141,.35);transition:box-shadow .4s}
+#scene canvas{display:block;width:100%;height:100%;outline:none}
+#scene.grab canvas{cursor:grab} #scene.grabbing canvas{cursor:grabbing} #scene.point canvas{cursor:pointer}
+#scene:fullscreen{height:100vh;border-radius:0}
+#topBar{position:absolute;left:14px;right:14px;top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:center;pointer-events:none;
+  background:rgba(5,7,11,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:18px;padding:12px 18px;font-size:1.25rem}
+#topBar b{font-weight:800}
+#hudEq{color:var(--accent);font-weight:700;filter:brightness(1.25)}
+#topBar b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--accent)}
+#hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(5,7,11,.8);border:1px solid rgba(255,255,255,.14);color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;max-width:min(560px,90%);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#hint.on{opacity:1}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.1rem;background:#0d1117;transition:opacity .5s;z-index:3}
+#loading.off{opacity:0;pointer-events:none}
+#no3d{display:none;position:absolute;inset:0;place-items:center;color:#fff;padding:2rem;text-align:center}
+
+/* Тугмаҳо бо ҳисси физикӣ */
+.btn,.tbtn{min-height:48px;padding:6px 16px;border-radius:14px;border:1px solid var(--btnsh);background:var(--panel);cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink);
+  box-shadow:0 3px 0 var(--btnsh);transition:transform .15s,box-shadow .15s,background .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+[data-theme="dark"] .btn,[data-theme="dark"] .tbtn{border-color:var(--line)}
+.btn:hover,.tbtn:hover{transform:translateY(-1px)}
+.btn:active,.tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btnsh)}
+.btn.on,.btn.pri,.tbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 3px 0 #000}
+.btn.on,.btn.pri,.tbtn.on,[data-theme="dark"] .btn.on,[data-theme="dark"] .btn.pri,[data-theme="dark"] .tbtn.on{box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+#toolbar{display:flex;flex-wrap:wrap;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+#toolbar .sp{flex:1}
+
+/* Панели рост */
+#panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+#secBody .card h3::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--accent)}
+.read b{color:var(--ink)}
+.read{border-top:3px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+#tabsCard h3{font-size:1.15rem}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;color:var(--ink);padding:6px 10px;text-align:left;box-shadow:0 3px 0 var(--btnsh);transition:transform .15s}
+.tab:hover{transform:translateY(-1px)}
+.tab{border-left:5px solid var(--c)}
+.tab .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--c);color:#fff;border:0}
+.tab[aria-selected="true"]{background:var(--c);color:var(--cink,#fff);border-color:var(--c);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.tab[aria-selected="true"] .num{background:rgba(255,255,255,.35);border-color:transparent;color:inherit}
+#secBody > div{display:flex;flex-direction:column;gap:14px}
+#secBody .card{margin:0}
+.desc{margin:0;color:var(--muted);font-size:.95rem}
+.sec-title{display:none}
+.chalk{background:#1f4a36;color:#f4f7f2;border:6px solid #7a5232;border-radius:14px;padding:12px 14px;font-size:1.08rem;text-align:center;box-shadow:inset 0 0 24px rgba(0,0,0,.35);margin-top:12px}
+.chalk small{display:block;font-size:.8rem;opacity:.8;margin-top:4px}
+.ctrl{margin:8px 0 12px}
+.ctrl-h{display:flex;justify-content:space-between;align-items:baseline;font-size:.92rem;font-weight:600;margin-bottom:2px}
+.ctrl-h b{font-variant-numeric:tabular-nums;font-family:var(--mono);font-weight:600}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--accent);margin-top:-11px;border:3px solid var(--panel);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--panel)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg-l{font-size:.92rem;font-weight:600;margin:12px 0 8px}
+.seg .btn{flex:1 1 auto}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.reads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.read{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-height:62px}
+.read span{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.read b{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums;font-family:var(--mono);font-weight:600;margin-top:2px}
+.task{margin:0;font-size:.94rem}
+.task ol{margin:.3rem 0 0;padding-left:1.2rem}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{padding:9px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.steps li.now{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+.steps li.done{color:var(--ok);text-decoration:line-through}
+.tbl-wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+th{background:var(--panel2);font-weight:700}
+.empty{color:var(--muted);font-size:.86rem;text-align:center;padding:8px}
+.q{margin-bottom:12px}
+.q p{margin:0 0 6px;font-weight:600;font-size:.94rem}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:left;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:.9rem;color:var(--ink)}
+.q .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.q .opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.q .why{margin:6px 0 0;font-size:.86rem;color:var(--ok);background:var(--okbg);border-radius:10px;padding:7px 10px}
+canvas.graph{width:100%;height:190px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;display:block}
+.small{font-size:.82rem;color:var(--muted);margin:.5rem 0 0}
+@media (max-width:1100px){ #wrap{grid-template-columns:minmax(0,1fr) 360px} }
+@media (max-width:900px){
+  #labNav .lbrand > span:last-child,#labNav .lmenu a i{display:none}
+  #labNav .lmenu{flex:1;overflow-x:auto} #labNav .lmenu a{padding:0 12px;white-space:nowrap}
+  #wrap{grid-template-columns:1fr;padding:10px;gap:12px}
+  #scene{height:56vh;min-height:320px}
+  #panel{position:static;max-height:none;overflow:visible}
+  #topBar{font-size:1rem;padding:8px 12px}
+  .tbtn{font-size:.85rem;padding:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ═════ Тарҳи нав (мисли сайт ва лабораторияи химия): индиго → бунафш. 3D бетағйир. ═════ */
+:root{ --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f4fa; --ink:#0f172a; --muted:#64748b; --line:#e6e8f2;
+  --grad:linear-gradient(135deg,#6366f1,#7c3aed 60%,#a855f7); --shadow:0 1px 2px rgba(30,27,75,.05),0 14px 34px -18px rgba(30,27,75,.22); }
+[data-theme="dark"]{ --bg:#0b0d17; --panel:#131527; --panel2:#181b31; --line:#262a45; --ink:#f1f5f9; --muted:#94a3b8; }
+/* ранги асосӣ — ягона (бахшҳо рангро танҳо дар рақами тугмаашон нигоҳ медоранд) */
+:root, :root[style]{ --accent:#6366f1 !important; --accent-ink:#ffffff !important; }
+[data-theme="dark"], [data-theme="dark"][style]{ --accent:#818cf8 !important; --accent-ink:#ffffff !important; }
+html{background:var(--bg)}
+body{background-color:var(--bg);background-image:radial-gradient(42rem 32rem at 8% -6%, rgba(99,102,241,.12), transparent 70%),radial-gradient(38rem 30rem at 100% 0%, rgba(34,211,238,.09), transparent 70%);background-attachment:fixed}
+/* саҳна: дурахши собит, лавҳа бе blur (суръат) */
+#scene{box-shadow:0 0 0 1px rgba(99,102,241,.18),0 30px 70px -34px rgba(99,102,241,.55),0 20px 60px -34px rgba(168,85,247,.45)!important}
+#topBar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(8,12,22,.8)!important}
+#hudEq{color:#a5b4fc;filter:none}
+#topBar b::before{background:#818cf8;box-shadow:0 0 10px #818cf8}
+/* тугмаҳо */
+.btn,.tbtn{border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.06);transition:transform .15s,box-shadow .2s,border-color .2s}
+.btn:hover,.tbtn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(79,70,229,.45)}
+.btn:active,.tbtn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn.on,.btn.pri,.tbtn.on,[data-theme="dark"] .btn.on,[data-theme="dark"] .btn.pri,[data-theme="dark"] .tbtn.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(99,102,241,.8),inset 0 1px 0 rgba(255,255,255,.22)}
+[data-theme="dark"] .btn,[data-theme="dark"] .tbtn{border-color:var(--line);box-shadow:none}
+#toolbar,#secBody .card,#tabsCard{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+/* тугмаҳои бахшҳо: рақами ранга мемонад, тугмаи интихобшуда — градиенти индиго */
+.tab{border-left-width:1px;border-color:var(--line);background:var(--panel2);transition:transform .15s,border-color .2s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(99,102,241,.8),inset 0 1px 0 rgba(255,255,255,.22)}
+.tab[aria-selected="true"] .num{background:#fff;color:var(--c)}
+/* сарлавҳа */
+#labNav{position:sticky;top:10px;z-index:30;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;
+  width:calc(100% - 24px);max-width:2200px;margin:10px auto 0;padding:.55rem .9rem .55rem .6rem;border-radius:40px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 34px -20px rgba(15,23,42,.25)}
+#labNav .lbrand{border:0;background:transparent;padding:0}
+#labNav .lmark{display:block;width:54px;height:54px;border-radius:22%;box-shadow:0 8px 20px -8px rgba(124,58,237,.7);transition:transform .3s}
+#labNav .lmark svg{display:block;width:100%;height:100%}
+#labNav .lbrand:hover .lmark{transform:rotate(-8deg) scale(1.05)}
+#labNav .lmenu{display:flex;justify-content:center;gap:.7rem;padding:0;background:transparent;border:0;margin:0}
+#labNav .lmenu a{display:inline-flex;align-items:center;gap:.5rem;min-height:50px;padding:0 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;
+  color:var(--ink);background:var(--panel2);border:1px solid var(--line);box-shadow:none;transition:transform .15s}
+#labNav .lmenu a svg{width:20px;height:20px}
+#labNav .lmenu a.lcourse svg{color:#2563eb}
+#labNav .lmenu a:hover{transform:translateY(-1px);border-color:var(--accent)}
+#labNav .lmenu a .ldot{width:8px;height:8px;border-radius:50%;background:currentColor}
+#labNav .lmenu a.main{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(99,102,241,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+#labNav .ltools{display:flex;align-items:center;gap:.6rem}
+#labNav .lday{min-height:46px;padding:0 1.1rem;border-radius:999px;background:var(--panel2);color:var(--ink)!important;border:1px solid var(--line);font-weight:600;box-shadow:none}
+#labNav .lai{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;text-decoration:none;
+  background:linear-gradient(135deg,#8b5cf6,#2563eb 55%,#06b6d4);box-shadow:0 8px 18px -8px rgba(79,70,229,.75)}
+#labNav .lai svg{position:absolute;top:-2px;right:-2px;width:14px;height:14px;color:#67e8f9}
+#labNav a:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+@media (max-width:900px){ #labNav{grid-template-columns:auto 1fr;border-radius:26px} #labNav .lmenu{grid-column:1/-1;order:3;gap:.35rem} #labNav .lmenu a{flex:1;justify-content:center;padding:0 .5rem;font-size:.82rem;min-height:44px} #labNav .lmenu a svg,#labNav .lmenu a .ldot{display:none} #labNav .ltools{justify-self:end} }
+
+/* ═════ Услуби «Омӯз»: коғази нуқтадор, индиго, Literata/Caveat. Танҳо панелҳо — 3D бетағйир. ═════ */
+html:not([data-theme="dark"]){ --bg:#f3eee3; --panel:#fffdf9; --panel2:#f3eee3; --ink:#211f1b; --muted:#6f6a5f; --line:#e6dfcf;
+  --grad:#4338ca; --shadow:0 1px 2px rgba(60,45,20,.05),0 14px 32px -20px rgba(60,45,20,.4); }
+html:not([data-theme="dark"]), html:not([data-theme="dark"])[style]{ --accent:#4338ca !important; --accent-ink:#ffffff !important; }
+html:not([data-theme="dark"]), html:not([data-theme="dark"]) body{ background-color:#f3eee3 !important; background-image:radial-gradient(circle, rgba(67,56,202,.22) 1.1px, transparent 1.6px) !important; background-size:22px 22px !important; background-attachment:scroll !important; }
+#scene{ box-shadow:0 2px 4px rgba(60,45,20,.06),0 26px 50px -30px rgba(60,45,20,.55) !important; border-color:#e6dfcf !important; }
+.btn[aria-pressed="true"],.btn.on,.btn.primary,.btn.pri,.tbtn.on,.tab[aria-selected="true"]{ background:#4338ca !important; color:#fff !important; border-color:#4338ca !important; box-shadow:0 10px 22px -12px rgba(67,56,202,.6) !important; }
+#labNav{ background:var(--panel); box-shadow:0 1px 2px rgba(60,45,20,.05),0 10px 24px -16px rgba(60,45,20,.3); }
+#labNav .lmenu a{ background:transparent; border-color:transparent; font-weight:500; min-height:42px; padding:0 1rem; }
+#labNav .lmenu a.main{ background:#eae3d3 !important; color:#211f1b !important; box-shadow:none !important; font-weight:700; }
+#labNav .lmark{ box-shadow:none; }
+#labNav .lmark circle:first-of-type{ fill:#4338ca; }
+#labNav .lai{ background:#4338ca; box-shadow:0 8px 18px -8px rgba(67,56,202,.6); }
+#labNav .lmenu a.lcourse svg{ color:currentColor; }
+.card h2,.card h3,#tabsCard h3,#secBody .card h3,h2.ttl{ font-family:Literata,Georgia,serif; font-weight:600; letter-spacing:-.01em; }
+input[type=range]{ accent-color:#4338ca; }
+
+#labNav .lsubj{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+#labNav .lsubj a{display:grid;place-items:center;width:42px;height:42px;padding:0!important;min-height:0!important;min-width:0!important;border:0!important;flex:none;border-radius:50%;color:var(--muted);text-decoration:none}
+#labNav .lsubj a svg{width:20px;height:20px}
+#labNav .lsubj a.on{background:#4338ca;color:#fff}
+#labNav .lsubj a:not(.on):hover{color:var(--ink)}
+
+/* ═════ «Омӯз» — торик: торикии гарм, нуқтаҳо, индигои равшан. 3D бетағйир. ═════ */
+[data-theme="dark"]{ --bg:#15140f; --panel:#1d1b16; --panel2:#232019; --ink:#efe9dc; --muted:#a49e90; --line:#302b22; --grad:#5b5fe0;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 32px -20px rgba(0,0,0,.7); }
+[data-theme="dark"], [data-theme="dark"][style]{ --accent:#8b93f5 !important; --accent-ink:#ffffff !important; }
+html[data-theme="dark"], html[data-theme="dark"] body{ background-color:#15140f !important; background-image:radial-gradient(circle, rgba(165,180,252,.14) 1.1px, transparent 1.6px) !important; background-size:22px 22px !important; }
+[data-theme="dark"] #labNav{ background:#1d1b16; border-color:#302b22; }
+[data-theme="dark"] #labNav .lmenu a.main{ background:#2a261d !important; color:#efe9dc !important; }
+[data-theme="dark"] .btn[aria-pressed="true"],[data-theme="dark"] .btn.on,[data-theme="dark"] .btn.primary,[data-theme="dark"] .btn.pri,[data-theme="dark"] .tbtn.on,[data-theme="dark"] .tab[aria-selected="true"]{ background:#5b5fe0 !important; border-color:#5b5fe0 !important; color:#fff !important; }
+[data-theme="dark"] #stage,[data-theme="dark"] #scene{ border-color:#302b22 !important; box-shadow:0 26px 50px -30px rgba(0,0,0,.8) !important; }
+</style>
+</head>
+<body>
+<nav id="labNav" aria-label="Навигатсия">
+  <a class="lbrand" href="/?subject=phys" aria-label="IlmuAmal.tj — ММТ" title="IlmuAmal.tj"><span class="lmark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#2b3d8f"/> <path d="M28.6 10.5h6.8a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 0 1-1.2 1.2h-.4v8.6l7.6 13.2c.9 1.6-.2 3.6-2 3.6H23.4c-1.8 0-2.9-2-2-3.6L29 23.1v-8.6h-.4a1.2 1.2 0 0 1-1.2-1.2v-1.6a1.2 1.2 0 0 1 1.2-1.2z" fill="#f4a338"/> <ellipse cx="29.6" cy="32.4" rx="2.3" ry="2.3" fill="#2b3d8f"/> <ellipse cx="34.6" cy="35.4" rx="1.5" ry="1.5" fill="#2b3d8f"/> <path d="M12.5 42.2c6.6-1.9 13.2-1.6 19 .6v9.6c-5.8-2.1-12.4-2.4-19-.6z" fill="#ffffff"/> <path d="M32.5 42.8c5.8-2.2 12.4-2.5 19-.6v9.6c-6.6-1.8-13.2-1.5-19 .6z" fill="#d3dbe8"/></svg></span></a>
+  <span class="lmenu">
+    <a class="lhome" href="/?subject=phys"><i class="ldot" aria-hidden="true"></i>Асосӣ</a>
+    <a class="lcourse" href="/physics/course"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5.5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1V19c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z"/><path d="M12 6.5V20"/></svg>Курси ММТ</a>
+    <a class="main" href="/physics/lab" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>3D-лаборатория</a>
+  </span>
+  <span class="ltools">
+    <a id="navDay" class="lday" href="#" hidden></a>
+    <span class="lsubj" role="group" aria-label="Химия / Физика"><a href="/lab" title="Химия" aria-label="Химия"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></a><a href="/physics/lab" title="Физика" aria-label="Физика" class="on" aria-current="page"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="16" cy="16" rx="13" ry="5.2"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg></a></span>
+    <a class="lai" href="/ai" title="Муаллими AI" aria-label="Муаллими AI">AI<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10.5 14.2 12.7 12 19l-2.2-6.3L3.5 10.5 9.8 8.3z" fill="currentColor"/></svg></a>
+  </span>
+</nav>
+<div id="wrap">
+  <main id="mainCol">
+    <div id="scene">
+      <div id="loading">Лаборатория бор мешавад…</div>
+      <div id="no3d">Браузери шумо WebGL-ро дастгирӣ намекунад, бинобар ин лабораторияи 3D кушода намешавад.</div>
+      <div id="topBar" aria-live="polite"><b id="hudSec"></b><span id="hudEq"></span></div>
+      <div id="hint" role="status" aria-live="polite"></div>
+    </div>
+    <div id="toolbar">
+      <button class="tbtn" id="btnCam" type="button">🎥 Камераро ба ҷояш баргардон</button>
+      <button class="tbtn" id="btnTheme" type="button"></button>
+      <span class="sp"></span>
+      <button class="tbtn" id="btnFs" type="button">⛶ Пурра экран</button>
+    </div>
+  </main>
+  <aside id="panel" aria-label="Панели идоракунӣ">
+    <div class="card" id="tabsCard"><h3>⚛ Лабораторияи физикаи 3D</h3><div id="tabs" role="tablist"></div></div>
+    <div id="secBody"></div>
+  </aside>
+</div>
+<!-- Three.js r128: аввал нусхаи худи сайт, баъд CDN (jsdelivr, unpkg) -->
+<script src="/static/vendor/three-0.128.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>window.THREE&&document.write('<script src="'+(location.protocol==='file:'?'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js':'/static/vendor/OrbitControls-0.128.js')+'"><\/script>')</script>
+<script>(window.THREE&&THREE.OrbitControls)||!window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>')</script>
+<script>if(!window.THREE||!THREE.OrbitControls){document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('loading');if(l)l.textContent='Модули 3D (Three.js) бор нашуд — пайвасти интернетро санҷед ва саҳифаро аз нав кушоед.';});}</script>
+<script>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="oly" id="olyRoot" data-id="{{ oid or '' }}">
+  <p class="oly-mut" data-i18n="loading"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/proctor.js') }}"></script><script src="{{ asset('js/olympiad.js') }}"></script><script src="{{ asset('js/tools.js') }}"></script>{% endblock %}

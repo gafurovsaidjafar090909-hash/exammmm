@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Санҷиши шӯъла ва pH · IlmuAmal.tj</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="apple-touch-icon" href="/static/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#0f1216;--glass:rgba(22,26,30,.84);--line:rgba(255,255,255,.09);--ink:#e9eef2;--mut:#9aa7b2;--acc:#3ddc84;--acc-ink:#04140b;--warn:#ff8a7a;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+.panel{position:fixed;z-index:3;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 34px rgba(0,0,0,.38)}
+button,a{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#back{top:12px;left:12px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px}
+#back:hover{border-color:rgba(61,220,132,.5)}
+#topbar{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px}
+.tab{min-height:44px;padding:0 18px 0 10px;border-radius:11px;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);font-size:13px}
+.tab:hover{background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--acc-ink)}
+.tab[aria-selected="true"] b{background:rgba(0,0,0,.16)}
+#stepCard{top:76px;left:12px;width:min(370px,calc(100vw - 24px));padding:16px 18px}
+.kicker{color:var(--acc);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+#stepCard h2{margin:6px 0;font-size:20px;line-height:1.25}
+#stepCard p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .45s}
+.side{top:76px;right:12px;width:310px;padding:16px;max-height:calc(100vh - 92px);overflow:auto}
+.side h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+#obs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#obs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.04);font-size:14.5px;line-height:1.3}
+#obs li i{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor}
+#obs li.empty{color:var(--mut);background:none;padding:4px 0}
+#quiz{margin-top:14px;padding:14px;border-radius:12px;background:rgba(61,220,132,.07);border:1px solid rgba(61,220,132,.25)}
+#quiz .q{margin:0 0 10px;font-weight:800}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .12s,transform .06s;user-select:none;-webkit-user-select:none;touch-action:none}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn:active,.btn.on{transform:scale(.97)}
+.btn.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.acc:hover{background:#5ae79b}
+.btn.ok{background:#1f8f55;border-color:#3ddc84}
+.btn.bad{background:#8f2a24;border-color:#ff8a7a}
+.btn.ghost{width:100%;margin-top:14px;color:var(--mut)}
+.btn[disabled]{opacity:.55;cursor:default}
+#quizRes{margin:10px 0 0;font-size:14.5px;line-height:1.45}
+.phbig{display:flex;align-items:center;gap:14px}
+.phbig .lbl{font-weight:800;color:var(--mut);font-size:18px}
+#phVal{font-size:48px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+#phDot{margin-left:auto;width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.25);box-shadow:0 0 26px rgba(255,255,255,.12) inset;transition:background .25s}
+.scale{position:relative;margin:16px 0 4px}
+.grad{height:16px;border-radius:8px;background:linear-gradient(90deg,#e8212b,#f04a24,#f57a1f,#f9a51b,#fbd216,#c9dd2a,#6cc04a,#2fa66b,#1f9a9c,#2378c4,#3a55b5,#5a3fa8,#6e2f9a,#5a2380)}
+#phMark{position:absolute;top:-6px;width:4px;height:28px;margin-left:-2px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.5);left:0;transition:left .2s}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-top:2px}
+.ends span:first-child{color:#ff7b6b}.ends span:nth-child(2){color:#7ddc7a}.ends span:last-child{color:#a98bff}
+dl{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 10px;font-size:14.5px}
+dt{color:var(--mut)}dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ctl #pour{grid-column:1/-1;min-height:54px}
+#tip{position:fixed;z-index:6;pointer-events:none;padding:8px 12px;border-radius:10px;background:rgba(14,17,21,.94);border:1px solid var(--line);font-weight:700;font-size:14.5px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:300px}
+#tip.show{opacity:1;transform:none}
+#tip small{display:block;color:var(--mut);font-weight:600;margin-top:2px}
+#toast{position:fixed;z-index:7;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:rgba(14,17,21,.95);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.45);font-weight:700;font-size:15.5px;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px currentColor}
+#gFrame{position:fixed;inset:0;z-index:2;pointer-events:none;border:12px solid rgba(70,140,255,.5);border-radius:34px;box-shadow:inset 0 0 70px rgba(60,130,255,.35);opacity:0;transition:opacity .7s}
+#gFrame.on{opacity:1}
+#gFrame span{position:absolute;bottom:18px;left:22px;padding:6px 12px;border-radius:10px;background:rgba(40,90,190,.75);font-weight:800;font-size:13px}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:17px;transition:opacity .6s}
+#loading.hide{opacity:0;pointer-events:none}
+#loading .in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:24px}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:var(--acc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  #back span{display:none}
+  #back{padding:0 14px}
+  #topbar{left:auto;right:8px;top:8px;transform:none}
+  #back{top:8px;left:8px}
+  .tab{padding:0 12px 0 8px;font-size:13.5px}
+  #stepCard{top:64px;left:8px;right:8px;width:auto;padding:12px 14px}
+  #stepCard h2{font-size:17px}
+  #stepCard p{font-size:13.5px}
+  .side{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:38vh;padding:12px}
+  #phVal{font-size:36px}
+  #phDot{width:42px;height:42px}
+  #toast{bottom:calc(38vh + 18px)}
+}
+@media (max-width:460px){ .tab span{display:none} .tab{padding:0 10px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="/static/vendor/three-r147/three.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>(window.THREE&&THREE.OrbitControls)||!window.THREE||document.write('<script src="/static/vendor/three-r147/OrbitControls.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>(window.THREE&&THREE.RoomEnvironment)||!window.THREE||document.write('<script src="/static/vendor/three-r147/RoomEnvironment.js"><\/script>')</script>
+</head>
+<body>
+<div id="stage" aria-label="Саҳнаи 3D-и лаборатория"></div>
+
+<a id="back" class="panel" href="/lab" title="Лабораторияи асосӣ">← <span>Лабораторияи асосӣ</span></a>
+
+<nav id="topbar" class="panel" role="tablist" aria-label="Таҷрибаҳо">
+  <button class="tab" role="tab" id="tab1" aria-selected="true" type="button"><b>1</b><span>Санҷиши шӯъла</span></button>
+  <button class="tab" role="tab" id="tab2" aria-selected="false" type="button"><b>2</b><span>Кислота ва ишқор</span></button>
+</nav>
+
+<section id="stepCard" class="panel" aria-live="polite">
+  <div class="kicker" id="stepK"></div>
+  <h2 id="stepT"></h2>
+  <p id="stepD"></p>
+  <div class="bar"><i id="stepBar"></i></div>
+</section>
+
+<aside id="side1" class="panel side" aria-label="Мушоҳидаҳо">
+  <h3>🔬 Мушоҳидаҳо</h3>
+  <ul id="obs"><li class="empty">Ҳоло холӣ — намакҳоро дар шӯъла санҷед.</li></ul>
+  <div id="quiz" hidden>
+    <p class="q">Намунаи X кадом ионро дорад?</p>
+    <div class="qbtns" id="qbtns"></div>
+    <p id="quizRes" aria-live="polite"></p>
+  </div>
+  <button class="btn ghost" id="reset1" type="button">↺ Аз нав оғоз кардан</button>
+</aside>
+
+<aside id="side2" class="panel side" aria-label="Нишондиҳандаҳо" hidden>
+  <h3>🧪 Титронӣ: HCl + NaOH</h3>
+  <div class="phbig"><span class="lbl">pH</span><b id="phVal">1,00</b><i id="phDot"></i></div>
+  <div class="scale" aria-hidden="true">
+    <div class="grad"></div><i id="phMark"></i>
+    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+    <div class="ends"><span>КИСЛОТА</span><span>НЕЙТРАЛӢ</span><span>ИШҚОР</span></div>
+  </div>
+  <dl>
+    <dt>NaOH-и рехташуда</dt><dd id="vVal">0,00 мл</dd>
+    <dt>Ҳаҷми умумӣ</dt><dd id="vTot">25,00 мл</dd>
+    <dt>Муодилаи ионӣ</dt><dd>H⁺ + OH⁻ → H₂O</dd>
+  </dl>
+  <div class="ctl">
+    <button class="btn acc" id="pour" type="button">💧 Пахш карда истед — рехтан</button>
+    <button class="btn" id="drop1" type="button">+1 қатра</button>
+    <button class="btn" id="reset2" type="button">↺ Аз нав</button>
+  </div>
+</aside>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"><i></i><span></span></div>
+<div id="gFrame" aria-hidden="true"><span>🥽 Айнак</span></div>
+<div id="loading"><div class="in"><div class="spin"></div><div id="loadTxt">Лаборатория бор мешавад…</div></div></div>
+
+<script>
+"use strict";

@@ -1,0 +1,491 @@
+{
+ "number": 33,
+ "slides": [
+  {
+   "title_tj": "Занҷираи табдилот чист?",
+   "title_ru": "Что такое цепочка превращений?",
+   "body_tj": "Занҷира — пайдарпаии реаксияҳо: X → Y → Z. Ҳар тир — як реаксия.\nВазифа: моддаи номаълумро ёфтан ё реактивро интихоб кардан.\nУсул: ба дараҷаи оксидшавӣ ва синфи модда нигаред — оё тағйир меёбад?\n• Дараҷа тағйир намеёбад → реаксияи мубодила ё пайвастшавӣ/таҷзия.\n• Дараҷа тағйир меёбад → оксидкунанда ё барқароркунанда лозим.",
+   "body_ru": "Цепочка — последовательность реакций: X → Y → Z. Каждая стрелка — одна реакция.\nЗадача: найти неизвестное вещество или выбрать реактив.\nМетод: смотрите на степень окисления и класс вещества — меняются ли они?\n• Степень не меняется → реакция обмена, соединения/разложения.\n• Степень меняется → нужен окислитель или восстановитель.",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Занҷираи металл",
+   "title_ru": "Цепочка металла",
+   "body_tj": "Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂\n1) 2Ca + O₂ → 2CaO\n2) CaO + H₂O → Ca(OH)₂\n3) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O\n4) CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂\n5) CaCl₂ + 2AgNO₃ → Ca(NO₃)₂ + 2AgCl↓",
+   "body_ru": "Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂\n1) 2Ca + O₂ → 2CaO\n2) CaO + H₂O → Ca(OH)₂\n3) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O\n4) CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂\n5) CaCl₂ + 2AgNO₃ → Ca(NO₃)₂ + 2AgCl↓",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Занҷираи металли амфотерӣ",
+   "title_ru": "Цепочка амфотерного металла",
+   "body_tj": "Al → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄] → Al(OH)₃ → Al₂O₃\n• Al + HCl → AlCl₃\n• AlCl₃ + 3NaOH (камбуд) → Al(OH)₃↓\n• Al(OH)₃ + NaOH → Na[Al(OH)₄]\n• Na[Al(OH)₄] + CO₂ → Al(OH)₃↓ + NaHCO₃\n• 2Al(OH)₃ → Al₂O₃ + 3H₂O (t)",
+   "body_ru": "Al → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄] → Al(OH)₃ → Al₂O₃\n• Al + HCl → AlCl₃\n• AlCl₃ + 3NaOH (недост.) → Al(OH)₃↓\n• Al(OH)₃ + NaOH → Na[Al(OH)₄]\n• Na[Al(OH)₄] + CO₂ → Al(OH)₃↓ + NaHCO₃\n• 2Al(OH)₃ → Al₂O₃ + 3H₂O (t)",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Занҷираи оҳан (тағйири дараҷа)",
+   "title_ru": "Цепочка железа (смена степени)",
+   "body_tj": "Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ → Fe₂O₃ → Fe\n• Fe + 2HCl → FeCl₂ + H₂ (на Cl₂ — он FeCl₃ медиҳад!)\n• FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl\n• 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ (оксидшавӣ)\n• 2Fe(OH)₃ → Fe₂O₃ + 3H₂O\n• Fe₂O₃ + 3CO → 2Fe + 3CO₂ (барқароршавӣ)",
+   "body_ru": "Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ → Fe₂O₃ → Fe\n• Fe + 2HCl → FeCl₂ + H₂ (не Cl₂ — он даёт FeCl₃!)\n• FeCl₂ + 2NaOH → Fe(OH)₂↓ + 2NaCl\n• 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ (окисление)\n• 2Fe(OH)₃ → Fe₂O₃ + 3H₂O\n• Fe₂O₃ + 3CO → 2Fe + 3CO₂ (восстановление)",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Занҷираи ғайриметалл",
+   "title_ru": "Цепочка неметалла",
+   "body_tj": "S → H₂S → SO₂ → SO₃ → H₂SO₄ → BaSO₄\n• S + H₂ → H₂S\n• 2H₂S + 3O₂ → 2SO₂ + 2H₂O\n• 2SO₂ + O₂ ⇄ 2SO₃ (V₂O₅)\n• SO₃ + H₂O → H₂SO₄\n• H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl\nҲамин тавр: N₂ → NH₃ → NO → NO₂ → HNO₃ → KNO₃.",
+   "body_ru": "S → H₂S → SO₂ → SO₃ → H₂SO₄ → BaSO₄\n• S + H₂ → H₂S\n• 2H₂S + 3O₂ → 2SO₂ + 2H₂O\n• 2SO₂ + O₂ ⇄ 2SO₃ (V₂O₅)\n• SO₃ + H₂O → H₂SO₄\n• H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl\nАналогично: N₂ → NH₃ → NO → NO₂ → HNO₃ → KNO₃.",
+   "image": null,
+   "model3d_key": null
+  },
+  {
+   "title_tj": "Маслиҳатҳо",
+   "title_ru": "Советы",
+   "body_tj": "• Аз оксиди ҳалнашаванда (CuO, Fe₂O₃) гидроксидро бевосита гирифтан мумкин нест: аввал намак, баъд ишқор.\n• Аз намак ба намаки дигар: таҳшин ё газ лозим (AgCl, BaSO₄, CO₂).\n• Ба реактивҳо диққат диҳед: «Cl₂» ё «HCl» — натиҷаҳо гуногун!",
+   "body_ru": "• Из нерастворимого оксида (CuO, Fe₂O₃) гидроксид напрямую не получить: сначала соль, затем щёлочь.\n• От соли к другой соли: нужен осадок или газ (AgCl, BaSO₄, CO₂).\n• Обращайте внимание на реактив: «Cl₂» или «HCl» — результаты разные!",
+   "image": null,
+   "model3d_key": null
+  }
+ ],
+ "questions": [
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи Ca → X → Ca(OH)₂ модда X кадом аст?",
+   "text_ru": "В цепочке Ca → X → Ca(OH)₂ вещество X — это:",
+   "options_tj": [
+    "CaCO₃",
+    "CaO",
+    "CaCl₂",
+    "CaSO₄"
+   ],
+   "options_ru": [
+    "CaCO₃",
+    "CaO",
+    "CaCl₂",
+    "CaSO₄"
+   ],
+   "correct": 1,
+   "explanation_tj": "Ca + O₂ → CaO; CaO + H₂O → Ca(OH)₂.",
+   "explanation_ru": "Ca + O₂ → CaO; CaO + H₂O → Ca(OH)₂."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи CuO → X → Cu(OH)₂ модда X кадом аст?",
+   "text_ru": "В цепочке CuO → X → Cu(OH)₂ вещество X — это:",
+   "options_tj": [
+    "Cu",
+    "CuSO₄",
+    "Cu₂O",
+    "CuS"
+   ],
+   "options_ru": [
+    "Cu",
+    "CuSO₄",
+    "Cu₂O",
+    "CuS"
+   ],
+   "correct": 1,
+   "explanation_tj": "CuO + H₂SO₄ → CuSO₄; CuSO₄ + 2NaOH → Cu(OH)₂↓.",
+   "explanation_ru": "CuO + H₂SO₄ → CuSO₄; CuSO₄ + 2NaOH → Cu(OH)₂↓."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Барои табдили Fe → FeCl₃ кадом реактив лозим аст?",
+   "text_ru": "Какой реактив нужен для превращения Fe → FeCl₃?",
+   "options_tj": [
+    "HCl",
+    "Cl₂",
+    "NaCl",
+    "CuCl₂"
+   ],
+   "options_ru": [
+    "HCl",
+    "Cl₂",
+    "NaCl",
+    "CuCl₂"
+   ],
+   "correct": 1,
+   "explanation_tj": "2Fe + 3Cl₂ → 2FeCl₃. Бо HCl — FeCl₂.",
+   "explanation_ru": "2Fe + 3Cl₂ → 2FeCl₃. С HCl — FeCl₂."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи SO₂ → X → H₂SO₄ модда X кадом аст?",
+   "text_ru": "В цепочке SO₂ → X → H₂SO₄ вещество X — это:",
+   "options_tj": [
+    "H₂S",
+    "S",
+    "SO₃",
+    "H₂SO₃"
+   ],
+   "options_ru": [
+    "H₂S",
+    "S",
+    "SO₃",
+    "H₂SO₃"
+   ],
+   "correct": 2,
+   "explanation_tj": "2SO₂ + O₂ → 2SO₃; SO₃ + H₂O → H₂SO₄.",
+   "explanation_ru": "2SO₂ + O₂ → 2SO₃; SO₃ + H₂O → H₂SO₄."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Барои табдили AlCl₃ → Al(OH)₃ кадом реактив беҳтар аст?",
+   "text_ru": "Какой реактив лучше для превращения AlCl₃ → Al(OH)₃?",
+   "options_tj": [
+    "NaOH-и барзиёд",
+    "NH₃·H₂O",
+    "H₂O",
+    "HCl"
+   ],
+   "options_ru": [
+    "избыток NaOH",
+    "NH₃·H₂O",
+    "H₂O",
+    "HCl"
+   ],
+   "correct": 1,
+   "explanation_tj": "Дар барзиёди NaOH Al(OH)₃ ҳал мешавад; дар аммиак — не.",
+   "explanation_ru": "В избытке NaOH Al(OH)₃ растворяется; в аммиаке — нет."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи N₂ → X → NO модда X кадом аст?",
+   "text_ru": "В цепочке N₂ → X → NO вещество X — это:",
+   "options_tj": [
+    "NO₂",
+    "NH₃",
+    "HNO₃",
+    "N₂O₅"
+   ],
+   "options_ru": [
+    "NO₂",
+    "NH₃",
+    "HNO₃",
+    "N₂O₅"
+   ],
+   "correct": 1,
+   "explanation_tj": "N₂ + 3H₂ → 2NH₃; 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt).",
+   "explanation_ru": "N₂ + 3H₂ → 2NH₃; 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt)."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Табдили Fe(OH)₂ → Fe(OH)₃ кадом навъи реаксия аст?",
+   "text_ru": "Каким процессом является превращение Fe(OH)₂ → Fe(OH)₃?",
+   "options_tj": [
+    "мубодила",
+    "оксидшавӣ",
+    "барқароршавӣ",
+    "гидролиз"
+   ],
+   "options_ru": [
+    "обмен",
+    "окисление",
+    "восстановление",
+    "гидролиз"
+   ],
+   "correct": 1,
+   "explanation_tj": "Fe⁺² → Fe⁺³ — оксидшавӣ бо O₂-и ҳаво.",
+   "explanation_ru": "Fe⁺² → Fe⁺³ — окисление кислородом воздуха."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи CaCO₃ → X → CaC₂ модда X кадом аст?",
+   "text_ru": "В цепочке CaCO₃ → X → CaC₂ вещество X — это:",
+   "options_tj": [
+    "Ca(OH)₂",
+    "CaO",
+    "CaCl₂",
+    "Ca"
+   ],
+   "options_ru": [
+    "Ca(OH)₂",
+    "CaO",
+    "CaCl₂",
+    "Ca"
+   ],
+   "correct": 1,
+   "explanation_tj": "CaCO₃ → CaO + CO₂; CaO + 3C → CaC₂ + CO.",
+   "explanation_ru": "CaCO₃ → CaO + CO₂; CaO + 3C → CaC₂ + CO."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Барои табдили Na₂CO₃ → NaCl кадом реактив мувофиқ аст?",
+   "text_ru": "Какой реактив подходит для превращения Na₂CO₃ → NaCl?",
+   "options_tj": [
+    "KCl",
+    "HCl",
+    "Cl₂",
+    "AgCl"
+   ],
+   "options_ru": [
+    "KCl",
+    "HCl",
+    "Cl₂",
+    "AgCl"
+   ],
+   "correct": 1,
+   "explanation_tj": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ (газ).",
+   "explanation_ru": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ (газ)."
+  },
+  {
+   "kind": "single",
+   "place": "class",
+   "text_tj": "Дар занҷираи P → X → H₃PO₄ модда X кадом аст?",
+   "text_ru": "В цепочке P → X → H₃PO₄ вещество X — это:",
+   "options_tj": [
+    "PH₃",
+    "P₂O₅",
+    "PCl₃",
+    "Ca₃(PO₄)₂"
+   ],
+   "options_ru": [
+    "PH₃",
+    "P₂O₅",
+    "PCl₃",
+    "Ca₃(PO₄)₂"
+   ],
+   "correct": 1,
+   "explanation_tj": "4P + 5O₂ → 2P₂O₅; P₂O₅ + 3H₂O → 2H₃PO₄.",
+   "explanation_ru": "4P + 5O₂ → 2P₂O₅; P₂O₅ + 3H₂O → 2H₃PO₄."
+  },
+  {
+   "kind": "matching",
+   "place": "class",
+   "text_tj": "Барои занҷираи Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO байни қадам ва реактив мувофиқат муқаррар кунед.",
+   "text_ru": "Для цепочки Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO установите соответствие между стадией и реактивом.",
+   "options_tj": {
+    "left": [
+     "Cu → CuO",
+     "CuO → CuCl₂",
+     "CuCl₂ → Cu(OH)₂",
+     "Cu(OH)₂ → CuO"
+    ],
+    "right": [
+     "гарм кардан (t)",
+     "NaOH",
+     "O₂",
+     "HCl",
+     "H₂O"
+    ]
+   },
+   "options_ru": {
+    "left": [
+     "Cu → CuO",
+     "CuO → CuCl₂",
+     "CuCl₂ → Cu(OH)₂",
+     "Cu(OH)₂ → CuO"
+    ],
+    "right": [
+     "нагревание (t)",
+     "NaOH",
+     "O₂",
+     "HCl",
+     "H₂O"
+    ]
+   },
+   "correct": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "explanation_tj": "O₂ (3); HCl (4); NaOH (2); t (1). Ҷавоб: A3 B4 C2 D1.",
+   "explanation_ru": "O₂ (3); HCl (4); NaOH (2); t (1). Ответ: A3 B4 C2 D1."
+  },
+  {
+   "kind": "open",
+   "place": "class",
+   "text_tj": "Дар занҷираи Ca → CaO → Ca(OH)₂ → CaCO₃ аз 8 г Ca (баромади 100%) чанд грамм CaCO₃ ҳосил мешавад?",
+   "text_ru": "В цепочке Ca → CaO → Ca(OH)₂ → CaCO₃ сколько граммов CaCO₃ получится из 8 г Ca (выход 100%)?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 20,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n(Ca) = 8 / 40 = 0,2 мол = n(CaCO₃).\nm = 0,2 · 100 = 20 г.",
+   "explanation_ru": "n(Ca) = 8 / 40 = 0,2 моль = n(CaCO₃).\nm = 0,2 · 100 = 20 г."
+  },
+  {
+   "kind": "open",
+   "place": "class",
+   "text_tj": "Дар занҷираи S → SO₂ → SO₃ → H₂SO₄ → BaSO₄ аз 3,2 г S чанд грамм BaSO₄ ҳосил мешавад?",
+   "text_ru": "В цепочке S → SO₂ → SO₃ → H₂SO₄ → BaSO₄ сколько граммов BaSO₄ получится из 3,2 г S?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 23.3,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n(S) = 0,1 мол = n(BaSO₄); m = 0,1 · 233 = 23,3 г.",
+   "explanation_ru": "n(S) = 0,1 моль = n(BaSO₄); m = 0,1 · 233 = 23,3 г."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Дар занҷираи Zn → ZnO → X → Zn(OH)₂ модда X кадом аст?",
+   "text_ru": "В цепочке Zn → ZnO → X → Zn(OH)₂ вещество X — это:",
+   "options_tj": [
+    "ZnS",
+    "ZnCl₂",
+    "Zn",
+    "ZnCO₃"
+   ],
+   "options_ru": [
+    "ZnS",
+    "ZnCl₂",
+    "Zn",
+    "ZnCO₃"
+   ],
+   "correct": 1,
+   "explanation_tj": "ZnO + 2HCl → ZnCl₂; ZnCl₂ + 2NaOH → Zn(OH)₂↓.",
+   "explanation_ru": "ZnO + 2HCl → ZnCl₂; ZnCl₂ + 2NaOH → Zn(OH)₂↓."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Барои табдили CO₂ → CaCO₃ кадом модда лозим аст?",
+   "text_ru": "Какое вещество нужно для превращения CO₂ → CaCO₃?",
+   "options_tj": [
+    "CaCl₂",
+    "Ca(OH)₂",
+    "Ca",
+    "CaSO₄"
+   ],
+   "options_ru": [
+    "CaCl₂",
+    "Ca(OH)₂",
+    "Ca",
+    "CaSO₄"
+   ],
+   "correct": 1,
+   "explanation_tj": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.",
+   "explanation_ru": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O."
+  },
+  {
+   "kind": "single",
+   "place": "home",
+   "text_tj": "Дар занҷираи NH₃ → NO → X → HNO₃ модда X кадом аст?",
+   "text_ru": "В цепочке NH₃ → NO → X → HNO₃ вещество X — это:",
+   "options_tj": [
+    "N₂",
+    "N₂O",
+    "NO₂",
+    "NH₄NO₃"
+   ],
+   "options_ru": [
+    "N₂",
+    "N₂O",
+    "NO₂",
+    "NH₄NO₃"
+   ],
+   "correct": 2,
+   "explanation_tj": "2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃.",
+   "explanation_ru": "2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃."
+  },
+  {
+   "kind": "matching",
+   "place": "home",
+   "text_tj": "Байни табдил ва навъи реаксия мувофиқат муқаррар кунед.",
+   "text_ru": "Установите соответствие между превращением и типом реакции.",
+   "options_tj": {
+    "left": [
+     "CaCO₃ → CaO + CO₂",
+     "SO₃ + H₂O → H₂SO₄",
+     "Fe + CuSO₄ → FeSO₄ + Cu",
+     "CuCl₂ + 2NaOH → Cu(OH)₂ + 2NaCl"
+    ],
+    "right": [
+     "мубодила",
+     "пайвастшавӣ",
+     "таҷзия",
+     "ивазкунӣ",
+     "полимеризатсия"
+    ]
+   },
+   "options_ru": {
+    "left": [
+     "CaCO₃ → CaO + CO₂",
+     "SO₃ + H₂O → H₂SO₄",
+     "Fe + CuSO₄ → FeSO₄ + Cu",
+     "CuCl₂ + 2NaOH → Cu(OH)₂ + 2NaCl"
+    ],
+    "right": [
+     "обмена",
+     "соединения",
+     "разложения",
+     "замещения",
+     "полимеризации"
+    ]
+   },
+   "correct": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "explanation_tj": "таҷзия (3); пайвастшавӣ (2); ивазкунӣ (4); мубодила (1). Ҷавоб: A3 B2 C4 D1.",
+   "explanation_ru": "разложение (3); соединение (2); замещение (4); обмен (1). Ответ: A3 B2 C4 D1."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "Дар занҷираи Al → AlCl₃ → Al(OH)₃ → Al₂O₃ аз 5,4 г Al чанд грамм Al₂O₃ ҳосил мешавад?",
+   "text_ru": "В цепочке Al → AlCl₃ → Al(OH)₃ → Al₂O₃ сколько граммов Al₂O₃ получится из 5,4 г Al?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 10.2,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n(Al) = 0,2 мол; 2Al → Al₂O₃ → n = 0,1 мол; m = 0,1 · 102 = 10,2 г.",
+   "explanation_ru": "n(Al) = 0,2 моль; 2Al → Al₂O₃ → n = 0,1 моль; m = 0,1 · 102 = 10,2 г."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "Дар занҷираи Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ аз 11,2 г Fe чанд грамм Fe(OH)₃ ҳосил мешавад?",
+   "text_ru": "В цепочке Fe → FeCl₂ → Fe(OH)₂ → Fe(OH)₃ сколько граммов Fe(OH)₃ получится из 11,2 г Fe?",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 21.4,
+    "tolerance": 0.05,
+    "unit": "г"
+   },
+   "explanation_tj": "n(Fe) = 0,2 мол = n(Fe(OH)₃); m = 0,2 · 107 = 21,4 г.",
+   "explanation_ru": "n(Fe) = 0,2 моль = n(Fe(OH)₃); m = 0,2 · 107 = 21,4 г."
+  },
+  {
+   "kind": "open",
+   "place": "home",
+   "text_tj": "Шумораи реаксияҳоро дар занҷираи Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂ ёбед.",
+   "text_ru": "Найдите число реакций в цепочке Ca → CaO → Ca(OH)₂ → CaCO₃ → CaCl₂ → Ca(NO₃)₂.",
+   "options_tj": null,
+   "options_ru": null,
+   "correct": {
+    "value": 5,
+    "tolerance": 0,
+    "unit": ""
+   },
+   "explanation_tj": "Ҳар тир — як реаксия: 5 тир.",
+   "explanation_ru": "Каждая стрелка — одна реакция: 5 стрелок."
+  }
+ ]
+}
