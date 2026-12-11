@@ -1,0 +1,13 @@
+# Калидҳо ва маълумоти маҳаллӣ — ба git намераванд
+.env
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Асбобҳои муҳаррир ва скиллҳои Claude (на қисми сайт)
+.agents/
+.claude/
+.vscode/
+skills-lock.json
