@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="{{ asset('css/paper.css') }}">{% endif %}
   {% if page in ['day', 'lecture'] %}<link rel="stylesheet" href="{{ asset('css/lesson.css') }}">{% endif %}
   {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{ asset('css/mobile.css') }}">
 </head>
 <body class="page-{{ page }}"{% if me %} data-user="1"{% endif %}{% if subject %} data-subject="{{ subject }}"{% endif %}>
   <header class="topbar hd2">

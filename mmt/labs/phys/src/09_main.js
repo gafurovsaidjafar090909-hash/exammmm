@@ -127,7 +127,11 @@
     a.textContent = `← Ба қисми ${m + 1}.${day - st[m] + 1}`; }
   if (location.protocol === 'file:') $('#labNav').remove();
   $('#btnFs').addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen && host.requestFullscreen().catch(() => { });
+    if (document.fullscreenElement) { document.exitFullscreen(); try { screen.orientation?.unlock?.(); } catch { /* */ } return; }
+    // Телефон: экрани пурра + ҳолати уфуқӣ (мисли бозӣ), агар браузер иҷозат диҳад (Android)
+    host.requestFullscreen && host.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+      if (matchMedia('(pointer:coarse)').matches && screen.orientation?.lock) screen.orientation.lock('landscape').catch(() => { });
+    }).catch(() => { });
   });
 
   camera.position.set(0, 2.6, 4.1); controls.target.set(0, 1.4, -1.5); controls.update();

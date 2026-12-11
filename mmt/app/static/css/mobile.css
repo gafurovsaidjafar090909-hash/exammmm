@@ -1,0 +1,149 @@
+/* ═════════ Телефон (≤ 600px): ислоҳҳо ва сайқал. Ин файл охирин бор мешавад. ═════════ */
+@media (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; }
+  /* калимаҳои дарози русӣ/тоҷикӣ дар сарлавҳаҳо саҳифаро васеъ намекунанд */
+  :is(h1, h2, h3, h4, .h2-h, .h2-title) { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+  body { overflow-x: hidden; }
+  main#main { padding-left: 16px; padding-right: 16px; }
+
+  /* 1) Менюи поён (tab bar) дар ҳамаи саҳифаҳо поён мемонад.
+        backdrop-filter / transform дар сарлавҳа менюи fixed-ро ба худ «мечаспонд» (саҳифаи қисм ва лексия). */
+  html body header.topbar.hd2,
+  html body:is(.page-day, .page-lecture) header.topbar.hd2 { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; filter: none; }
+  html body:is(.page-day, .page-lecture) header.topbar.hd2 { background: var(--h-card); }
+
+  /* 2) Tab bar: нишона + номи кӯтоҳ, тугмаи фаъол — нарм, на градиенти калон */
+  html body header.topbar.hd2 .hd2-nav, html body header.topbar.hd2.hd2-wrap .hd2-nav {
+    left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); padding: 5px; gap: 2px; border-radius: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)); width: auto; max-width: calc(100vw - 16px); box-sizing: border-box;
+    box-shadow: 0 12px 30px -12px rgba(20, 15, 5, .5), 0 1px 0 rgba(255, 255, 255, .04) inset;
+  }
+  html body header.topbar.hd2 .hd2-nav a {
+    flex-direction: column; gap: 3px; min-height: 54px; padding: 4px 0 3px; border-radius: 15px;
+    font-size: .64rem; font-weight: 600; letter-spacing: .01em; color: var(--h-mute); line-height: 1.1;
+  }
+  html body header.topbar.hd2 .hd2-nav a > span {
+    position: static; width: auto; height: auto; clip: auto; overflow: hidden; max-width: 100%;
+    white-space: nowrap; text-overflow: ellipsis; padding: 0 2px;
+  }
+  html body header.topbar.hd2 .hd2-nav a svg { width: 22px !important; height: 22px !important; }
+  /* номҳои кӯтоҳ дар tab bar (номи пурра дар сарлавҳаи компютер мемонад) */
+  html body header.topbar.hd2 .hd2-nav :is(.hd2-course, .hd2-lab, .hd2-oly) > span { font-size: 0; }
+  html body header.topbar.hd2 .hd2-nav :is(.hd2-course, .hd2-lab, .hd2-oly) > span::after { font-size: .64rem; }
+  html body header.topbar.hd2 .hd2-nav .hd2-course > span::after { content: "Курс"; }
+  html body header.topbar.hd2 .hd2-nav .hd2-lab > span::after { content: "Лаб 3D"; }
+  html body header.topbar.hd2 .hd2-nav .hd2-oly > span::after { content: "Олимп"; }
+  html[lang="ru"] body header.topbar.hd2 .hd2-nav .hd2-lab > span::after { content: "Лаб 3D"; }
+  /* «Асосӣ»: ба ҷои нуқта — нишонаи хона */
+  html body header.topbar.hd2 .hd2-nav a .hd2-dot {
+    display: block !important; width: 22px; height: 22px; border-radius: 0; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+    box-shadow: none; animation: none;
+  }
+  html body header.topbar.hd2 .hd2-nav a.active {
+    background: color-mix(in srgb, var(--h-blue) 16%, transparent) !important; color: var(--h-blue) !important; box-shadow: none !important;
+  }
+  html body header.topbar.hd2 .hd2-nav a.active svg { color: currentColor !important; }
+  html body header.topbar.hd2 .hd2-nav a:hover { transform: none; }
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+  /* 3) Сарлавҳаи боло: як сатри тоза — логотип чап, тугмаҳо рост */
+  html body header.topbar.hd2, html body.scrolled header.topbar.hd2 {
+    width: calc(100% - 16px); margin: 8px auto 0; padding: 6px 6px 6px 8px; border-radius: 20px; gap: .4rem;
+  }
+  html body header.topbar.hd2 .hd2-mark svg { width: 38px; height: 38px; }
+  html body .hd2-tools { gap: .3rem; }
+  html body .hd2-seg { min-height: 42px; }
+  html[data-theme] body .hd2-seg > button, html[data-theme] body .hd2-seg > span { min-width: 36px; min-height: 36px; }
+  html body .hd2-themebtn, html body .hd2-user { width: 42px; height: 42px; min-width: 42px; min-height: 42px; }
+  /* «Ворид шудан» дар сарлавҳа: танҳо нишонаи одамча (матни дароз логотипро мепӯшонд) */
+  html body header.topbar.hd2 .hd2-login, html body header.topbar.hd2.hd2-icons .hd2-login {
+    width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 14px; justify-content: center; font-size: 0; flex: none;
+  }
+  html body header.topbar.hd2 .hd2-login > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  html body header.topbar.hd2 .hd2-login::before {
+    content: ""; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* дар худи саҳифаи воридшавӣ ин тугма лозим нест */
+  html body.page-login header.topbar.hd2 .hd2-login { display: none; }
+  /* логотип ҳеҷ гоҳ зери тугмаҳо намеравад */
+  html body header.topbar.hd2 .hd2-brand { position: relative; z-index: 2; flex: none; }
+  html body header.topbar.hd2 .hd2-tools { min-width: 0; justify-content: flex-end; }
+
+  /* 4) Тугмаи шинокунандаи «AI» — хурдтар, аз tab bar болотар, матнро кам мепӯшонад */
+  html body .aic-fab { width: 52px !important; height: 52px !important; right: 14px !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important; font-size: .95rem !important; }
+  .aic-fab .aic-spark { width: 14px; height: 14px; }
+  /* Ҷадвали Менделеев ва ҳисобкунак: тугмаҳои хурд, нимшаффоф — ҷавобҳоро кам мепӯшонанд */
+  .ot-dock { left: 12px !important; bottom: calc(100px + env(safe-area-inset-bottom)) !important; gap: 8px !important; opacity: .82; }
+  .ot-dock:hover, .ot-dock:focus-within { opacity: 1; }
+  .ot-dock .ot-fab { min-height: 40px !important; height: 40px !important; min-width: 40px !important; padding: 0 10px !important; }
+
+  /* 5) Саҳифаи асосӣ */
+  .page-home .h2-note { flex-wrap: wrap; gap: 8px 12px; padding: 14px 16px; border-radius: 18px; font-size: .9rem; }
+  .page-home .h2-note > span:nth-child(2) { flex: 1 1 calc(100% - 40px); }
+  .page-home .h2-note .h2-wavy { margin-left: 36px; }
+  .page-home .h2-hero { padding: 26px 0 8px; gap: 28px; }
+  .page-home .h2-title { font-size: clamp(2rem, 9.4vw, 2.5rem) !important; line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
+  .page-home .h2-lead { font-size: 1rem; line-height: 1.6; }
+  .page-home .h2-btn.lg { width: 100%; justify-content: center; }
+  .page-home .h2-quick { gap: 8px; }
+
+  /* 6) Саҳифаи қисм: тугмаҳои «қаблӣ / навбатӣ» дар экран ҷой мешаванд */
+  .dp-nav { flex-direction: column-reverse; gap: 10px; }
+  .dp-nav .dp-btn { width: 100%; justify-content: center; min-height: 52px; }
+  html body.page-day .dp-hero { padding: 22px 18px; border-radius: 22px; }
+  html body.page-day .dp-hero h1 { font-size: clamp(1.7rem, 8vw, 2.2rem) !important; line-height: 1.12; text-wrap: balance; }
+  html body.page-day .dp-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  html body.page-day .dp-actions .dp-btn { width: 100%; justify-content: center; }
+  .page-day .dp-crumbs { font-size: .8rem; }
+
+  /* 7) Муаллими AI: фосилаи холӣ кам, чат баландтар */
+  .aip-side { gap: .7rem; padding: 1rem; }
+  .aip-side > :empty { display: none; }
+
+  /* 8) Тест: корти савол бо паҳнои пурра, нишонаи «?» дар дохили кунҷ */
+  .page-quiz .qcard { margin-left: 0 !important; padding: 26px 18px 20px !important; border-radius: 22px !important; }
+  .page-quiz .qcard::before { left: 14px !important; top: -18px !important; width: 38px !important; height: 38px !important; font-size: 1.1rem !important; }
+  .page-quiz .quiz-title { font-size: clamp(1.6rem, 7.5vw, 2rem) !important; }
+  .page-quiz .qdots { gap: 8px; }
+
+  /* Меню: тугмаи «Курс» танҳо ҳангоми фаъол будан ранга аст */
+  html body header.topbar.hd2 .hd2-nav a:not(.active) { background: transparent !important; border-color: transparent !important; color: var(--h-mute) !important; }
+  html body header.topbar.hd2 .hd2-nav a:not(.active) svg { color: currentColor !important; }
+
+  /* Воридшавӣ / бақайдгирӣ */
+  .au { padding: 18px 0 24px !important; }
+  .au-card { padding: 24px 18px 20px !important; border-radius: 22px !important; }
+  .au-card h1 { font-size: clamp(1.9rem, 9vw, 2.3rem) !important; }
+  .au-tabs a { padding: 11px 6px !important; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .au-card :is(input, button[type="submit"]) { min-height: 48px; font-size: 16px; } /* 16px — iPhone ҳангоми навиштан калон намекунад */
+
+  /* 9) Курс: корти пешрафт ва тугмаҳои модул */
+  .page-course :is(h1, .c-title) { text-wrap: balance; }
+
+  /* Олимпиада: формаи сохтан дар экран ҷой мешавад */
+  .oly-form, .oly-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .oly-form > *, .oly-f, .oly-new, .oly-row > * { min-width: 0; }
+  .oly-f :is(input, select, textarea) { width: 100%; min-width: 0; box-sizing: border-box; font-size: 16px; }
+
+  /* Рейтинг: тугмаҳои «Ҳарду фан / Физика / Химия» баробар, дар як сатр */
+  .rt-seg { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .rt-seg button { padding: 10px 6px !important; font-size: .86rem !important; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Саҳифаи асосӣ: нишонҳо мешикананд, пайвандҳо барои ангушт калонтар */
+  *:has(> .h2-tag) { flex-wrap: wrap; }
+  .h2-tag { max-width: 100%; white-space: normal; }
+  .page-home .h2-wavy, .page-home #h2Course { display: inline-block; padding: 9px 0; }
+
+  /* Ламс: ҳамаи тугмаҳо на камтар аз 44px */
+  :is(button, .btn, .dp-btn, .h2-btn) { min-height: 44px; }
+}
+
+/* Телефонҳои хеле танг (≤ 360px) */
+@media (max-width: 360px) {
+  html body header.topbar.hd2 .hd2-nav a { font-size: .58rem; }
+  main#main { padding-left: 12px; padding-right: 12px; }
+}

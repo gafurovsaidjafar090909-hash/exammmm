@@ -233,6 +233,41 @@ html[data-theme="dark"], html[data-theme="dark"] body{ background-color:#15140f 
 [data-theme="dark"] #labNav .lmenu a.main{ background:#2a261d !important; color:#efe9dc !important; }
 [data-theme="dark"] .btn[aria-pressed="true"],[data-theme="dark"] .btn.on,[data-theme="dark"] .btn.primary,[data-theme="dark"] .btn.pri,[data-theme="dark"] .tbtn.on,[data-theme="dark"] .tab[aria-selected="true"]{ background:#5b5fe0 !important; border-color:#5b5fe0 !important; color:#fff !important; }
 [data-theme="dark"] #stage,[data-theme="dark"] #scene{ border-color:#302b22 !important; box-shadow:0 26px 50px -30px rgba(0,0,0,.8) !important; }
+/* ═════ Телефон (≤ 600px): ҳеҷ чиз аз экран берун намебарояд ═════ */
+@media (max-width:900px){ #wrap{grid-template-columns:minmax(0,1fr)} #wrap > *{min-width:0} }
+@media (max-width:600px){
+  #wrap{padding:8px;gap:10px}
+  #scene{height:62vh;min-height:340px}
+  #toolbar{gap:6px;padding:8px}
+  #toolbar > *{flex:1 1 auto;min-width:0}
+  #toolbar button,#toolbar .tbtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;padding:8px 8px;justify-content:center}
+  #tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tabs > *{min-width:0}
+  #tabsCard h3{font-size:1rem;overflow-wrap:anywhere}
+  #labNav{display:grid!important;grid-template-columns:auto 1fr;gap:8px;padding:8px 8px 0}
+  #labNav .lmenu{grid-column:1/-1;order:3;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+  #labNav .lmenu a{min-height:42px!important;padding:0 6px!important;justify-content:center;font-size:.8rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #labNav .lmenu a svg,#labNav .lmenu a .ldot{display:none!important}
+  #labNav .ltools{justify-self:end}
+}
+#scene:fullscreen{width:100vw;height:100vh;height:100dvh}
+/* ═════ Менюи лаборатория дар телефон — ЯК САТР: логотип · Курс · Лаб 3D · химия/физика · AI ═════ */
+@media (max-width:600px){
+  #labNav{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px;padding:8px 8px 0;grid-template-columns:none!important}
+  #labNav .lbrand{flex:none;order:0;display:inline-flex!important;padding:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important}
+  #labNav .lbrand > *{display:none!important}
+  #labNav .lbrand .lmark{display:inline-flex!important}
+  #labNav .lbrand .lmark svg{width:40px;height:40px;display:block}
+  #labNav .lmenu{order:1;flex:1 1 auto;min-width:0;display:flex!important;gap:4px;grid-column:auto!important;overflow:hidden}
+  #labNav .lmenu a.lhome{display:none!important} /* логотип худаш ба саҳифаи асосӣ мебарад */
+  #labNav .lmenu a{flex:1 1 0;min-width:0;min-height:42px!important;padding:0 4px!important;font-size:0!important;justify-content:center}
+  #labNav .lmenu a::after{font-size:.8rem;font-weight:700;white-space:nowrap}
+  #labNav .lmenu a.lcourse::after{content:"Курс"}
+  #labNav .lmenu a.main::after{content:"Лаб 3D"}
+  #labNav .ltools{order:2;flex:none;justify-self:auto;gap:5px}
+  #labNav .ltools .lsubj a{min-width:36px;min-height:36px}
+  #labNav .ltools .lai{width:42px;height:42px;min-height:42px;padding:0!important;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -2749,7 +2784,11 @@ SECTIONS.push((() => {
     a.textContent = `← Ба қисми ${m + 1}.${day - st[m] + 1}`; }
   if (location.protocol === 'file:') $('#labNav').remove();
   $('#btnFs').addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen && host.requestFullscreen().catch(() => { });
+    if (document.fullscreenElement) { document.exitFullscreen(); try { screen.orientation?.unlock?.(); } catch { /* */ } return; }
+    // Телефон: экрани пурра + ҳолати уфуқӣ (мисли бозӣ), агар браузер иҷозат диҳад (Android)
+    host.requestFullscreen && host.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+      if (matchMedia('(pointer:coarse)').matches && screen.orientation?.lock) screen.orientation.lock('landscape').catch(() => { });
+    }).catch(() => { });
   });
 
   camera.position.set(0, 2.6, 4.1); controls.target.set(0, 1.4, -1.5); controls.update();

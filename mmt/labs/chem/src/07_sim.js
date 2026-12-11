@@ -508,12 +508,106 @@ const btnReal = el('button', { class:'btn', type:'button', on:{ click:()=> PT.ac
 const btnDark = el('button', { class:'ico sep', type:'button', on:{ click:()=>setDark(!isDark) } }); $('#stepBtns').appendChild(btnDark); // равшан/торик — дар сутуни нишонаҳои 3D
 viewBar.appendChild(el('span', { class:'spacer' }));
 const btnFull = el('button', { class:'btn', type:'button', on:{ click:toggleFull } }, `⛶ ${L.vFull}`); viewBar.appendChild(btnFull);
-function toggleFull() {
-  const d = document;
-  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen||d.webkitExitFullscreen).call(d);
-  else { const t = stageEl; (t.requestFullscreen||t.webkitRequestFullscreen)?.call(t); }
+/* Экрани пурра — дар телефон мисли бозӣ: тамоми экран + ҳолати уфуқӣ.
+   Android: Fullscreen API + screen.orientation.lock('landscape').
+   iPhone (Fullscreen API барои элементҳо нест): «экрани пурраи CSS» + ишора барои гардондани телефон. */
+const isTouch = matchMedia('(pointer:coarse)').matches;
+let pseudoFull = false;
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const inFull = () => !!fsEl() || pseudoFull;
+const fsIn = el('button', { class:'fs-in', type:'button', title:L.vFull, 'aria-label':L.vFull, on:{ click:()=>toggleFull() } });
+stageEl.appendChild(fsIn);
+const rotHint = el('div', { class:'rot-hint', role:'status' });
+rotHint.innerHTML = `<div class="rh-box"><div class="rh-phone" aria-hidden="true"></div><b>Телефонро уфуқӣ гардонед</b><span>ё тугмаи «↻ Гардондан»-ро пахш кунед — лаборатория худаш мегардад</span><div class="rh-btns"><button type="button" class="rh-rot">↻ Гардондан</button><button type="button" class="rh-ok">Ҳамин тавр</button></div></div>`;
+rotHint.querySelector('.rh-ok').addEventListener('click', ()=>stageEl.classList.add('rh-off'));
+rotHint.querySelector('.rh-rot').addEventListener('click', ()=>{ stageEl.classList.add('rh-off'); toggleRotate(); });
+stageEl.appendChild(rotHint);
+const fsRot = el('button', { class:'fs-rot', type:'button', title:'Гардондан', 'aria-label':'Гардондани экран (уфуқӣ / амудӣ)', on:{ click:()=>toggleRotate() } });
+stageEl.appendChild(fsRot);
+
+/* ── Гардондан (↻): Android — screen.orientation.lock; iPhone — саҳна бо CSS 90° гардонда мешавад ──
+   Ҳангоми гардиши CSS мавқеи ламс (clientX/Y) ва getBoundingClientRect ба координатаҳои дохилии саҳна
+   табдил дода мешаванд — OrbitControls, кашидани зарфҳо ва тугмаҳо дуруст кор мекунанд. */
+let cssRot = false;
+const isPortrait = () => innerHeight > innerWidth;
+async function toggleRotate() {
+  if (!inFull()) await enterFull();
+  if (cssRot) { setCssRot(false); return; }
+  const want = isPortrait() ? 'landscape' : 'portrait';
+  if (fsEl() && screen.orientation?.lock) {
+    try { await screen.orientation.lock(want); stageEl.classList.add('rh-off'); return; } catch (e) { /* дастгоҳ иҷозат намедиҳад — CSS */ }
+  }
+  if (isPortrait()) setCssRot(true);
 }
-document.addEventListener('fullscreenchange', ()=>{ btnFull.innerHTML = `⛶ ${document.fullscreenElement ? L.vFullExit : L.vFull}`; });
+function placeRot() {
+  if (!cssRot) { stageEl.style.removeProperty('width'); stageEl.style.removeProperty('height'); stageEl.style.removeProperty('left'); return; }
+  const W = document.documentElement.clientWidth, H = innerHeight;
+  stageEl.style.setProperty('width', H + 'px', 'important'); stageEl.style.setProperty('height', W + 'px', 'important');
+  stageEl.style.setProperty('left', W + 'px', 'important');
+}
+function setCssRot(on) {
+  cssRot = on; document.body.classList.toggle('lab-rot', on); fsRot.classList.toggle('on', on);
+  placeRot(); requestAnimationFrame(resize);
+}
+addEventListener('resize', () => {
+  if (cssRot && !isPortrait()) setCssRot(false); // телефонро худаш гардонд — гардиши CSS лозим нест
+  else if (cssRot) placeRot();
+});
+(function patchRotatedCoords() {
+  const inStage = (n) => n && n.nodeType === 1 && (n === stageEl || stageEl.contains(n));
+  const W = () => document.documentElement.clientWidth;
+  const proto = MouseEvent.prototype;
+  // getter-ҳои аслиро пеш аз иваз нигоҳ медорем (вагарна clientY getter-и аллакай ивазшудаи clientX-ро мегирад)
+  const orig = {};
+  for (const k of ['clientX', 'clientY', 'pageX', 'pageY']) orig[k] = Object.getOwnPropertyDescriptor(proto, k);
+  for (const [k, isX] of [['clientX', true], ['clientY', false], ['pageX', true], ['pageY', false]]) {
+    const d = orig[k]; if (!d || !d.get) continue;
+    const dy = orig[k.replace('X', 'Y')], dx = orig[k.replace('Y', 'X')];
+    Object.defineProperty(proto, k, { configurable: true, get() {
+      if (!cssRot || !inStage(this.target)) return d.get.call(this);
+      // экран → дохили саҳна: x = sy, y = W − sx
+      return isX ? dy.get.call(this) : W() - dx.get.call(this);
+    } });
+  }
+  const gbr = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function () {
+    const r = gbr.call(this);
+    if (!cssRot || !inStage(this)) return r;
+    const w = W(), xs = [r.top, r.bottom], ys = [w - r.left, w - r.right];
+    const left = Math.min(...xs), top = Math.min(...ys), width = Math.abs(xs[1] - xs[0]), height = Math.abs(ys[1] - ys[0]);
+    return { x: left, y: top, left, top, width, height, right: left + width, bottom: top + height, toJSON() { return this; } };
+  };
+})();
+async function enterFull() {
+  // Тамоми саҳифа ба экрани пурра мегузарад (на худи саҳна): Chrome ба элементи :fullscreen transform-ро манъ мекунад,
+  // ва гардиши CSS (↻) кор намекард. Саҳна бо синфи .is-full тамоми экранро мегирад.
+  const t = document.documentElement, req = t.requestFullscreen || t.webkitRequestFullscreen;
+  let ok = false;
+  if (req) { try { await req.call(t, { navigationUI:'hide' }); ok = !!fsEl(); } catch (e) { ok = false; } }
+  if (!ok) { pseudoFull = true; document.body.classList.add('lab-pf'); }
+  stageEl.classList.add('is-full'); stageEl.classList.remove('rh-off');
+  if (isTouch && screen.orientation?.lock) { try { await screen.orientation.lock('landscape'); } catch (e) { /* iPhone ё браузер иҷозат намедиҳад */ } }
+  updFull();
+}
+function exitFull() {
+  if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  pseudoFull = false; document.body.classList.remove('lab-pf');
+  if (cssRot) setCssRot(false);
+  try { screen.orientation?.unlock?.(); } catch (e) { /* */ }
+  stageEl.classList.remove('is-full'); updFull();
+}
+function toggleFull() { inFull() ? exitFull() : enterFull(); }
+function updFull() {
+  const on = inFull();
+  btnFull.innerHTML = `⛶ ${on ? L.vFullExit : L.vFull}`;
+  fsIn.classList.toggle('on', on); fsIn.title = on ? L.vFullExit : L.vFull; fsIn.setAttribute('aria-label', fsIn.title);
+  requestAnimationFrame(resize);
+}
+const onFsChange = () => { if (!fsEl() && !pseudoFull) { stageEl.classList.remove('is-full'); if (cssRot) setCssRot(false); try { screen.orientation?.unlock?.(); } catch (e) { /* */ } } updFull(); };
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+addEventListener('keydown', (e)=>{ if (e.key === 'Escape' && pseudoFull) exitFull(); });
+addEventListener('orientationchange', ()=>setTimeout(resize, 250));
 
 // Тугмаҳои қадамҳо
 const stepBtns = $('#stepBtns');
