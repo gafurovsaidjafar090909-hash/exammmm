@@ -1,0 +1,6 @@
+# Омори забонҳо дар GitHub: китобхонаҳои бегона ва файлҳои сохташуда ҳисоб намешаванд
+app/static/vendor/** linguist-vendored
+app/static/lab/index.html linguist-generated
+app/static/physlab/index.html linguist-generated
+app/static/flamelab/index.html linguist-generated
+content/** linguist-generated
