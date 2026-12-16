@@ -93,6 +93,28 @@
     <a class="h2-wavy" id="h2Cta2" href="/lab" data-i18n="ctaLab"></a>
   </div>
 </section>
+
+{% if (apk_mb or dmg) and not in_app %}
+<!-- ═════ Барнома барои телефон ═════ -->
+<section class="h2-app" id="app" aria-labelledby="appTitle">
+  <img src="{{ asset('img/logo.svg') }}" alt="" width="72" height="72">
+  <div class="h2-app-copy">
+    <span class="h2-script" data-i18n="appK"></span>
+    <h2 class="h2-h" id="appTitle" data-i18n="appH"></h2>
+    <p data-i18n="appP"></p>
+    <div class="h2-app-row">
+      {% if apk_mb %}<a class="h2-btn green lg" href="{{ asset('download/IlmuAmal.apk') }}" download="IlmuAmal.apk"><span data-i18n="appAndroid"></span>&nbsp;· {{ apk_mb }} МБ</a>{% endif %}
+      {% if dmg %}<a class="h2-btn outline lg" href="{{ asset('download/IlmuAmal.dmg') }}" download="IlmuAmal.dmg"><span data-i18n="appMac"></span></a>{% endif %}
+      <button type="button" class="h2-btn outline lg" aria-expanded="false" aria-controls="appIos"
+        onclick="const b=document.getElementById('appIos');b.hidden=!b.hidden;this.setAttribute('aria-expanded',String(!b.hidden))"><span data-i18n="appIphone"></span></button>
+    </div>
+    <ol class="h2-app-ios" id="appIos" hidden><li data-i18n="appI1"></li><li data-i18n="appI2"></li><li data-i18n="appI3"></li></ol>
+    {% if apk_mb %}<p class="h2-small" data-i18n="appHintA"></p>{% endif %}
+    {% if dmg %}<p class="h2-small" data-i18n="appHintM"></p>{% endif %}
+    
+  </div>
+</section>
+{% endif %}
 </div>
 {% endblock %}
 {% block scripts %}

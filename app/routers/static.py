@@ -22,6 +22,8 @@ _lock = threading.Lock()
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("text/javascript", ".mjs")
 mimetypes.add_type("application/wasm", ".wasm")
+mimetypes.add_type("application/vnd.android.package-archive", ".apk")
+mimetypes.add_type("application/x-apple-diskimage", ".dmg")
 
 
 def _packed(file: Path, mtime: float, size: int) -> bytes:

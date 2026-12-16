@@ -282,7 +282,7 @@
     const vs = synth.getVoices();
     const ru = vs.filter((v) => /^ru/i.test(v.lang));
     // Муаллим мард аст: аввал овозҳои мардона (Yuri, Dmitry, Pavel …), баъд овозҳои баландсифат
-    const male = /yuri|dmitr|pavel|maxim|ivan|artem|aleksandr|alexander|sergei|male|мужск/i;
+    const male = /yuri|dmitr|pavel|maxim|ivan|artem|aleksandr|alexander|sergei|\bmale\b|мужск/i;
     const best = (list) => list.find((v) => male.test(v.name) && /premium|enhanced|natural|neural/i.test(v.name))
       || list.find((v) => male.test(v.name))
       || list.find((v) => /google|natural|premium|enhanced/i.test(v.name)) || list[0];
@@ -327,7 +327,7 @@
       const u = new SpeechSynthesisUtterance(p);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = l === "ru" ? "ru-RU" : "tg-TJ";
       u.rate = 0.98;
-      if (!(v && /yuri|dmitr|pavel|maxim|ivan|artem|aleks|alexander|sergei|male|мужск/i.test(v.name))) u.pitch = 0.55; // овози занона → пасттар, мардонатар
+      if (!(v && /yuri|dmitr|pavel|maxim|ivan|artem|aleks|alexander|sergei|\bmale\b|мужск/i.test(v.name))) u.pitch = 0.55; // овози занона → пасттар, мардонатар
       u.onstart = () => { setTalking(true); if (el && speakingEl !== el) { speakingEl?.classList.remove("speaking"); speakingEl = el; el.classList.add("speaking"); } };
       u.onend = u.onerror = () => { if (!talking()) { setTalking(false); speakingEl?.classList.remove("speaking"); speakingEl = null; } };
       synth.speak(u);

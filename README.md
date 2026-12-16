@@ -36,6 +36,20 @@ curl -L -o data/tts/vocab.json https://huggingface.co/facebook/mms-tts-tgk/resol
 ```
 Иҷозатномаи модел: CC-BY-NC 4.0 (истифодаи ғайритиҷоратӣ).
 
+Овози муаллим мардона аст. Ғафсиаш: `TTS_PITCH` (пешфарз 0.86, 1.0 — овози аслии модел, камтар — ғафстар).
+Дар хостинг `main.py` моделро ҳангоми оғоз худаш боргирӣ мекунад (хомӯш: `TTS_DOWNLOAD=0`).
+
+### Барномаи мобилӣ
+
+Коди Flutter дар `mobile/`. Барномаҳо (Android, macOS) худи сайтро мекушоянд; дар охири саҳифаи асосӣ скачат мешаванд.
+
+```bash
+tools/build_mobile.sh https://суроғаи-сайт   # → app/static/download/IlmuAmal.apk
+tools/build_macos.sh https://суроғаи-сайт    # → app/static/download/IlmuAmal.dmg
+```
+
+Суроға ба дохили APK навишта мешавад: ҳангоми иваз шудани домен аз нав созед. Калиди имзоро (`mobile/android/key.properties`) гум накунед.
+
 ## Фармонҳо
 
 | Кор | Фармон |

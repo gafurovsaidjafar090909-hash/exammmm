@@ -14,6 +14,8 @@ from ..util import js_int
 
 LAB_HTML = STATIC_DIR / "lab" / "index.html"          # npm run build:labs
 PHYSLAB_HTML = STATIC_DIR / "physlab" / "index.html"  # npm run build:labs
+APK = STATIC_DIR / "download" / "IlmuAmal.apk"          # tools/build_mobile.sh
+DMG = STATIC_DIR / "download" / "IlmuAmal.dmg"          # tools/build_macos.sh
 FLAMELAB_HTML = STATIC_DIR / "flamelab" / "index.html"  # npm run build:flame
 
 
@@ -60,7 +62,9 @@ router = APIRouter()
 
 @router.get("/")
 def home(request: Request):
-    return render(request, "home.html", page="home", subject=None)
+    apk_mb = round(APK.stat().st_size / 1e6) if APK.exists() else None
+    return render(request, "home.html", page="home", subject=None, apk_mb=apk_mb, dmg=DMG.exists(),
+                  in_app="IlmuAmalApp" in request.headers.get("user-agent", ""))
 
 
 @router.get("/ai")

@@ -312,3 +312,17 @@ html[data-theme] body.page-home .hd2-seg.hd2-subj button.on { background: #4338c
 /* тобиши рангаи умумии сайт дар саҳифаи асосӣ лозим нест — коғази тоза */
 html body.page-home::before, html body.page-home::after { content: none !important; display: none !important; }
 html body.page-home { background-color: var(--h2-bg) !important; }
+
+/* барнома барои телефон */
+.h2-app-ios { margin: 14px 0 4px; padding: 16px 18px 16px 38px; max-width: 640px; border-radius: 16px; background: var(--h2-soft); line-height: 1.6; }
+.h2-app-ios li + li { margin-top: 6px; }
+.h2-app { display: flex; gap: 28px; align-items: flex-start; margin-top: 70px; padding: 34px; border-radius: 26px; background: var(--h2-card); border: 1px solid var(--h2-line); box-shadow: var(--h2-sh); scroll-margin-top: 90px; }
+.h2-app > img { flex: none; border-radius: 18px; }
+.h2-app-copy > p { color: var(--h2-mut); max-width: 640px; margin: 10px 0 0; }
+.h2-app-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 8px; }
+@media (max-width: 620px) {
+  .h2-app { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px; }
+  .h2-app > img { align-self: flex-start; width: 60px; height: 60px; }
+  .h2-app-copy { min-width: 0; }
+  .h2-app-row .h2-btn { width: 100%; padding-inline: 8px; font-size: .86rem; gap: 2px; }
+}

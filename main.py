@@ -13,4 +13,8 @@ os.environ.setdefault("NODE_ENV", "production")
 
 if __name__ == "__main__":
     import runpy
+
+    from app.services.tts import ensure_model
+
+    ensure_model()  # овози муаллим: модел дар git нест
     runpy.run_module("app", run_name="__main__")

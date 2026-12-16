@@ -21,6 +21,9 @@ VOCAB = DIR / "vocab.json"
 RATE = 16000
 SPEED = float(os.environ.get("TTS_SPEED") or 1.0)  # >1 — тезтар (агар модел length_scale-ро қабул кунад)
 
+# Ғафсии овози муаллим: 1.0 — овози аслии модел (~119 Гс), камтар — пасттар ва мардонатар
+PITCH = min(1.2, max(0.7, float(os.environ.get("TTS_PITCH") or 0.86)))
+
 _session = None
 _vocab: dict[str, int] | None = None
 _load_lock = threading.Lock()
@@ -35,6 +38,36 @@ def tts_available() -> bool:
         return importlib.util.find_spec("onnxruntime") is not None
     except OSError:
         return False
+
+
+SOURCES = (
+    (VOCAB, "https://huggingface.co/facebook/mms-tts-tgk/resolve/main/vocab.json"),
+    (MODEL, "https://huggingface.co/Safar-2009-tj/mms-tts-tgk-onnx/resolve/main/model.onnx"),
+)
+
+
+def ensure_model() -> None:
+    """Дар хостинг: агар модел набошад, дар пасзамина боргирӣ мекунад (~114 МБ). Хомӯш: TTS_DOWNLOAD=0."""
+    if tts_available() or os.environ.get("TTS_DOWNLOAD") == "0":
+        return
+
+    def job():
+        import shutil
+        import urllib.request
+        try:
+            DIR.mkdir(parents=True, exist_ok=True)
+            for file, url in SOURCES:
+                if file.exists() and file.stat().st_size > (100e6 if file is MODEL else 10):
+                    continue
+                tmp = file.with_suffix(".part")
+                with urllib.request.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
+                    shutil.copyfileobj(r, f)
+                tmp.replace(file)
+            print("✔ Овози тоҷикӣ: модел боргирӣ шуд")
+        except Exception as e:  # noqa: BLE001 — сайт бе модел ҳам кор мекунад
+            print("TTS: модел боргирӣ нашуд:", e)
+
+    threading.Thread(target=job, daemon=True).start()
 
 
 def _load():
@@ -232,6 +265,45 @@ def _synth_one(text: str):
     return np.asarray(out, dtype=np.float32).reshape(-1)
 
 
+def _stretch(x, rate: float):
+    """WSOLA: суръатро rate баробар тез мекунад, баландии овоз тағйир намеёбад."""
+    import numpy as np
+    n, hop, seek = 640, 320, 160  # 40 мс, 20 мс, ±10 мс
+    if x.size < n * 3:
+        return x
+    win = np.hanning(n + 1)[:n].astype(np.float32)
+    frames = int((x.size - n - seek) / (hop * rate))
+    out = np.zeros(frames * hop + n, dtype=np.float32)
+    norm = np.zeros_like(out)
+    pos = 0
+    for k in range(frames):
+        if k:
+            # қисмеро меёбем, ки идомаи табиии қисми пешина аст — бе «тарқиш»
+            target = x[pos + hop:pos + hop + hop]
+            lo = max(0, int(k * hop * rate) - seek)
+            area = x[lo:lo + 2 * seek + hop]
+            if target.size < hop or area.size <= hop:
+                break
+            c = np.correlate(area, target, "valid")
+            e = np.cumsum(np.concatenate(([0.0], area.astype(np.float64) ** 2)))
+            pos = lo + int(np.argmax(c / np.sqrt(e[hop:] - e[:-hop] + 1e-6)))
+        fr = x[pos:pos + n]
+        if fr.size < n:
+            break
+        out[k * hop:k * hop + n] += fr * win
+        norm[k * hop:k * hop + n] += win
+    return out / np.maximum(norm, 0.1)
+
+
+def _deepen(x, ratio: float):
+    """Овозро ғафстар мекунад (баландӣ ва тембр × ratio), дарозии нутқ ҳамон мемонад."""
+    import numpy as np
+    if x.size == 0 or abs(ratio - 1) < 0.01:
+        return x
+    slow = np.interp(np.arange(0, x.size - 1, ratio), np.arange(x.size), x).astype(np.float32)
+    return _stretch(slow, 1 / ratio)
+
+
 def _wav(samples) -> bytes:
     import numpy as np
     pcm = np.floor(np.clip(samples, -1, 1) * 32767 + 0.5).astype("<i2").tobytes()
@@ -261,7 +333,7 @@ def speak_tj(text: str) -> bytes | None:
     gap = np.zeros(round(RATE * 0.22), dtype=np.float32)
     chunks = []
     for sn in _sentences(norm):
-        a = _synth_one(sn)
+        a = _deepen(_synth_one(sn), PITCH)
         if a.size:
             chunks += [a, gap]
     if not chunks:
