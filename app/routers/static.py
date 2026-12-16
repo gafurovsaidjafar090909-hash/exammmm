@@ -24,6 +24,7 @@ mimetypes.add_type("text/javascript", ".mjs")
 mimetypes.add_type("application/wasm", ".wasm")
 mimetypes.add_type("application/vnd.android.package-archive", ".apk")
 mimetypes.add_type("application/x-apple-diskimage", ".dmg")
+mimetypes.add_type("application/x-apple-aspen-config", ".mobileconfig")  # Safari танҳо бо ҳамин навъ профилро насб мекунад
 
 
 def _packed(file: Path, mtime: float, size: int) -> bytes:

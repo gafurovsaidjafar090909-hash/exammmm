@@ -105,8 +105,7 @@
     <div class="h2-app-row">
       {% if apk_mb %}<a class="h2-btn green lg" href="{{ asset('download/IlmuAmal.apk') }}" download="IlmuAmal.apk"><span data-i18n="appAndroid"></span>&nbsp;· {{ apk_mb }} МБ</a>{% endif %}
       {% if dmg %}<a class="h2-btn outline lg" href="{{ asset('download/IlmuAmal.dmg') }}" download="IlmuAmal.dmg"><span data-i18n="appMac"></span></a>{% endif %}
-      <button type="button" class="h2-btn outline lg" aria-expanded="false" aria-controls="appIos"
-        onclick="const b=document.getElementById('appIos');b.hidden=!b.hidden;this.setAttribute('aria-expanded',String(!b.hidden))"><span data-i18n="appIphone"></span></button>
+      {% if ios %}<a class="h2-btn outline lg" id="appIosBtn" href="{{ asset('download/IlmuAmal.mobileconfig') }}"><span data-i18n="appIphone"></span></a>{% endif %}
     </div>
     <ol class="h2-app-ios" id="appIos" hidden><li data-i18n="appI1"></li><li data-i18n="appI2"></li><li data-i18n="appI3"></li></ol>
     {% if apk_mb %}<p class="h2-small" data-i18n="appHintA"></p>{% endif %}

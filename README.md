@@ -46,6 +46,7 @@ curl -L -o data/tts/vocab.json https://huggingface.co/facebook/mms-tts-tgk/resol
 ```bash
 tools/build_mobile.sh https://суроғаи-сайт   # → app/static/download/IlmuAmal.apk
 tools/build_macos.sh https://суроғаи-сайт    # → app/static/download/IlmuAmal.dmg
+python3 tools/build_ios.py https://суроғаи-сайт   # iPhone → IlmuAmal.mobileconfig
 ```
 
 Суроға ба дохили APK навишта мешавад: ҳангоми иваз шудани домен аз нав созед. Калиди имзоро (`mobile/android/key.properties`) гум накунед.
