@@ -5,13 +5,11 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
-import 'screens/login.dart' show ServerTile;
-import 'shell.dart';
 import 'state.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Худи сайт дар дохили барнома. Агар сервер дастрас набошад — курс бе интернет (Shell).
+/// Худи сайт дар дохили барнома — ва танҳо сайт. Бе пайваст: «Аз нав».
 class SiteScreen extends StatefulWidget {
   const SiteScreen({super.key});
   @override
@@ -84,7 +82,7 @@ class _SiteScreenState extends State<SiteScreen> {
   Future<void> _open(String b) async {
     base = b;
     final ua = await web.getUserAgent() ?? '';
-    if (!ua.contains('IlmuAmalApp')) await web.setUserAgent('$ua IlmuAmalApp/1.2');
+    if (!ua.contains('IlmuAmalApp')) await web.setUserAgent('$ua IlmuAmalApp/1.4');
     await web.loadRequest(Uri.parse('$b/'));
   }
 
@@ -133,7 +131,7 @@ class _SiteScreenState extends State<SiteScreen> {
                   const SizedBox(height: 14),
                   Text(context.tr('Сайт дастрас нест', 'Сайт недоступен'), textAlign: TextAlign.center, style: serif(29, p.ink)),
                   const SizedBox(height: 8),
-                  Text(context.tr('Интернетро санҷед. Курс ва тестҳоро бе интернет ҳам хондан мумкин аст.', 'Проверьте интернет. Курс и тесты можно открыть и без него.'),
+                  Text(context.tr('Интернетро санҷед ва «Аз нав»-ро пахш кунед.', 'Проверьте интернет и нажмите «Повторить».'),
                       textAlign: TextAlign.center, style: sans(16.5, p.mut)),
                   const SizedBox(height: 22),
                   Btn(context.tr('Аз нав', 'Повторить'), onTap: () {
@@ -143,9 +141,6 @@ class _SiteScreenState extends State<SiteScreen> {
                     });
                     _open(base!);
                   }),
-                  const SizedBox(height: 10),
-                  Btn(context.tr('Бе интернет хондан', 'Открыть без интернета'), outline: true, onTap: () => open(context, const Shell())),
-                  const ServerTile(),
                 ]),
               ),
             ),

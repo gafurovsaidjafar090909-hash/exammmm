@@ -17,7 +17,7 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         buildMenu()
         let conf = WKWebViewConfiguration()
         conf.mediaTypesRequiringUserActionForPlayback = []  // овози муаллим
-        conf.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15 IlmuAmalApp/1.2"
+        conf.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15 IlmuAmalApp/1.4"
         conf.preferences.isElementFullscreenEnabled = true  // лаборатория, олимпиада
         web = WKWebView(frame: .zero, configuration: conf)
         web.navigationDelegate = self

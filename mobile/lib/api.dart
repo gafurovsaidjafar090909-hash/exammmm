@@ -22,7 +22,7 @@ class Api {
   Api(this.base, {this.cookie, http.Client? client, this.onCookie}) : client = client ?? http.Client();
 
   /// Суроғаи сервер ҳангоми сохтан: --dart-define=API_URL=https://…
-  static const builtIn = String.fromEnvironment('API_URL', defaultValue: 'http://127.0.0.1:8011');
+  static const builtIn = String.fromEnvironment('API_URL', defaultValue: 'https://ilmuamal.unity.tj');
 
   String base;
   String? cookie;

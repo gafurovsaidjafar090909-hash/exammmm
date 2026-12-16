@@ -5,10 +5,9 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
-    <!-- usesCleartextTraffic: то гирифтани домен сервер дар шабакаи маҳаллӣ бо http кор мекунад.
-         Пас аз https онро хомӯш кунед. allowBackup: токени воридшавӣ ба нусхаи захиравӣ намеравад. -->
+    <!-- Танҳо https. Барои санҷиш бо сервери маҳаллӣ (http) usesCleartextTraffic-ро true кунед. -->
     <application
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:label="IlmuAmal"
         android:name="${applicationName}"
