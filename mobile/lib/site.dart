@@ -5,28 +5,27 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
-import 'state.dart';
-import 'theme.dart';
-import 'widgets.dart';
-
-/// Худи сайт дар дохили барнома — ва танҳо сайт. Бе пайваст: «Аз нав».
+/// Барнома — худи сайт дар WebView. Пайвандҳо ба сайтҳои дигар дар браузер кушода мешаванд.
 class SiteScreen extends StatefulWidget {
-  const SiteScreen({super.key});
+  const SiteScreen({super.key, required this.url});
+  final String url;
   @override
   State<SiteScreen> createState() => _SiteScreenState();
 }
 
 class _SiteScreenState extends State<SiteScreen> {
   late final WebViewController web;
-  String? base;
   bool failed = false, loading = true, dark = false;
   OverlayEntry? full;
+  String get host => Uri.parse(widget.url).authority;
+  bool get ru => Localizations.localeOf(context).languageCode == 'ru';
 
   @override
   void initState() {
     super.initState();
     web = WebViewController(onPermissionRequest: _permission)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      // Ранги навори боло мувофиқи мавзӯи сайт (равшан / торик)
       ..addJavaScriptChannel('IlmuTheme', onMessageReceived: (m) {
         if (mounted) setState(() => dark = m.message == 'dark');
       })
@@ -35,7 +34,6 @@ class _SiteScreenState extends State<SiteScreen> {
         onPageFinished: (_) {
           if (!mounted) return;
           setState(() => loading = false);
-          // Ранги навори боло мувофиқи мавзӯи сайт
           web.runJavaScript('(()=>{const d=document.documentElement,f=()=>IlmuTheme.postMessage(d.dataset.theme||"light");'
               'f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:["data-theme"]})})()');
         },
@@ -49,13 +47,13 @@ class _SiteScreenState extends State<SiteScreen> {
         },
         onNavigationRequest: (r) {
           final u = Uri.parse(r.url);
-          if (!r.isMainFrame || !u.scheme.startsWith('http') || u.authority == Uri.parse(base!).authority) return NavigationDecision.navigate;
+          if (!r.isMainFrame || !u.scheme.startsWith('http') || u.authority == host) return NavigationDecision.navigate;
           launchUrl(u, mode: LaunchMode.externalApplication);
           return NavigationDecision.prevent;
         },
       ));
     if (web.platform case final AndroidWebViewController a) {
-      a.setMediaPlaybackRequiresUserGesture(false); // овози муаллим
+      a.setMediaPlaybackRequiresUserGesture(false); // овози муаллими AI
       // Экрани пурра: лаборатория ва олимпиадаи назоратшаванда
       a.setCustomWidgetCallbacks(
         onShowCustomWidget: (w, _) {
@@ -68,8 +66,10 @@ class _SiteScreenState extends State<SiteScreen> {
         },
       );
     }
+    _open();
   }
 
+  /// Камера ва микрофон (олимпиада, саволи овозӣ): иҷозати Android, баъд иҷозат ба сайт.
   Future<void> _permission(WebViewPermissionRequest r) async {
     final need = [
       if (r.types.contains(WebViewPermissionResourceType.camera)) Permission.camera,
@@ -79,24 +79,17 @@ class _SiteScreenState extends State<SiteScreen> {
     need.isNotEmpty && got.values.every((s) => s.isGranted) ? await r.grant() : await r.deny();
   }
 
-  Future<void> _open(String b) async {
-    base = b;
+  Future<void> _open() async {
     final ua = await web.getUserAgent() ?? '';
+    // Сайт бо ин нишона бахши «скачат кардани барнома»-ро дар дохили барнома пинҳон мекунад
     if (!ua.contains('IlmuAmalApp')) await web.setUserAgent('$ua IlmuAmalApp/1.4');
-    await web.loadRequest(Uri.parse('$b/'));
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final b = context.app.api.base; // бори аввал ё суроғаи нав
-    if (b != base) _open(b);
+    await web.loadRequest(Uri.parse('${widget.url}/'));
   }
 
   @override
   Widget build(BuildContext context) {
+    final bg = dark ? const Color(0xFF15140F) : const Color(0xFFF3EEE3);
     if (failed) return _offline(context);
-    final p = dark ? Pal.darkPal : Pal.light;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (did, _) async {
@@ -104,49 +97,48 @@ class _SiteScreenState extends State<SiteScreen> {
         if (await web.canGoBack()) return web.goBack();
         await SystemNavigator.pop();
       },
-      child: Scaffold(
-        backgroundColor: p.bg,
-        body: SafeArea(
-          child: Stack(children: [
-            WebViewWidget(controller: web),
-            if (loading) ColoredBox(color: p.bg, child: Center(child: Image.asset('assets/img/logo.png', width: 96))),
-          ]),
-        ),
-      ),
-    );
-  }
-
-  Widget _offline(BuildContext context) {
-    final p = context.p;
-    return Scaffold(
-      body: Paper(
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(26),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Icon(Icons.cloud_off_rounded, size: 54, color: p.mut),
-                  const SizedBox(height: 14),
-                  Text(context.tr('Сайт дастрас нест', 'Сайт недоступен'), textAlign: TextAlign.center, style: serif(29, p.ink)),
-                  const SizedBox(height: 8),
-                  Text(context.tr('Интернетро санҷед ва «Аз нав»-ро пахш кунед.', 'Проверьте интернет и нажмите «Повторить».'),
-                      textAlign: TextAlign.center, style: sans(16.5, p.mut)),
-                  const SizedBox(height: 22),
-                  Btn(context.tr('Аз нав', 'Повторить'), onTap: () {
-                    setState(() {
-                      failed = false;
-                      loading = true;
-                    });
-                    _open(base!);
-                  }),
-                ]),
-              ),
-            ),
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+            .copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: bg),
+        child: Scaffold(
+          backgroundColor: bg,
+          body: SafeArea(
+            child: Stack(children: [
+              WebViewWidget(controller: web),
+              if (loading) ColoredBox(color: bg, child: Center(child: Image.asset('assets/img/logo.png', width: 96))),
+            ]),
           ),
         ),
       ),
     );
   }
+
+  Widget _offline(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.cloud_off_rounded, size: 54, color: Color(0xFF6F6A5F)),
+                const SizedBox(height: 14),
+                Text(ru ? 'Сайт недоступен' : 'Сайт дастрас нест', style: Theme.of(context).textTheme.headlineSmall),
+                const SizedBox(height: 8),
+                Text(ru ? 'Проверьте интернет и нажмите «Повторить».' : 'Интернетро санҷед ва «Аз нав»-ро пахш кунед.', textAlign: TextAlign.center),
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: () {
+                    setState(() {
+                      failed = false;
+                      loading = true;
+                    });
+                    _open();
+                  },
+                  style: FilledButton.styleFrom(minimumSize: const Size(220, 52)),
+                  child: Text(ru ? 'Повторить' : 'Аз нав'),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
 }

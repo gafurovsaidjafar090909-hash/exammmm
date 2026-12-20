@@ -5,7 +5,6 @@
 set -e
 API="${1:?Суроғаи сайтро нависед, масалан: tools/build_mobile.sh https://ilmuamal.tj}"
 cd "$(dirname "$0")/../mobile"
-python3 tool/sync_content.py
 flutter build apk --release --target-platform android-arm,android-arm64 --dart-define=API_URL="$API"
 S=../app/static
 mkdir -p "$S/download"

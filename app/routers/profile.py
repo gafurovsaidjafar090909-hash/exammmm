@@ -62,56 +62,6 @@ async def test(request: Request, user: dict = Depends(need_user)):
     return {"ok": True}
 
 
-SYNC_MAX = 500            # ҷавоб дар як дархост
-SYNC_AGE = 30 * DAY       # ҷавобҳои аз ин кӯҳнатар бо санаи ҳудудӣ сабт мешаванд
-
-
-@router.post("/sync")
-async def sync(request: Request, user: dict = Depends(need_user)):
-    """Барномаи мобилӣ: ҷавобҳо ва тестҳои бе интернет ҳалшуда → база; ҷавоб — пешрафти пурраи корбар.
-
-    { answers: [{subject, part, ok, at}], tests: [{subject, part, score, total}] }
-    Такрори ҳамон дархост (агар ҷавоб ба телефон нарасида бошад) сабти дубора намекунад.
-    """
-    b = await read_json(request)
-    b = b if isinstance(b, dict) else {}
-    answers, tests = b.get("answers") or [], b.get("tests") or []
-    if not isinstance(answers, list) or not isinstance(tests, list) or len(answers) > SYNC_MAX or len(tests) > 96:
-        raise ApiError(422, "Маълумот нодуруст")
-    uid, now = user["id"], now_ms()
-    for x in answers:
-        if (not isinstance(x, dict) or not ok_subj(x.get("subject")) or not ok_part(x.get("part"))
-                or not isinstance(x.get("ok"), bool) or not is_int(x.get("at"))):
-            raise ApiError(422, "Маълумот нодуруст")
-    for x in tests:
-        if (not isinstance(x, dict) or not ok_subj(x.get("subject")) or not ok_part(x.get("part")) or not is_int(x.get("total"))
-                or not 1 <= x["total"] <= 100 or not is_int(x.get("score")) or not 0 <= x["score"] <= x["total"]):
-            raise ApiError(422, "Маълумот нодуруст")
-    counts: dict[str, int] = {}
-    for x in answers:
-        at = int(min(max(x["at"], now - SYNC_AGE), now))
-        day = day_of(at)
-        if day not in counts:
-            counts[day] = db.one("SELECT COUNT(*) c FROM activity WHERE user_id = ? AND day = ?", uid, day)["c"]
-        if counts[day] >= DAILY_CAP:
-            continue
-        if db.one("SELECT 1 FROM activity WHERE user_id = ? AND day = ? AND at = ? AND subject = ? AND part = ?", uid, day, at, x["subject"], int(x["part"])):
-            continue
-        db.run("INSERT INTO activity (user_id, day, subject, part, ok, at) VALUES (?, ?, ?, ?, ?, ?)",
-               uid, day, x["subject"], int(x["part"]), 1 if x["ok"] else 0, at)
-        counts[day] += 1
-    for x in tests:
-        db.run("""INSERT INTO test_results (user_id, subject, part, best, last, total, tries, at) VALUES (?, ?, ?, ?, ?, ?, 1, ?)
-          ON CONFLICT(user_id, subject, part) DO UPDATE SET best = max(best, excluded.best), last = excluded.last,
-            total = excluded.total, tries = tries + 1, at = excluded.at""",
-               uid, x["subject"], int(x["part"]), int(x["score"]), int(x["score"]), int(x["total"]), now)
-    return {
-        "user": public_user(user),
-        "tests": db.all_("SELECT subject, part, best, total FROM test_results WHERE user_id = ?", uid),
-        "days": {x["day"]: [x["n"], x["ok"] or 0] for x in
-                 db.all_("SELECT day, COUNT(*) n, SUM(ok) ok FROM activity WHERE user_id = ? GROUP BY day", uid)},
-    }
-
 
 @router.get("/profile")
 def profile(user: dict = Depends(need_user)):

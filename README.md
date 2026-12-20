@@ -41,7 +41,7 @@ curl -L -o data/tts/vocab.json https://huggingface.co/facebook/mms-tts-tgk/resol
 
 ### Барномаи мобилӣ
 
-Коди Flutter дар `mobile/`. Барномаҳо (Android, macOS) худи сайтро мекушоянд; дар охири саҳифаи асосӣ скачат мешаванд.
+Коди Flutter дар `mobile/`. Барномаҳо (Android, macOS, iPhone) худи сайтро мекушоянд; дар охири саҳифаи асосӣ скачат мешаванд. Технологияҳо: [docs/STACK.md](docs/STACK.md).
 
 ```bash
 tools/build_mobile.sh https://суроғаи-сайт   # → app/static/download/IlmuAmal.apk
@@ -59,7 +59,7 @@ python3 tools/build_ios.py https://суроғаи-сайт   # iPhone → IlmuAm
 | Сохтани қисм аз `content_src/phys/32.txt` | `.venv/bin/python tools/build_content.py phys 32` |
 | Ҳамаи қисмҳои фан | `.venv/bin/python tools/build_content.py chem all` |
 | Сохтани лабораторияҳои 3D (ҳама / як) | `.venv/bin/python tools/build_labs.py` · `… build_labs.py chem` |
-| Корбарро админ кардан | `.venv/bin/python tools/make_admin.py <логин>` |
+| Корбарро админ кардан | `.venv/bin/python tools/make_admin.py <логин>` ё `ADMIN_LOGIN` + `ADMIN_PASSWORD` дар `.env` / Coolify |
 
 Сервер мундариҷаро ҳангоми оғоз месанҷад ва ба хотира бор мекунад. Пас аз тағйири мундариҷа серверро аз нав оғоз кунед.
 

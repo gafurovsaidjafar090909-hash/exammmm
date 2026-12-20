@@ -1,14 +1,15 @@
-# IlmuAmal — барномаи мобилӣ (Flutter)
+# IlmuAmal — барнома барои Android ва macOS
 
-Барнома танҳо худи сайтро мекушояд (`lib/site.dart`). Экранҳои алоҳидаи `lib/shell.dart` ва `lib/screens/` дар барнома истифода намешаванд.
+Барнома **худи сайтро** мекушояд (https://ilmuamal.unity.tj), ҳамон тавр, ки дар браузер. Экранҳои алоҳида надорад.
+
+- `lib/main.dart`, `lib/site.dart` — Android (Flutter + WebView)
+- `macos_app/main.swift` — macOS (Swift + WKWebView)
+- iPhone: аз сайт профили нишона (`tools/build_ios.py`) ё «Поделиться» → «На экран „Домой“»
 
 ```bash
-../tools/build_mobile.sh https://суроғаи-сайт     # APK → ба сайт
-flutter test                                      # бе сервер
-flutter test --dart-define=TEST_SERVER=http://127.0.0.1:8055 --dart-define=TEST_TEACHER=логин:парол
+../tools/build_mobile.sh https://ilmuamal.unity.tj   # → app/static/download/IlmuAmal.apk
+../tools/build_macos.sh  https://ilmuamal.unity.tj   # → app/static/download/IlmuAmal.dmg
 ```
 
-Ҳангоми версияи нав `version` дар `pubspec.yaml`-ро зиёд кунед (1.1.1+3). Суроғаи серверро дар барнома ҳам иваз кардан мумкин аст: Профил → Сервер.
-
-**Калиди имзо** дар `android/key.properties` нишон дода шудааст ва ба git намеравад. Агар калид гум шавад,
-версияи навро аз болои версияи кӯҳна насб кардан намешавад — нусхаи онро нигоҳ доред.
+Ҳангоми версияи нав `version` дар `pubspec.yaml`-ро зиёд кунед. **Калиди имзо** (`android/key.properties` → `~/development/keys`) ба git намеравад:
+агар гум шавад, версияи навро аз болои версияи кӯҳна насб кардан намешавад.

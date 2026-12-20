@@ -23,6 +23,8 @@ except ContentError as e:
 
 app = FastAPI(title="IlmuAmal.tj", docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 app.state.content = CONTENT
+if (_admin_err := auth.ensure_admin()):
+    print("✘ Админ сохта нашуд:", _admin_err, file=sys.stderr)
 
 
 @app.middleware("http")

@@ -1,7 +1,7 @@
 name: ilmuamal
 description: "IlmuAmal.tj — омодагӣ ба ММТ: химия ва физика"
 publish_to: none
-version: 1.4.0+5
+version: 1.4.1+6
 
 environment:
   sdk: ^3.8.0
@@ -9,12 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  shared_preferences: ^2.3.0
-  http: ^1.4.0
   url_launcher: ^6.3.0
-  audioplayers: ^6.4.0
-  record: ^6.0.0
-  path_provider: ^2.1.0
   webview_flutter: ^4.10.0
   webview_flutter_android: ^4.3.0
   permission_handler: ^12.0.0
@@ -27,24 +22,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/content/
-    - assets/img/
-    - assets/fonts/OFL-Inter.txt
-    - assets/fonts/OFL-SourceSerif4.txt
-    - assets/fonts/OFL-Caveat.txt
-  fonts:
-    - family: Inter
-      fonts:
-        - asset: assets/fonts/Inter-400.ttf
-        - asset: assets/fonts/Inter-600.ttf
-          weight: 600
-        - asset: assets/fonts/Inter-800.ttf
-          weight: 800
-    - family: Serif
-      fonts:
-        - asset: assets/fonts/Serif-600.ttf
-          weight: 600
-    - family: Caveat
-      fonts:
-        - asset: assets/fonts/Caveat-700.ttf
-          weight: 700
+    - assets/img/logo.png
