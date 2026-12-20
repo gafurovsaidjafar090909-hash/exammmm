@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .routers import ai, api, auth, olympiad, pages, profile, static
 from .services.content import ContentError, load_all
+from .services.seed import seed_olympiads
 from .util import ApiError
 
 try:
@@ -25,6 +26,8 @@ app = FastAPI(title="IlmuAmal.tj", docs_url="/api/docs", redoc_url=None, openapi
 app.state.content = CONTENT
 if (_admin := auth.ensure_admin()):
     print(_admin, file=sys.stderr, flush=True)  # дар Coolify → Runtime Logs
+if (_seed := seed_olympiads(CONTENT)):
+    print(_seed, file=sys.stderr, flush=True)
 
 
 @app.middleware("http")
