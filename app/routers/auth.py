@@ -155,22 +155,24 @@ LOGIN_RE = re.compile(r"^[a-zA-Z0-9_.-]{3,32}$")
 def ensure_admin() -> str | None:
     """Админ аз танзимоти сервер: ADMIN_LOGIN ва ADMIN_PASSWORD (дар Coolify → Environment Variables, на дар код).
 
-    Агар корбар набошад — сохта мешавад; агар бошад — нақшаш admin мешавад. Пароли корбари мавҷуда иваз намешавад,
-    то парол баъди ивази худи админ бо ҳар оғози сервер барнагардад.
+    Агар корбар набошад — сохта мешавад. Агар бошад — нақшаш admin ва пароли ӯ ҳамон пароли танзимот мешавад
+    (паролро ҳамин тавр иваз мекунанд). Бозгашт: матн барои логи сервер ё None.
     """
     login, pw = clean(os.environ.get("ADMIN_LOGIN")), _s(os.environ.get("ADMIN_PASSWORD"))
-    if not login or not pw:
+    if not login and not pw:
         return None
     if not LOGIN_RE.match(login) or len(pw) < 8:
-        return "ADMIN_LOGIN: 3–32 ҳарфи лотинӣ; ADMIN_PASSWORD: ақаллан 8 аломат"
-    u = db.one("SELECT id, role FROM users WHERE login = ?", login)
-    if u:
-        if u["role"] != "admin":
-            db.run("UPDATE users SET role = 'admin' WHERE id = ?", u["id"])
-        return None
-    db.run("INSERT INTO users (name, login, pass, role, created_at) VALUES (?, ?, ?, 'admin', ?)",
-           "Админ", login, hash_password(pw), now_ms())
-    return None
+        return "✘ Админ: ADMIN_LOGIN — 3–32 ҳарфи лотинӣ, ADMIN_PASSWORD — ақаллан 8 аломат"
+    u = db.one("SELECT id, role, pass FROM users WHERE login = ?", login)
+    if not u:
+        db.run("INSERT INTO users (name, login, pass, role, created_at) VALUES (?, ?, ?, 'admin', ?)",
+               "Админ", login, hash_password(pw), now_ms())
+        return f"✔ Админ «{login}» сохта шуд"
+    if u["role"] != "admin" or not check_password(pw, u["pass"]):
+        db.run("UPDATE users SET role = 'admin', pass = ? WHERE id = ?", hash_password(pw), u["id"])
+        db.run("DELETE FROM sessions WHERE user_id = ?", u["id"])  # сессияҳои кӯҳна бо пароли пешина
+        return f"✔ Админ «{login}»: нақш ва парол аз танзимот гузошта шуд"
+    return f"✔ Админ «{login}» тайёр аст"
 
 
 def _s(v) -> str:
